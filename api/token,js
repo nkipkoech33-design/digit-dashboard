@@ -1,0 +1,32 @@
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).json({ error: "Method not allowed" });
+  }
+
+  const { code, code_verifier, redirect_uri } = req.body || {};
+  if (!code || !code_verifier || !redirect_uri) {
+    return res.status(400).json({ error: "Missing code, code_verifier, or redirect_uri" });
+  }
+
+  try {
+    const tokenUrl = "https://" + ["auth", "deriv", "com"].join(".") + "/oauth2/token";
+    const body = new URLSearchParams({
+      grant_type: "authorization_code",
+      client_id: "354XCSMl4V2V1mwZOfXOZ",
+      code: code,
+      code_verifier: code_verifier,
+      redirect_uri: redirect_uri
+    });
+
+    const response = await fetch(tokenUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: body.toString()
+    });
+
+    const data = await response.json();
+    return res.status(response.status).json(data);
+  } catch (err) {
+    return res.status(500).json({ error: "Token exchange failed", details: err.message });
+  }
+}
