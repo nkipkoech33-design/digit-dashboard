@@ -13,7 +13,7 @@
     .btn { display: inline-block; padding: 12px 24px; border-radius: 6px; font-weight: 600; text-decoration: none; cursor: pointer; transition: 0.2s; }
     .btn-primary { background-color: #ff444f; color: #ffffff; border: none; }
     .btn-primary:hover { background-color: #e0353f; }
-    .btn-outline { border: 1px solid #4b5563; color: #f3f4f6; margin-left: 10px; }
+    .btn-outline { border: 1px solid #4b5563; color: #f3f4f6; margin-left: 10px; background: transparent; }
     .btn-outline:hover { border-color: #ffffff; }
     .hero { text-align: center; padding: 80px 8% 60px; max-width: 900px; margin: auto; }
     .hero h1 { font-size: 2.8rem; margin-bottom: 20px; line-height: 1.2; }
@@ -34,7 +34,7 @@
   <header>
     <div class="logo">TAJIRI <span>MKUBWA</span></div>
     <div>
-      <a id="header-login" href="#" class="btn btn-primary">Login with Deriv</a>
+      <button onclick="startDerivLogin()" class="btn btn-primary">Login with Deriv</button>
     </div>
   </header>
 
@@ -42,13 +42,13 @@
     <h1>Automate Your Deriv Trades with Custom Smart Bots</h1>
     <p>Trade Volatility Indices with exclusive custom block strategies, multi-market digit scanners, and built-in risk protection—powered by the official Deriv API.</p>
     <div>
-      <a id="hero-login" href="#" class="btn btn-primary">Connect Deriv Account</a>
+      <button onclick="startDerivLogin()" class="btn btn-primary">Connect Deriv Account</button>
       <a href="https://deriv.com" target="_blank" class="btn btn-outline">Create Free Account</a>
     </div>
 
     <div id="account-panel" class="status-box">
-      <h3 style="color:#10b981; margin-bottom:8px;">✓ Connected to Deriv</h3>
-      <p id="account-info">Loading account details...</p>
+      <h3 style="color:#10b981; margin-bottom:8px;">✓ Authorized via Deriv OAuth 2.0</h3>
+      <p id="account-info">Waiting for token exchange...</p>
       <button onclick="logout()" class="btn btn-outline" style="margin-top:15px; margin-left:0;">Disconnect</button>
     </div>
   </section>
@@ -92,36 +92,68 @@
   </footer>
 
   <script>
-    const APP_ID = "354XCSMl4V2V1mwZOfXOZ";
-    const REDIRECT_URI = encodeURIComponent("https://www.tajirimtarajiwa.site");
-    const HOST = ["oauth", "deriv", "com"].join(".");
-    const PATH = ["oauth2", "authorize"].join("/");
-    const OAUTH_URL = "https://" + HOST + "/" + PATH + "?app_id=" + APP_ID + "&l=EN&brand=deriv&redirect_uri=" + REDIRECT_URI;
+    const CLIENT_ID = "354XCSMl4V2V1mwZOfXOZ";
+    const REDIRECT_URI = "https://www.tajirimtarajiwa.site";
+    const AUTH_HOST = ["auth", "deriv", "com"].join(".");
+    const AUTH_PATH = ["oauth2", "auth"].join("/");
 
-    document.getElementById("header-login").href = OAUTH_URL;
-    document.getElementById("hero-login").href = OAUTH_URL;
+    function base64UrlEncode(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let binary = "";
+      for (let i = 0; i < bytes.byteLength; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
 
+    async function startDerivLogin() {
+      const randomBytes = new Uint8Array(32);
+      crypto.getRandomValues(randomBytes);
+      const codeVerifier = base64UrlEncode(randomBytes);
+
+      const encoder = new TextEncoder();
+      const digest = await crypto.subtle.digest("SHA-256", encoder.encode(codeVerifier));
+      const codeChallenge = base64UrlEncode(digest);
+      const state = crypto.randomUUID();
+
+      sessionStorage.setItem("deriv_code_verifier", codeVerifier);
+      sessionStorage.setItem("deriv_oauth_state", state);
+
+      const query = new URLSearchParams({
+        response_type: "code",
+        client_id: CLIENT_ID,
+        redirect_uri: REDIRECT_URI,
+        scope: "trade account_manage application_read payment",
+        state: state,
+        code_challenge: codeChallenge,
+        code_challenge_method: "S256"
+      });
+
+      window.location.href = "https://" + AUTH_HOST + "/" + AUTH_PATH + "?" + query.toString();
+    }
+
+    // Handle redirect back from auth.deriv.com
     const params = new URLSearchParams(window.location.search);
-    const token1 = params.get("token1");
-    const acct1 = params.get("acct1");
+    const authCode = params.get("code");
+    const returnedState = params.get("state");
+    const errorMsg = params.get("error_description") || params.get("error");
 
-    if (token1 && acct1) {
-      localStorage.setItem("deriv_token", token1);
-      localStorage.setItem("deriv_acct", acct1);
+    if (errorMsg) {
+      document.getElementById("account-panel").style.display = "block";
+      document.getElementById("account-info").innerText = "Deriv Auth Notice: " + errorMsg;
+    } else if (authCode) {
+      sessionStorage.setItem("deriv_auth_code", authCode);
       window.history.replaceState({}, document.title, window.location.pathname);
     }
 
-    const savedToken = localStorage.getItem("deriv_token");
-    const savedAcct = localStorage.getItem("deriv_acct");
-
-    if (savedToken && savedAcct) {
+    const savedCode = sessionStorage.getItem("deriv_auth_code");
+    if (savedCode) {
       document.getElementById("account-panel").style.display = "block";
-      document.getElementById("account-info").innerText = "Active Account: " + savedAcct + " (Token verified & ready for bot execution)";
+      document.getElementById("account-info").innerText = "Redirect successful! Authorization code received from Deriv (" + savedCode.slice(0, 10) + "...). Ready for token exchange.";
     }
 
     function logout() {
-      localStorage.removeItem("deriv_token");
-      localStorage.removeItem("deriv_acct");
+      sessionStorage.clear();
       window.location.reload();
     }
   </script>
