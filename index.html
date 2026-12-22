@@ -3,106 +3,193 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TAJIRI MKUBWA | Custom Deriv Trading Bots</title>
+  <title>TAJIRI MKUBWA | Live Deriv Trading Terminal</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background-color: #0b0e14; color: #f3f4f6; line-height: 1.6; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; border-bottom: 1px solid #1f2937; }
-    .logo { font-size: 1.5rem; font-weight: 800; color: #ff444f; letter-spacing: 1px; }
+    body { background-color: #0b0e14; color: #f3f4f6; line-height: 1.5; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 18px 6%; border-bottom: 1px solid #1f2937; background: #0f131a; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: #ff444f; letter-spacing: 1px; }
     .logo span { color: #ffffff; }
-    .btn { display: inline-block; padding: 12px 24px; border-radius: 6px; font-weight: 600; text-decoration: none; cursor: pointer; transition: 0.2s; }
-    .btn-primary { background-color: #ff444f; color: #ffffff; border: none; }
+    .btn { display: inline-block; padding: 10px 20px; border-radius: 6px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; font-size: 0.95rem; transition: 0.2s; }
+    .btn-primary { background-color: #ff444f; color: #ffffff; }
     .btn-primary:hover { background-color: #e0353f; }
-    .btn-outline { border: 1px solid #4b5563; color: #f3f4f6; margin-left: 10px; background: transparent; }
+    .btn-green { background-color: #10b981; color: #052e16; }
+    .btn-green:hover { background-color: #059669; color: #ffffff; }
+    .btn-outline { border: 1px solid #4b5563; color: #f3f4f6; background: transparent; }
     .btn-outline:hover { border-color: #ffffff; }
-    .hero { text-align: center; padding: 80px 8% 60px; max-width: 900px; margin: auto; }
-    .hero h1 { font-size: 2.8rem; margin-bottom: 20px; line-height: 1.2; }
-    .hero p { font-size: 1.15rem; color: #9ca3af; margin-bottom: 35px; }
-    .status-box { display: none; background: #111827; border: 1px solid #10b981; padding: 20px; border-radius: 8px; margin: 20px auto; max-width: 600px; text-align: left; }
-    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; padding: 40px 8%; max-width: 1200px; margin: auto; }
-    .card { background: #111827; border: 1px solid #1f2937; padding: 25px; border-radius: 10px; }
-    .card h3 { color: #ff444f; margin-bottom: 10px; }
-    .card p { color: #9ca3af; font-size: 0.95rem; }
-    .steps { background: #0f131a; padding: 60px 8%; text-align: center; }
-    .steps h2 { margin-bottom: 30px; }
-    .step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; max-width: 1000px; margin: auto; }
-    footer { padding: 40px 8%; text-align: center; border-top: 1px solid #1f2937; color: #6b7280; font-size: 0.85rem; }
+
+    /* Landing Hero (Shown before login) */
+    .hero { text-align: center; padding: 80px 8% 60px; max-width: 850px; margin: auto; }
+    .hero h1 { font-size: 2.6rem; margin-bottom: 18px; line-height: 1.2; }
+    .hero p { font-size: 1.1rem; color: #9ca3af; margin-bottom: 30px; }
+
+    /* Trading Terminal (Shown after login) */
+    #terminal { display: none; padding: 25px 6%; max-width: 1250px; margin: auto; }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; background: #111827; border: 1px solid #1f2937; padding: 18px 22px; border-radius: 10px; margin-bottom: 22px; }
+    .balance-tag { font-size: 1.4rem; font-weight: 700; color: #10b981; }
+    .grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 22px; }
+    @media (max-width: 850px) { .grid { grid-template-columns: 1fr; } }
+    .panel { background: #111827; border: 1px solid #1f2937; padding: 22px; border-radius: 10px; }
+    .panel h3 { color: #ff444f; margin-bottom: 15px; font-size: 1.1rem; border-bottom: 1px solid #1f2937; padding-bottom: 10px; }
+    label { display: block; font-size: 0.85rem; color: #9ca3af; margin-bottom: 5px; margin-top: 12px; }
+    select, input { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #374151; background: #0b0e14; color: #ffffff; font-size: 0.95rem; }
+    .tick-box { display: flex; justify-content: space-between; align-items: center; background: #0b0e14; padding: 15px; border-radius: 8px; border: 1px solid #1f2937; margin-bottom: 15px; }
+    .quote { font-size: 1.6rem; font-weight: 700; font-family: monospace; }
+    .digit-badge { font-size: 1.5rem; font-weight: 800; background: #1f2937; color: #38bdf8; padding: 6px 14px; border-radius: 6px; }
+    .log-box { background: #070a0f; border: 1px solid #1f2937; border-radius: 8px; padding: 14px; height: 280px; overflow-y: auto; font-family: monospace; font-size: 0.85rem; color: #d1d5db; }
+    .log-win { color: #10b981; }
+    .log-loss { color: #f87171; }
+    .log-info { color: #60a5fa; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 15px; text-align: center; }
+    .stat-card { background: #0b0e14; padding: 10px; border-radius: 6px; border: 1px solid #1f2937; }
+    .stat-card small { color: #9ca3af; display: block; font-size: 0.75rem; }
+    .stat-card strong { font-size: 1.1rem; }
+    footer { padding: 30px 6%; text-align: center; border-top: 1px solid #1f2937; color: #6b7280; font-size: 0.8rem; margin-top: 40px; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="logo">TAJIRI <span>MKUBWA</span></div>
-    <div>
+    <div id="header-actions">
       <button onclick="startDerivLogin()" class="btn btn-primary">Login with Deriv</button>
     </div>
   </header>
 
-  <section class="hero">
+  <!-- LANDING VIEW -->
+  <section id="landing" class="hero">
     <h1>Automate Your Deriv Trades with Custom Smart Bots</h1>
-    <p>Trade Volatility Indices with exclusive custom block strategies, multi-market digit scanners, and built-in risk protection—powered by the official Deriv API.</p>
-    <div>
-      <button onclick="startDerivLogin()" class="btn btn-primary">Connect Deriv Account</button>
-      <a href="https://deriv.com" target="_blank" class="btn btn-outline">Create Free Account</a>
-    </div>
-
-    <div id="account-panel" class="status-box">
-      <h3 style="color:#10b981; margin-bottom:8px;">✓ Authorized via Deriv OAuth 2.0</h3>
-      <p id="account-info">Waiting for token exchange...</p>
-      <button onclick="logout()" class="btn btn-outline" style="margin-top:15px; margin-left:0;">Disconnect</button>
-    </div>
+    <p>Connect your Deriv Demo or Real account to run real-time Volatility Index digit strategies, automated recovery controls, and instant market execution.</p>
+    <button onclick="startDerivLogin()" class="btn btn-primary" style="font-size:1.05rem; padding:14px 28px;">Connect Deriv & Start Trading</button>
+    <p id="auth-status" style="margin-top:18px; color:#10b981; font-size:0.95rem;"></p>
   </section>
 
-  <section class="features">
-    <div class="card">
-      <h3>Multi-Market Scanner</h3>
-      <p>Scan Volatility 10, 25, 50, 75, and 100 simultaneously and enter trades only when your exact digit or trend setup triggers.</p>
+  <!-- LIVE TRADING TERMINAL -->
+  <main id="terminal">
+    <div class="top-bar">
+      <div>
+        <small style="color:#9ca3af;">Active Deriv Account</small>
+        <select id="account-select" onchange="switchAccount()" style="margin-top:4px; min-width:220px;"></select>
+      </div>
+      <div>
+        <small style="color:#9ca3af;">Live Balance</small>
+        <div id="live-balance" class="balance-tag">Loading...</div>
+      </div>
+      <div>
+        <button onclick="logout()" class="btn btn-outline">Disconnect</button>
+      </div>
     </div>
-    <div class="card">
-      <h3>100-Tick Digit Memory</h3>
-      <p>Analyze real-time tick streaks and hot/cold digit percentages without the speed limits of standard Deriv Bot blocks.</p>
-    </div>
-    <div class="card">
-      <h3>Smart Risk & M-Pesa Ready</h3>
-      <p>Set automatic daily take-profit locks and custom recovery rules. Fund your Deriv account easily via M-Pesa Payment Agents or crypto.</p>
-    </div>
-  </section>
 
-  <section class="steps">
-    <h2>How It Works</h2>
-    <div class="step-grid">
-      <div class="card">
-        <h3>1. Connect</h3>
-        <p>Log in securely using Deriv's official OAuth system—your password is never shared with our site.</p>
+    <div class="grid">
+      <!-- BOT CONFIGURATION -->
+      <div class="panel">
+        <h3>Bot Strategy Settings</h3>
+
+        <label>Market (Volatility Index)</label>
+        <select id="market-select" onchange="subscribeTicks()">
+          <option value="R_100">Volatility 100 Index (R_100)</option>
+          <option value="R_75">Volatility 75 Index (R_75)</option>
+          <option value="R_50">Volatility 50 Index (R_50)</option>
+          <option value="R_25">Volatility 25 Index (R_25)</option>
+          <option value="R_10">Volatility 10 Index (R_10)</option>
+          <option value="1HZ100V">Volatility 100 (1s) Index</option>
+          <option value="1HZ75V">Volatility 75 (1s) Index</option>
+        </select>
+
+        <label>Strategy Logic</label>
+        <select id="strategy-select">
+          <option value="EVEN_AFTER_3_ODD">Smart Even (Buys EVEN after 3 consecutive ODD digits)</option>
+          <option value="ODD_AFTER_3_EVEN">Smart Odd (Buys ODD after 3 consecutive EVEN digits)</option>
+          <option value="OVER_2_AFTER_UNDER">Digit Over 2 (Buys OVER 2 after 2 digits ≤ 2)</option>
+          <option value="INSTANT_EVEN">Direct Even (Trades every tick cycle)</option>
+        </select>
+
+        <label>Initial Stake (USD)</label>
+        <input type="number" id="stake-input" value="1" min="0.35" step="0.1" />
+
+        <label>Martingale Multiplier on Loss (1 = No Martingale)</label>
+        <input type="number" id="martingale-input" value="2.1" min="1" step="0.1" />
+
+        <label>Take Profit Target (USD)</label>
+        <input type="number" id="tp-input" value="10" min="1" step="1" />
+
+        <label>Stop Loss Limit (USD)</label>
+        <input type="number" id="sl-input" value="20" min="1" step="1" />
+
+        <div style="margin-top:20px; display:flex; gap:10px;">
+          <button id="start-btn" onclick="startBot()" class="btn btn-green" style="flex:1;">▶ Start Auto Bot</button>
+          <button id="stop-btn" onclick="stopBot()" class="btn btn-primary" style="flex:1; display:none;">■ Stop Bot</button>
+        </div>
       </div>
-      <div class="card">
-        <h3>2. Configure</h3>
-        <p>Select a pre-built TAJIRI MKUBWA bot or customize your stake, take-profit, and stop-loss settings.</p>
-      </div>
-      <div class="card">
-        <h3>3. Trade</h3>
-        <p>Run your strategy on Demo first to test performance, then switch to Real whenever you are ready.</p>
+
+      <!-- LIVE MARKET & EXECUTION LOG -->
+      <div class="panel">
+        <h3>Live Market Feed & Trade Journal</h3>
+
+        <div class="tick-box">
+          <div>
+            <small style="color:#9ca3af;">Live Price Quote</small>
+            <div id="live-quote" class="quote">--.----</div>
+          </div>
+          <div style="text-align:right;">
+            <small style="color:#9ca3af;">Last Digit</small>
+            <div id="last-digit" class="digit-badge">-</div>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <small>Total Runs</small>
+            <strong id="stat-runs">0</strong>
+          </div>
+          <div class="stat-card">
+            <small>Won / Lost</small>
+            <strong id="stat-wl">0 / 0</strong>
+          </div>
+          <div class="stat-card">
+            <small>Session Profit</small>
+            <strong id="stat-profit">$0.00</strong>
+          </div>
+        </div>
+
+        <div id="trade-log" class="log-box">
+          <div class="log-info">System ready. Select your strategy and click Start Auto Bot.</div>
+        </div>
       </div>
     </div>
-  </section>
+  </main>
 
   <footer>
-    <p><strong>Risk Warning:</strong> Trading derivatives carries a high level of risk and may not be suitable for all investors. Only trade with money you can afford to lose.</p>
-    <p style="margin-top:10px;">TAJIRI MKUBWA is an independent third-party interface powered by the Deriv API.</p>
+    <p><strong>Risk Warning:</strong> Trading derivatives carries a high level of risk and may not be suitable for all investors. Only trade with funds you can afford to lose.</p>
+    <p style="margin-top:6px;">TAJIRI MKUBWA — Powered by the official Deriv API.</p>
   </footer>
 
   <script>
     const CLIENT_ID = "354XCSMl4V2V1mwZOfXOZ";
-    const REDIRECT_URI = "https://www.tajirimtarajiwa.site";
+    const REDIRECT_URI = "https://tajirimtarajiwa.site";
     const AUTH_HOST = ["auth", "deriv", "com"].join(".");
-    const AUTH_PATH = ["oauth2", "auth"].join("/");
+    const API_HOST = ["api", "derivws", "com"].join(".");
+
+    let accessToken = localStorage.getItem("deriv_access_token") || "";
+    let accounts = [];
+    let activeAccount = null;
+    let publicWs = null;
+    let tradeWs = null;
+
+    // Bot State
+    let botRunning = false;
+    let tradeInProgress = false;
+    let currentStake = 1;
+    let recentDigits = [];
+    let totalRuns = 0;
+    let wins = 0;
+    let losses = 0;
+    let sessionProfit = 0;
 
     function base64UrlEncode(buffer) {
       const bytes = new Uint8Array(buffer);
       let binary = "";
-      for (let i = 0; i < bytes.byteLength; i++) {
-        binary += String.fromCharCode(bytes[i]);
-      }
+      for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
       return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     }
 
@@ -110,52 +197,7 @@
       const randomBytes = new Uint8Array(32);
       crypto.getRandomValues(randomBytes);
       const codeVerifier = base64UrlEncode(randomBytes);
-
-      const encoder = new TextEncoder();
-      const digest = await crypto.subtle.digest("SHA-256", encoder.encode(codeVerifier));
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(codeVerifier));
       const codeChallenge = base64UrlEncode(digest);
       const state = crypto.randomUUID();
 
-      sessionStorage.setItem("deriv_code_verifier", codeVerifier);
-      sessionStorage.setItem("deriv_oauth_state", state);
-
-      const query = new URLSearchParams({
-        response_type: "code",
-        client_id: CLIENT_ID,
-        redirect_uri: REDIRECT_URI,
-        scope: "trade account_manage application_read payment",
-        state: state,
-        code_challenge: codeChallenge,
-        code_challenge_method: "S256"
-      });
-
-      window.location.href = "https://" + AUTH_HOST + "/" + AUTH_PATH + "?" + query.toString();
-    }
-
-    // Handle redirect back from auth.deriv.com
-    const params = new URLSearchParams(window.location.search);
-    const authCode = params.get("code");
-    const returnedState = params.get("state");
-    const errorMsg = params.get("error_description") || params.get("error");
-
-    if (errorMsg) {
-      document.getElementById("account-panel").style.display = "block";
-      document.getElementById("account-info").innerText = "Deriv Auth Notice: " + errorMsg;
-    } else if (authCode) {
-      sessionStorage.setItem("deriv_auth_code", authCode);
-      window.history.replaceState({}, document.title, window.location.pathname);
-    }
-
-    const savedCode = sessionStorage.getItem("deriv_auth_code");
-    if (savedCode) {
-      document.getElementById("account-panel").style.display = "block";
-      document.getElementById("account-info").innerText = "Redirect successful! Authorization code received from Deriv (" + savedCode.slice(0, 10) + "...). Ready for token exchange.";
-    }
-
-    function logout() {
-      sessionStorage.clear();
-      window.location.reload();
-    }
-  </script>
-</body>
-</html>
