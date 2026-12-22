@@ -15,6 +15,7 @@
     .btn-primary:hover { background-color: #e0353f; }
     .btn-green { background-color: #10b981; color: #052e16; }
     .btn-green:hover { background-color: #059669; color: #ffffff; }
+    .btn:disabled, select:disabled, input:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-outline { border: 1px solid #4b5563; color: #f3f4f6; background: transparent; }
     .btn-outline:hover { border-color: #ffffff; }
 
@@ -57,7 +58,7 @@
   <section id="landing" class="hero">
     <h1>Automate Your Deriv Trades with Custom Smart Bots</h1>
     <p>Connect your Deriv Demo or Real account to run real-time Volatility Index digit strategies, automated recovery controls, and instant market execution.</p>
-    <button onclick="startDerivLogin()" class="btn btn-primary" style="font-size:1.05rem; padding:14px 28px;">Connect Deriv & Start Trading</button>
+    <button onclick="startDerivLogin()" class="btn btn-primary" style="font-size:1.05rem; padding:14px 28px;">Connect Deriv &amp; Start Trading</button>
     <p id="auth-status" style="margin-top:18px; color:#10b981; font-size:0.95rem;"></p>
   </section>
 
@@ -118,7 +119,7 @@
       </div>
 
       <div class="panel">
-        <h3>Live Market Feed & Trade Journal</h3>
+        <h3>Live Market Feed &amp; Trade Journal</h3>
 
         <div class="tick-box">
           <div>
@@ -159,44 +160,492 @@
   </footer>
 
   <script>
+    // ===================== SETTINGS YOU CAN CHANGE =====================
     const CLIENT_ID = "354XCSMl4V2V1mwZOfXOZ";
+    // Must match the redirect URL saved in your Deriv dashboard EXACTLY.
     const REDIRECT_URI = "https://www.tajirimtarajiwa.site";
-    const AUTH_HOST = ["auth", "deriv", "com"].join(".");
-    const API_HOST = ["api", "derivws", "com"].join(".");
+    // true = only demo accounts can be used. Change to false only after testing.
+    const DEMO_ONLY = true;
+    // ===================================================================
 
-    let accessToken = localStorage.getItem("deriv_access_token") || "";
-    let accounts = new Array();
+    const SCOPE = "trade";
+    const AUTH_URL = "https://auth.deriv.com/oauth2/auth";
+    const PUBLIC_WS_URL = "wss://api.derivws.com/trading/v1/options/ws/public";
+    const BACKENDS = ["/api/deriv", "/.netlify/functions/deriv", "/deriv.php"];
+    const TWO_DECIMAL_CURRENCIES = ["USD", "EUR", "GBP", "AUD"];
+    const DECIMALS = { R_100: 2, R_75: 4, R_50: 4, R_25: 3, R_10: 3, "1HZ100V": 2, "1HZ75V": 2 };
+
+    const $ = (id) => document.getElementById(id);
+    const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+
+    let accessToken = "";
+    let backendUrl = "";
+    let accounts = [];
     let activeAccount = null;
+    let balance = null;
     let publicWs = null;
     let tradeWs = null;
+    let connectionId = 0;
+    let reconnects = 0;
+    let loggedIn = false;
 
     let botRunning = false;
-    let tradeInProgress = false;
+    let trade = null;            // the one trade currently in progress
+    let settings = null;         // locked in when the bot starts
     let currentStake = 1;
-    let recentDigits = new Array();
-    let totalRuns = 0;
-    let wins = 0;
-    let losses = 0;
-    let sessionProfit = 0;
+    let recentDigits = [];
+    let totalRuns = 0, wins = 0, losses = 0, sessionProfit = 0;
 
+    // ---------- Screen helpers ----------
+    function setStatus(text, isError) {
+      $("auth-status").textContent = text;
+      $("auth-status").style.color = isError ? "#f87171" : "#10b981";
+    }
+
+    function log(text, type) {
+      const line = document.createElement("div");
+      line.className = "log-" + (type || "info");
+      line.textContent = "[" + new Date().toLocaleTimeString() + "] " + text;
+      const box = $("trade-log");
+      box.prepend(line);
+      while (box.children.length > 300) box.lastChild.remove();
+    }
+
+    function money(n) { return (n < 0 ? "-$" : "$") + Math.abs(n).toFixed(2); }
+
+    function updateStats() {
+      $("stat-runs").textContent = totalRuns;
+      $("stat-wl").textContent = wins + " / " + losses;
+      $("stat-profit").textContent = money(sessionProfit);
+      $("stat-profit").style.color = sessionProfit < 0 ? "#f87171" : "#10b981";
+    }
+
+    function updateControls() {
+      const locked = botRunning || !!trade;
+      ["market-select", "strategy-select", "stake-input", "martingale-input", "tp-input", "sl-input", "account-select"]
+        .forEach((id) => { $(id).disabled = locked; });
+      $("start-btn").style.display = botRunning ? "none" : "";
+      $("stop-btn").style.display = botRunning ? "" : "none";
+      $("start-btn").disabled = locked;
+    }
+
+    function showTerminal(show) {
+      $("landing").style.display = show ? "none" : "";
+      $("terminal").style.display = show ? "block" : "none";
+      $("header-actions").style.display = show ? "none" : "";
+    }
+
+    // ---------- Server function ----------
+    async function findBackend() {
+      if (backendUrl) return backendUrl;
+      for (const url of BACKENDS) {
+        try {
+          const res = await fetch(url + "?action=ping", { cache: "no-store" });
+          const data = await res.json();
+          if (data && data.service === "tajiri-deriv") { backendUrl = url; return url; }
+        } catch (e) { /* not this one, try the next */ }
+      }
+      throw new Error("The site's server function was not found. Upload all the files, not only index.html (see README).");
+    }
+
+    async function callBackend(action, body) {
+      const url = await findBackend();
+      const res = await fetch(url + "?action=" + action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      let data = null;
+      try { data = await res.json(); } catch (e) { /* handled below */ }
+      if (!res.ok || !data) {
+        const detail = data && (data.error_description || data.message ||
+          (data.errors && data.errors[0] && data.errors[0].message) ||
+          (data.error && data.error.message) || data.error);
+        const err = new Error(typeof detail === "string" ? detail : "Deriv returned error " + res.status);
+        err.status = res.status;
+        throw err;
+      }
+      return data;
+    }
+
+    // ---------- Login ----------
     function base64UrlEncode(buffer) {
-      const bytes = new Uint8Array(buffer);
       let binary = "";
-      for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
+      new Uint8Array(buffer).forEach((b) => { binary += String.fromCharCode(b); });
       return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     }
 
     async function startDerivLogin() {
-      const randomBytes = new Uint8Array(32);
-      crypto.getRandomValues(randomBytes);
-      const codeVerifier = base64UrlEncode(randomBytes);
-      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(codeVerifier));
-      const codeChallenge = base64UrlEncode(digest);
-      const state = crypto.randomUUID();
+      try {
+        const home = new URL(REDIRECT_URI);
+        // Login must start and finish on the same address, or the browser loses the login details.
+        if (location.origin !== home.origin) {
+          if (new URLSearchParams(location.search).has("start_login")) {
+            throw new Error("Your host sends visitors to " + location.origin + " but the login is set up for " +
+              home.origin + ". Make both the same.");
+          }
+          location.href = home.origin + "/?start_login=1";
+          return;
+        }
+        setStatus("Connecting to Deriv...");
+        await findBackend();
 
-      sessionStorage.setItem("deriv_code_verifier", codeVerifier);
-      sessionStorage.setItem("deriv_oauth_state", state);
+        const random = crypto.getRandomValues(new Uint8Array(32));
+        const verifier = base64UrlEncode(random);
+        const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+        const state = base64UrlEncode(crypto.getRandomValues(new Uint8Array(16)));
+        sessionStorage.setItem("deriv_code_verifier", verifier);
+        sessionStorage.setItem("deriv_oauth_state", state);
 
-      const query = new URLSearchParams({
-        response_type: "code",
+        const query = new URLSearchParams({
+          response_type: "code",
+          client_id: CLIENT_ID,
+          redirect_uri: REDIRECT_URI,
+          scope: SCOPE,
+          state: state,
+          code_challenge: base64UrlEncode(digest),
+          code_challenge_method: "S256"
+        });
+        location.href = AUTH_URL + "?" + query.toString();
+      } catch (e) {
+        setStatus("Login could not start: " + e.message, true);
+      }
+    }
+
+    async function finishDerivLogin(params) {
+      const savedState = sessionStorage.getItem("deriv_oauth_state");
+      const verifier = sessionStorage.getItem("deriv_code_verifier");
+      sessionStorage.removeItem("deriv_oauth_state");
+      sessionStorage.removeItem("deriv_code_verifier");
+      history.replaceState(null, "", location.pathname);
+
+      if (params.get("error")) {
+        throw new Error("Deriv said: " + (params.get("error_description") || params.get("error")));
+      }
+      if (!savedState || !verifier || params.get("state") !== savedState) {
+        throw new Error("The login details did not match. Please click Login again.");
+      }
+      setStatus("Finishing login...");
+      const data = await callBackend("token", {
         client_id: CLIENT_ID,
+        redirect_uri: REDIRECT_URI,
+        code: params.get("code"),
+        code_verifier: verifier
+      });
+      if (!data.access_token) throw new Error("Deriv did not return an access token.");
+      accessToken = data.access_token;
+      sessionStorage.setItem("deriv_access_token", accessToken);
+      sessionStorage.setItem("deriv_token_expiry", String(Date.now() + (Number(data.expires_in) || 3600) * 1000));
+    }
+
+    async function openTerminal() {
+      setStatus("Loading your accounts...");
+      const data = await callBackend("accounts", { token: accessToken });
+      const all = (data.data || []).filter((a) => a.status !== "inactive");
+      accounts = DEMO_ONLY ? all.filter((a) => a.account_type === "demo") : all;
+      if (!accounts.length) {
+        throw new Error(DEMO_ONLY ? "No active demo account was found on this Deriv login." : "No active account was found on this Deriv login.");
+      }
+      accounts.sort((a, b) => (a.account_type === "demo" ? 0 : 1) - (b.account_type === "demo" ? 0 : 1));
+
+      const select = $("account-select");
+      select.innerHTML = "";
+      accounts.forEach((a) => {
+        const label = (a.account_type === "demo" ? "DEMO" : "REAL") + " - " + a.account_id + " (" + a.currency + ")";
+        select.add(new Option(label, a.account_id));
+      });
+      loggedIn = true;
+      setStatus("");
+      showTerminal(true);
+      updateControls();
+      if (DEMO_ONLY) log("Demo-only mode is on. Real accounts are hidden.");
+      connectPublic();
+      await switchAccount();
+    }
+
+    function logout(message) {
+      if (botRunning) stopBot();
+      if (trade) log("A trade was still open. It will finish on Deriv.");
+      loggedIn = false;
+      connectionId++;
+      trade = null;
+      accessToken = "";
+      accounts = [];
+      activeAccount = null;
+      sessionStorage.removeItem("deriv_access_token");
+      sessionStorage.removeItem("deriv_token_expiry");
+      if (tradeWs) tradeWs.close();
+      if (publicWs) publicWs.close();
+      tradeWs = publicWs = null;
+      updateControls();
+      showTerminal(false);
+      setStatus(typeof message === "string" ? message : "You are disconnected.", typeof message === "string");
+    }
+
+    // ---------- Live prices ----------
+    function connectPublic() {
+      const ws = new WebSocket(PUBLIC_WS_URL);
+      publicWs = ws;
+      ws.onopen = subscribeTicks;
+      ws.onmessage = (event) => {
+        if (ws !== publicWs) return;
+        const msg = JSON.parse(event.data);
+        if (msg.error) { log("Price feed: " + msg.error.message, "loss"); return; }
+        if (msg.msg_type === "tick" && msg.tick) onTick(msg.tick);
+      };
+      ws.onclose = () => {
+        if (ws !== publicWs || !loggedIn) return;
+        recentDigits = [];
+        $("live-quote").textContent = "--.----";
+        $("last-digit").textContent = "-";
+        setTimeout(() => { if (loggedIn && ws === publicWs) connectPublic(); }, 3000);
+      };
+    }
+
+    function subscribeTicks() {
+      recentDigits = [];
+      $("live-quote").textContent = "--.----";
+      $("last-digit").textContent = "-";
+      if (!publicWs || publicWs.readyState !== 1) return;
+      publicWs.send(JSON.stringify({ forget_all: "ticks" }));
+      publicWs.send(JSON.stringify({ ticks: $("market-select").value, subscribe: 1 }));
+    }
+
+    function decimalsFor(tick) {
+      const pip = Number(tick.pip_size);
+      if (pip > 0 && pip < 1) return Math.round(-Math.log10(pip));   // sent as 0.01
+      if (Number.isInteger(pip) && pip >= 1) return pip;             // sent as 2
+      return DECIMALS[$("market-select").value];
+    }
+
+    function onTick(tick) {
+      if (tick.symbol && tick.symbol !== $("market-select").value) return;
+      // toFixed keeps a final zero, so 1234.50 correctly gives digit 0.
+      const text = Number(tick.quote).toFixed(decimalsFor(tick));
+      const digit = Number(text.slice(-1));
+      $("live-quote").textContent = text;
+      $("last-digit").textContent = digit;
+      recentDigits.push(digit);
+      if (recentDigits.length > 20) recentDigits.shift();
+      if (botRunning && !trade) checkSignal();
+    }
+
+    // ---------- Trading connection ----------
+    async function switchAccount() {
+      if (botRunning || trade) return;
+      activeAccount = accounts.find((a) => a.account_id === $("account-select").value) || accounts[0];
+      balance = null;
+      reconnects = 0;
+      $("live-balance").textContent = "Loading...";
+      await connectTrading();
+    }
+
+    async function connectTrading() {
+      const id = ++connectionId;
+      const old = tradeWs;
+      tradeWs = null;
+      if (old) old.close();
+      try {
+        const data = await callBackend("otp", { token: accessToken, account_id: activeAccount.account_id });
+        if (id !== connectionId) return;
+        const url = data.data && data.data.url;
+        if (!url || !url.startsWith("wss://api.derivws.com/")) throw new Error("Deriv did not return a trading connection.");
+        if (activeAccount.account_type === "demo" && !url.includes("/ws/demo")) {
+          throw new Error("Expected a demo connection but got a different one. Stopped for safety.");
+        }
+        const ws = new WebSocket(url);
+        tradeWs = ws;
+        ws.onopen = () => {
+          if (ws !== tradeWs) return;
+          reconnects = 0;
+          log("Connected to " + activeAccount.account_type.toUpperCase() + " account " + activeAccount.account_id + ".");
+          ws.send(JSON.stringify({ balance: 1, subscribe: 1 }));
+          if (trade && trade.contractId) watchContract();
+        };
+        ws.onmessage = (event) => { if (ws === tradeWs) onTradeMessage(JSON.parse(event.data)); };
+        ws.onclose = () => { if (ws === tradeWs) onTradeClosed(); };
+      } catch (e) {
+        if (id !== connectionId) return;
+        if (e.status === 401) { logout("Your login has expired. Please log in again."); return; }
+        log("Could not connect: " + e.message, "loss");
+        $("live-balance").textContent = "Offline";
+        retryTrading();
+      }
+    }
+
+    function onTradeClosed() {
+      tradeWs = null;
+      if (botRunning) { stopBot(); log("Connection lost, so the bot was stopped.", "loss"); }
+      if (trade && !trade.contractId) unknownTrade();
+      $("live-balance").textContent = "Offline";
+      retryTrading();
+    }
+
+    function retryTrading() {
+      if (!loggedIn) return;
+      if (++reconnects > 5) { log("Still offline. Refresh the page to try again.", "loss"); return; }
+      const id = connectionId;
+      setTimeout(() => { if (loggedIn && id === connectionId) connectTrading(); }, 2000 * reconnects);
+    }
+
+    function unknownTrade() {
+      clearTimeout(trade.timer);
+      trade = null;
+      if (botRunning) stopBot();
+      log("Deriv did not confirm the last trade. Check your Deriv statement before you start again.", "loss");
+      updateControls();
+    }
+
+    function onTradeMessage(msg) {
+      if (msg.error) {
+        if (trade && msg.req_id === trade.reqId) {
+          clearTimeout(trade.timer);
+          trade = null;
+          stopBot();
+          log("Trade was not placed: " + msg.error.message + " The bot was stopped.", "loss");
+        } else {
+          log("Deriv: " + msg.error.message, "loss");
+        }
+        return;
+      }
+      if (msg.msg_type === "balance" && msg.balance) {
+        balance = Number(msg.balance.balance);
+        $("live-balance").textContent = balance.toFixed(2) + " " + msg.balance.currency;
+      } else if (msg.msg_type === "buy" && msg.buy && trade && msg.req_id === trade.reqId) {
+        clearTimeout(trade.timer);
+        trade.contractId = msg.buy.contract_id;
+        watchContract();
+      } else if (msg.msg_type === "proposal_open_contract" && msg.proposal_open_contract) {
+        const c = msg.proposal_open_contract;
+        if (trade && String(c.contract_id) === String(trade.contractId) &&
+            (Number(c.is_sold) === 1 || c.status === "won" || c.status === "lost")) settleTrade(Number(c.profit));
+      }
+    }
+
+    function watchContract() {
+      tradeWs.send(JSON.stringify({ proposal_open_contract: 1, contract_id: trade.contractId, subscribe: 1 }));
+    }
+
+    // ---------- Bot ----------
+    function startBot() {
+      if (botRunning || trade) return;
+      if (!tradeWs || tradeWs.readyState !== 1 || balance === null) { log("Not connected yet. Please wait a moment.", "loss"); return; }
+      const s = {
+        market: $("market-select").value,
+        strategy: $("strategy-select").value,
+        stake: round2(Number($("stake-input").value)),
+        multiplier: Number($("martingale-input").value),
+        takeProfit: Number($("tp-input").value),
+        stopLoss: Number($("sl-input").value)
+      };
+      if (!(s.stake >= 0.35)) { log("Initial stake must be at least 0.35.", "loss"); return; }
+      if (!(s.multiplier >= 1)) { log("Martingale must be 1 or more.", "loss"); return; }
+      if (!(s.takeProfit > 0) || !(s.stopLoss > 0)) { log("Take profit and stop loss must be more than 0.", "loss"); return; }
+      if (s.stake > s.stopLoss) { log("Your stake is bigger than your stop loss.", "loss"); return; }
+      if (!TWO_DECIMAL_CURRENCIES.includes(activeAccount.currency)) { log("This bot does not support " + activeAccount.currency + " accounts.", "loss"); return; }
+      if (activeAccount.account_type !== "demo" &&
+          !confirm("This is a REAL account. The bot will trade with real money and you can lose it. Continue?")) return;
+
+      settings = s;
+      currentStake = s.stake;
+      totalRuns = wins = losses = 0;
+      sessionProfit = 0;
+      recentDigits = [];
+      botRunning = true;
+      updateStats();
+      updateControls();
+      log("Bot started on " + s.market + ". Waiting for a signal...");
+    }
+
+    function stopBot() {
+      if (botRunning) log(trade ? "Bot stopped. The open trade will still finish." : "Bot stopped.");
+      botRunning = false;
+      updateControls();
+    }
+
+    function checkSignal() {
+      const last = (n, test) => recentDigits.length >= n && recentDigits.slice(-n).every(test);
+      const isOdd = (d) => d % 2 === 1;
+      const isEven = (d) => d % 2 === 0;
+      switch (settings.strategy) {
+        case "EVEN_AFTER_3_ODD": if (last(3, isOdd)) placeTrade("DIGITEVEN"); break;
+        case "ODD_AFTER_3_EVEN": if (last(3, isEven)) placeTrade("DIGITODD"); break;
+        case "OVER_2_AFTER_UNDER": if (last(2, (d) => d <= 2)) placeTrade("DIGITOVER", "2"); break;
+        case "INSTANT_EVEN": placeTrade("DIGITEVEN"); break;
+      }
+    }
+
+    function placeTrade(type, barrier) {
+      if (trade || !tradeWs || tradeWs.readyState !== 1) return;
+      // Checked BEFORE every trade: a loss here must never take you past the stop loss.
+      if (round2(sessionProfit - currentStake) < -settings.stopLoss) {
+        log("Next stake " + money(currentStake) + " could pass your stop loss of " + money(settings.stopLoss) + ".", "loss");
+        stopBot();
+        return;
+      }
+      if (currentStake > balance) { log("Balance is too low for the next stake.", "loss"); stopBot(); return; }
+
+      const parameters = {
+        contract_type: type,
+        currency: activeAccount.currency,
+        underlying_symbol: settings.market,
+        amount: currentStake,
+        basis: "stake",
+        duration: 1,
+        duration_unit: "t"
+      };
+      if (barrier) parameters.barrier = barrier;
+      trade = { reqId: Date.now() % 1000000000, stake: currentStake, contractId: null };
+      trade.timer = setTimeout(() => { if (trade && !trade.contractId) unknownTrade(); }, 15000);
+      tradeWs.send(JSON.stringify({ buy: "1", price: currentStake, parameters: parameters, req_id: trade.reqId }));
+      log("Buying " + type.replace("DIGIT", "") + (barrier ? " " + barrier : "") + " with " + money(currentStake) + "...");
+      updateControls();
+    }
+
+    function settleTrade(profit) {
+      trade = null;
+      recentDigits = [];   // wait for a fresh signal
+      totalRuns++;
+      sessionProfit = round2(sessionProfit + profit);
+      if (profit >= 0) {
+        wins++;
+        log("WON " + money(profit) + " | Session " + money(sessionProfit), "win");
+        currentStake = settings.stake;
+      } else {
+        losses++;
+        log("LOST " + money(profit) + " | Session " + money(sessionProfit), "loss");
+        currentStake = round2(currentStake * settings.multiplier);
+      }
+      updateStats();
+      if (botRunning && sessionProfit >= settings.takeProfit) { log("Take profit reached!", "win"); stopBot(); }
+      else if (botRunning && sessionProfit <= -settings.stopLoss) { log("Stop loss reached.", "loss"); stopBot(); }
+      updateControls();
+    }
+
+    // Keep both connections alive
+    setInterval(() => {
+      [publicWs, tradeWs].forEach((ws) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ ping: 1 })); });
+    }, 30000);
+
+    // ---------- Page start ----------
+    (async function init() {
+      const params = new URLSearchParams(location.search);
+      try {
+        if (params.has("code") || params.has("error")) {
+          await finishDerivLogin(params);
+        } else if (params.has("start_login")) {
+          await startDerivLogin();
+          return;
+        } else {
+          accessToken = sessionStorage.getItem("deriv_access_token") || "";
+          if (!accessToken || Date.now() >= Number(sessionStorage.getItem("deriv_token_expiry"))) return;
+        }
+        await openTerminal();
+      } catch (e) {
+        if (e.status === 401) logout("Your login has expired. Please log in again.");
+        else setStatus("Login failed: " + e.message, true);
+      }
+    })();
+  </script>
+</body>
+</html>
