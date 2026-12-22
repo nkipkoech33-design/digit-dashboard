@@ -18,12 +18,10 @@
     .btn-outline { border: 1px solid #4b5563; color: #f3f4f6; background: transparent; }
     .btn-outline:hover { border-color: #ffffff; }
 
-    /* Landing Hero (Shown before login) */
     .hero { text-align: center; padding: 80px 8% 60px; max-width: 850px; margin: auto; }
     .hero h1 { font-size: 2.6rem; margin-bottom: 18px; line-height: 1.2; }
     .hero p { font-size: 1.1rem; color: #9ca3af; margin-bottom: 30px; }
 
-    /* Trading Terminal (Shown after login) */
     #terminal { display: none; padding: 25px 6%; max-width: 1250px; margin: auto; }
     .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; background: #111827; border: 1px solid #1f2937; padding: 18px 22px; border-radius: 10px; margin-bottom: 22px; }
     .balance-tag { font-size: 1.4rem; font-weight: 700; color: #10b981; }
@@ -56,7 +54,6 @@
     </div>
   </header>
 
-  <!-- LANDING VIEW -->
   <section id="landing" class="hero">
     <h1>Automate Your Deriv Trades with Custom Smart Bots</h1>
     <p>Connect your Deriv Demo or Real account to run real-time Volatility Index digit strategies, automated recovery controls, and instant market execution.</p>
@@ -64,7 +61,6 @@
     <p id="auth-status" style="margin-top:18px; color:#10b981; font-size:0.95rem;"></p>
   </section>
 
-  <!-- LIVE TRADING TERMINAL -->
   <main id="terminal">
     <div class="top-bar">
       <div>
@@ -81,7 +77,6 @@
     </div>
 
     <div class="grid">
-      <!-- BOT CONFIGURATION -->
       <div class="panel">
         <h3>Bot Strategy Settings</h3>
 
@@ -122,7 +117,6 @@
         </div>
       </div>
 
-      <!-- LIVE MARKET & EXECUTION LOG -->
       <div class="panel">
         <h3>Live Market Feed & Trade Journal</h3>
 
@@ -166,21 +160,20 @@
 
   <script>
     const CLIENT_ID = "354XCSMl4V2V1mwZOfXOZ";
-    const REDIRECT_URI = "https://tajirimtarajiwa.site";
+    const REDIRECT_URI = "https://www.tajirimtarajiwa.site";
     const AUTH_HOST = ["auth", "deriv", "com"].join(".");
     const API_HOST = ["api", "derivws", "com"].join(".");
 
     let accessToken = localStorage.getItem("deriv_access_token") || "";
-    let accounts = [];
+    let accounts = new Array();
     let activeAccount = null;
     let publicWs = null;
     let tradeWs = null;
 
-    // Bot State
     let botRunning = false;
     let tradeInProgress = false;
     let currentStake = 1;
-    let recentDigits = [];
+    let recentDigits = new Array();
     let totalRuns = 0;
     let wins = 0;
     let losses = 0;
@@ -201,3 +194,9 @@
       const codeChallenge = base64UrlEncode(digest);
       const state = crypto.randomUUID();
 
+      sessionStorage.setItem("deriv_code_verifier", codeVerifier);
+      sessionStorage.setItem("deriv_oauth_state", state);
+
+      const query = new URLSearchParams({
+        response_type: "code",
+        client_id: CLIENT_ID,
