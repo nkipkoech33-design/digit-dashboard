@@ -645,6 +645,7 @@
     /* These lines keep their height, so that no box moves away while its list is open. */
     .bb-live { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .bb-often { font-size: 0.82rem; color: var(--muted); margin: 0.4rem 0.8rem 0; min-height: 2.7em; line-height: 1.35; } .bb-hedge .bb-pays { min-height: 5.6em; }
     #bb-recbox { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 3px solid #8A2A8F; } #bb-recbox h2 { font-size: 1.15rem; margin: 0; } #bb-recbox > p { margin: 0.2rem 0 0.6rem; } .bb-rule.rec > h3 { background: #8A2A8F; } .bb-mix + .bb-mix { margin-top: 0.35rem; } .bb-mix ~ .bb-small { margin-top: 0.4rem; }
+    .bb-place { border-top: 1px solid var(--line); margin-top: 0.45rem; padding-top: 0.35rem; } .bb-place > b { display: block; font-size: 0.85rem; font-weight: 800; margin-bottom: 0.2rem; } .bb-place.off > b { color: var(--muted); } .bb-place .bb-live { margin-top: 0.15rem; } :is(#bb-list, #bb-rec) .bb-place .bb-say input[type="number"] { width: 4rem; }
     body.own-bot #bot-fields { display: none !important; }
     @media (min-width: 761px) { #bb-fields { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
     .lap .page[data-page="builder"]:not([hidden]) { display: flex; flex-direction: column; gap: 0.6rem; } .lap .bb-top { flex: none; margin: 0; padding-block: 0.5rem !important; } .lap .bb-choose :is(select, .btn), .lap .bb-go .btn { min-height: 38px; }
@@ -1283,7 +1284,7 @@
               <div id="bb-list"></div>
               <button type="button" id="bb-more" class="btn btn-line">+ Add a rule</button>
               <div id="bb-recbox" hidden><h2>Recovery rules</h2><p class="small muted">Used only after a loss, until it is recovered. They have the same blocks as your normal rules.</p><div id="bb-rec"></div><button type="button" id="bb-recmore" class="btn btn-line">+ Add a recovery rule</button></div>
-              <details class="bb-help"><summary>How rules work</summary><p>The bot checks every market you chose, on every price. The first rule that is true buys its contract. While a signal is being traded, no new signal is taken.</p><p>A <b>Do not trade</b> rule comes before all others. While it is true, the bot opens no new trade on that market and ends a set early. Runs that have started are still finished, and so are recovery trades.</p><p>A digit <b>gains</b> when it is picked and its percentage goes up, such as 10%, 11%, 12%. It <b>falls</b> when an old pick leaves the window. The <b>hottest</b> digits are those picked most, with extra points for a percentage that rose over the last fifth of the window.</p><p>The <b>momentum score</b> counts RSI, MACD, Stochastic, Awesome Oscillator, rate of change and CCI, each above or below its middle. MACD is compared with its signal line.</p><p>A candle pattern, a cross or a Supertrend turn gives one signal for each candle. The other blocks can give a new signal as soon as the last one is finished.</p><p>Rules follow the past prices exactly. They do not make the next price easier to guess, so test every bot on Demo first.</p></details>
+              <details class="bb-help"><summary>How rules work</summary><p>The bot checks every market you chose, on every price. The first rule that is true buys its contract. While a signal is being traded, no new signal is taken.</p><p>A <b>Do not trade</b> rule comes before all others. While it is true, the bot opens no new trade on that market and ends a set early. Runs that have started are still finished, and so are recovery trades.</p><p>A digit <b>gains</b> when it is picked and its percentage goes up, such as 10%, 11%, 12%. It <b>falls</b> when an old pick leaves the window. The <b>hottest</b> digits are those picked most, with extra points for a percentage that rose over the last fifth of the window.</p><p>The <b>momentum score</b> counts RSI, MACD, Stochastic, Awesome Oscillator, rate of change and CCI, each above or below its middle. MACD is compared with its signal line.</p><p><b>Digit ranking</b> reads four places in one block: the most, second most, second least and least appearing digit. Every place that you use must be true. Choose "not used" for a place you do not need. Digits with the same percentage share a place.</p><p>A candle <b>opens without a wick</b> when the price never went to the other side of its open. A normal candle is the average height of the last candles, wicks included.</p><p>A candle pattern, a candle without a wick, a cross or a Supertrend turn gives one signal for each candle. The other blocks can give a new signal as soon as the last one is finished.</p><p>Rules follow the past prices exactly. They do not make the next price easier to guess, so test every bot on Demo first.</p></details>
             </div>
             <div class="panel" id="bb-money">
               <section class="bb-card c1"><h3>Markets</h3><details id="bb-dd" class="bb-dd"><summary aria-label="Markets"><b id="bb-marks"></b></summary><div class="bb-tools"><button type="button" id="bb-all">All</button><button type="button" id="bb-none">None</button></div><div id="bb-markets" role="group" aria-label="Markets"></div></details></section>
@@ -1475,7 +1476,7 @@
         <p>No strategy or bot on this site guarantees a profit. Only trade with money you can afford to lose.</p>
         <p>Dollar Heist is an independent site built on the Deriv API. It is not owned or run by Deriv. It may earn a commission on trades made here, which can lower your payout.</p>
         <p>Lightweight Charts™. Copyright © 2026 TradingView, Inc.</p></details>
-      <span>Version 45. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
+      <span>Version 46. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
     </div>
   </footer>
 
@@ -4762,6 +4763,9 @@
     const BB_ITEMS = [..."0123456789"].map((x) => [x, x]).concat([["E", "Even"], ["O", "Odd"]]);
     const bbLevel = (start) => bbPick("op", "Above or below", [["above", "above"], ["below", "below"]], start);
     const BB_CANDLES = BB_FRAMES.slice(1);
+    // The four places of Digit ranking: its number, name and starting values.
+    const BB_PLACES = [["1", "Most", "even", "min", 14], ["2", "Second most", "even", "min", 12], ["9", "Second least", "odd", "max", 9], ["10", "Least", "odd", "max", 7]];
+    const BB_RANKED = [["off", "not used"], ["any", "any digit"], ["even", "even"], ["odd", "odd"], ["over", "Over"], ["under", "Under"], ["digit", "Digit"]];
     // Each block is a sentence: words and boxes to fill in.
     const BLOCKS = {
       share: { name: "Percentage", say: [BB_SIDE, "is", bbPick("op", "Above or below", [["above", "above"], ["below", "below"]], "above"), bbNum("v", "Percent", 0, 100, 55, "any"), "% of the last", bbNum("n", "Ticks", 5, 1000, 100), "ticks", bbPick("move", "Direction", [["any", "in any direction"], ["up", "and increasing"], ["down", "and falling"]], "any")] },
@@ -4770,13 +4774,14 @@
       entry: { name: "Entry 2: run, then pattern", say: ["Wait for more than", bbNum("n", "Number of ticks", 1, 20, 5), bbPick("run", "Run of", [["any", "evens or odds"], ["even", "evens"], ["odd", "odds"]], "any"), "in a row, then the pattern", bbPick("is", "Pattern", [["EO", "Even, Odd"], ["OE", "Odd, Even"]], "EO"), "within", bbNum("w", "Ticks after the run", 2, 50, 10), "ticks"] },
       gain: { name: "Gaining digits", say: ["At least", bbNum("n1", "Number of digits", 1, 10, 3), bbGroup("side", "d", "even"), "digits are", bbPick("is", "State", BB_STATES, "up"), "and at least", bbNum("n2", "Number of digits", 0, 10, 3), bbGroup("side2", "d2", "odd"), "digits are", bbPick("is2", "State", BB_STATES, "not"), "in the last", bbNum("n", "Ticks", 10, 1000, 100), "ticks. Gaining means", bbNum("r", "Rises in a row", 1, 10, 2), "rises in a row"] },
       hot: { name: "Hot digits", say: ["At least", bbNum("n1", "Number of digits", 1, 5, 3), bbGroup("side", "d", "even"), "digits are hot in the last", bbNum("n", "Ticks", 10, 1000, 100), "ticks. Hot means one of the", bbNum("top", "Top", 1, 5, 4), "hottest digits", bbPick("is", "What hot means", [["both", "by picks and rise together"], ["most", "by picks only"], ["fast", "by rise only"]], "both")] },
-      top: { name: "Digit ranking", say: ["The", bbPick("is", "Place", [["1", "most"], ["2", "second most"], ["9", "second least"], ["10", "least"]], "1"), "appearing digit is", Object.assign(bbPick("side", "Which digit", [["any", "any digit"], ["even", "even"], ["odd", "odd"], ["over", "Over"], ["under", "Under"], ["digit", "Digit"]], "even"), { digit: "d" }), "with", bbPick("op", "At least or at most", [["min", "at least"], ["max", "at most"]], "min"), bbNum("v", "Percent", 0, 100, 15, "any"), "% in the last", bbNum("n", "Ticks", 10, 1000, 100), "ticks"] },
+      top: { name: "Digit ranking", say: [...BB_PLACES.flatMap(([p, name, side, op, v]) => [Object.assign(bbPick("s" + p, name + " appearing digit", BB_RANKED, side), { digit: "d" + p }), Object.assign(bbPick("o" + p, name + ", at least or at most", [["min", "at least"], ["max", "at most"]], op), { on: "s" + p }), Object.assign(bbNum("v" + p, name + " percent", 0, 100, v, "any"), { on: "s" + p })]), bbNum("n", "Ticks", 10, 1000, 100)] },
       seq: { name: "Digit sequence", say: ["The last digits were", { f: "list", label: "Digits", seq: true, start: ["4", "5", "7"] }, bbPick("is", "Order", [["order", "in this order, newest last"], ["any", "in any order"]], "order")] },
       set: { name: "Digit list", say: [bbPick("is", "How many", [["any", "Any"], ["all", "All"], ["none", "None"]], "any"), "of these digits", { f: "list", label: "Digits", set: true, start: ["4", "5"] }, "came in the last", bbNum("n", "Ticks", 1, 100, 1), "ticks"] },
       move: { name: "Market movement", say: ["In the last", bbNum("n", "Ticks", 5, 150, 20), "ticks the price moved", bbPick("op", "More or less", [["above", "more"], ["below", "less"]], "above"), "than", bbNum("v", "Times", 0.1, 10, 1.3, "any"), "times its usual move"] },
       gone: { name: "Missing", say: [Object.assign({}, BB_SIDE, { start: "digit" }), "has not come for", bbNum("n", "Ticks", 1, 500, 20), "or more ticks"] },
       touch: { name: "Line touch", say: ["Price touches", bbPick("line", "Line", [["any", "any line"], ["support", "support"], ["resistance", "resistance"], ["up", "a rising trend line"], ["down", "a falling trend line"]], "any"), "touched", bbNum("n", "Earlier touches", 2, 10, 2), "or more times before"] },
       pattern: { name: "Candle pattern", say: [bbPick("is", "Pattern", [["pin0", "Bullish pin bar"], ["pin1", "Bearish pin bar"], ["engulf0", "Bullish engulfing"], ["engulf1", "Bearish engulfing"], ["dbl0", "Double bottom"], ["dbl1", "Double top"]], "engulf0"), "just closed on", bbPick("g", "Candles", BB_CANDLES, "60")] },
+      nowick: { name: "Candle opens without a wick", say: ["The", bbPick("when", "Which candle", [["now", "candle forming now"], ["last", "candle that just closed"]], "now"), "on", bbPick("g", "Candles", BB_CANDLES, "60"), "is", bbPick("is", "Direction", [["up", "bullish (going up)"], ["down", "bearish (going down)"], ["any", "bullish or bearish"]], "up"), "with no wick where it opened. It has moved at least", bbNum("v", "Move", 0, 500, 50, "any"), "% of a normal candle. A wick up to", bbNum("m", "Wick allowed", 0, 50, 0, "any"), "% of the candle still counts as no wick"] },
       bb: { name: "Bollinger Bands", say: ["Price is", bbPick("is", "Place", [["over", "above the upper band"], ["under", "below the lower band"], ["high", "above the middle"], ["low", "below the middle"]], "under"), "on", bbPick("g", "Candles", BB_FRAMES, "60"), "(period", bbNum("n", "Period", 2, 200, 20), ", width", bbNum("m", "Deviations", 0.5, 5, 2, 0.1), ")"] },
       macd: { name: "MACD", say: ["MACD", bbPick("is", "State", [["above", "is above its signal line"], ["below", "is below its signal line"], ["up", "crosses up"], ["down", "crosses down"]], "above"), "on", bbPick("g", "Candles", BB_FRAMES, "60")] },
       rsi: { name: "RSI", say: ["RSI", bbNum("n", "Period", 2, 100, 14), "is", bbPick("op", "Above or below", [["above", "above"], ["below", "below"]], "below"), bbNum("v", "Level", 1, 99, 30, "any"), "on", bbPick("g", "Candles", BB_FRAMES, "60")] },
@@ -4836,6 +4841,8 @@
       entry: ["Run, then Even/Odd pattern", () => bbBlank("Run, then pattern", [bbRule([bbBlock("entry", { is: "EO" }), bbBlock("hot", { side: "odd", n1: 2, top: 3 })], { c: "odd" }), bbRule([bbBlock("entry", { is: "OE" }), bbBlock("hot", { side: "even", n1: 2, top: 3 })], { c: "even" })])],
       avoid: ["Gaining digits, with digits to avoid", () => bbBlank("Gaining digits", [bbRule([bbBlock("set", { list: ["4", "5"], n: 1 })], { c: "none" }), bbRule([bbBlock("gain")], { c: "even" }), bbRule([bbBlock("gain", { side: "odd", side2: "even" })], { c: "odd" })])],
       power: ["Momentum score", () => bbBlank("Momentum score", [bbRule([bbBlock("score"), bbBlock("adx")], { c: "rise", len: 1, unit: "m" }), bbRule([bbBlock("score", { is: "down" }), bbBlock("adx", { is: "down" })], { c: "fall", len: 1, unit: "m" })])],
+      rank: ["Digit ranking, four places", () => bbBlank("Digit ranking", [bbRule([bbBlock("top")], { c: "even" }), bbRule([bbBlock("top", { s1: "odd", s2: "odd", s9: "even", s10: "even" })], { c: "odd" })])],
+      nowick: ["Candle without a wick", () => bbBlank("Candle without a wick", [bbRule([bbBlock("nowick")], { c: "rise", len: 1, unit: "m" }), bbRule([bbBlock("nowick", { is: "down" })], { c: "fall", len: 1, unit: "m" })])],
       hedge: ["Hedge on a line touch", () => bbBlank("Hedge on a line touch", [bbHedgeRule([bbBlock("touch")], "touch")])],
       calm: ["Hedges for calm and lively markets", () => bbBlank("Calm and lively hedges", [bbHedgeRule([bbBlock("move", { op: "below", v: 0.8 })], "stays"), bbHedgeRule([bbBlock("move", { op: "above", v: 1.3 })], "touch")])],
       rec: ["Even/Odd with its own recovery", () => bbBlank("Own recovery", ["even", "odd"].map((c) => bbRule([bbBlock("share", { side: c, v: 52, n: 100 })], { c: c })), { method: "blocks", pct: 100, rec: [bbRule([bbBlock("turn", { side: "under", d: 3, n: 2 })], { c: "over", d: 2 }), bbRule([bbBlock("turn", { side: "over", d: 6, n: 2 })], { c: "under", d: 7 })] })],
@@ -4850,6 +4857,17 @@
     // Whatever was saved is checked piece by piece, so a damaged or old bot can never stop the page.
     const bbClamp = (v, min, max, start, step) => { const n = Number(v); if (v === null || v === "" || !Number.isFinite(n)) return start; const kept = Math.min(max, Math.max(min, n)); return step === 1 ? Math.round(kept) : kept; };
     const bbOne = (v, list, start) => list.includes(String(v)) ? String(v) : start;
+    // Before version 46 a Digit ranking block had one place. It becomes a block with only that place in use.
+    function bbOldRank(w) {
+      if (!w || (w.k !== "rank" && w.k !== "top") || w.s1 !== undefined || w.is === undefined) return w;
+      const p = w.k === "rank" ? (w.is === "least" ? "10" : "1") : bbOne(w.is, BB_PLACES.map((x) => x[0]), "1"), out = { k: "top", n: w.n };
+      BB_PLACES.forEach(([x]) => { out["s" + x] = "off"; });
+      out["s" + p] = w.k === "rank" ? "digit" : w.side;
+      out["d" + p] = w.d;
+      out["o" + p] = w.k === "rank" ? "min" : w.op;
+      out["v" + p] = w.k === "rank" ? 0 : w.v;
+      return out;
+    }
     function bbClean(raw) {
       if (!raw || typeof raw !== "object") return null;
       const b = bbBlank(String(raw.name || "My bot").slice(0, 40), []);
@@ -4868,7 +4886,7 @@
       const take = (from, to, most, rec) => (Array.isArray(from) ? from : []).slice(0, most).forEach((r) => {
         if (!r || typeof r !== "object" || (rec && r.buy && r.buy.c === "both")) return;
         const buy = r.buy || {}, c = bbOne(buy.c, BB_BUYS.map((x) => x[0]), "even"), unit = c === "rise" || c === "fall" ? bbOne(buy.unit, ["t", "s", "m"], "t") : "t", U = BB_UNITS[unit];
-        to.push(bbRule((Array.isArray(r.when) ? r.when : []).map((w) => w && w.k === "rank" ? { k: "top", is: w.is === "least" ? "10" : "1", side: "digit", d: w.d, op: "min", v: 0, n: w.n } : w).filter((w) => w && Object.prototype.hasOwnProperty.call(BLOCKS, w.k)).slice(0, BB_MOST.blocks).map((w) => {
+        to.push(bbRule((Array.isArray(r.when) ? r.when : []).map(bbOldRank).filter((w) => w && Object.prototype.hasOwnProperty.call(BLOCKS, w.k)).slice(0, BB_MOST.blocks).map((w) => {
           const out = { k: w.k };
           bbFields(w.k).forEach((x) => { out[x.f] = x.f === "list" ? bbCleanList(w.list, x) : x.options ? bbOne(w[x.f], x.options.map((o) => o[0]), x.start) : bbClamp(w[x.f], x.min, x.max, x.start, x.step); });
           bbFields(w.k).filter((x) => x.digit).forEach((x) => { out[x.digit] = digit(out[x.f], w[x.digit]); });
@@ -5178,9 +5196,17 @@
         const hot = bbHot(list, n, w.top, w.is), mine = bbMembers(w.side, w.d).filter((x) => hot[x]);
         return { ok: mine.length >= w.n1, now: mine.length + " hot" + (mine.length ? " (" + mine.join(", ") + ")" : "") };
       }
-      if (w.k === "top") {          // digits with the same count share a place
-        const c = bbCounts(list, n, 0), count = c.slice().sort((x, y) => y - x)[Number(w.is) - 1], same = c.map((x, d) => x === count ? d : -1).filter((d) => d >= 0), pct = count / n * 100;
-        return { ok: same.some((d) => bbIn(w.side, w.d, d)) && (w.op === "min" ? pct >= w.v - 1e-9 : pct <= w.v + 1e-9), now: "digit " + same.join(" or ") + ", " + pct.toFixed(1) + "%" };
+      if (w.k === "top") {          // digits with the same count share a place, but one digit never fills two places
+        const c = bbCounts(list, n, 0), order = c.slice().sort((x, y) => y - x), free = [];
+        const rows = BB_PLACES.map(([p]) => {
+          const count = order[Number(p) - 1], same = c.map((x, d) => x === count ? d : -1).filter((d) => d >= 0), pct = count / n * 100, used = w["s" + p] !== "off";
+          const fit = used && (w["o" + p] === "min" ? pct >= w["v" + p] - 1e-9 : pct <= w["v" + p] + 1e-9) ? same.filter((d) => bbIn(w["s" + p], w["d" + p], d)) : [];
+          if (used) free.push(fit);
+          return { p: p, used: used, ok: fit.length > 0, now: (same.length > 3 ? same.length + " digits" : "digit " + same.join(" or ")) + ", " + pct.toFixed(1) + "%" };
+        });
+        const place = (i, taken) => i === free.length || free[i].some((d) => !taken.includes(d) && place(i + 1, taken.concat(d))), used = rows.filter((x) => x.used), good = used.filter((x) => x.ok).length;
+        const ok = used.length > 0 && place(0, []);
+        return { ok: ok, now: good + " of " + used.length + " true" + (good === used.length && !ok ? ", but only with one digit twice" : ""), rows: rows };
       }
       if (w.k === "seq") {
         const m = w.list.length, got = list.slice(-m).map((p) => p.d), fits = (x, d) => x === "E" ? d % 2 === 0 : x === "O" ? d % 2 === 1 : Number(x) === d;
@@ -5257,6 +5283,14 @@
         const found = bbPatterns(code, w.g);
         return !found ? bbWait("Loading candles") : { ok: found.includes(w.is), now: found.includes(w.is) ? "Yes" : "Not on the last candle" };
       }
+      if (w.k === "nowick") {
+        const C = bbBars(code, list, w.g);
+        if (!C) return bbWait("Loading candles");
+        const x = C[C.length - (w.when === "now" ? 1 : 2)], usual = averageRange(C.slice(0, -1)), up = x.c > x.o, tall = x.h - x.l;
+        if (x.c === x.o || !tall || !usual) return { ok: false, now: "No direction yet" };
+        const wick = (up ? x.o - x.l : x.h - x.o) / tall * 100, move = Math.abs(x.c - x.o) / usual * 100;
+        return { ok: wick <= w.m + 1e-6 && move >= w.v - 1e-6 && (w.is === "any" || (w.is === "up") === up), now: (up ? "bullish" : "bearish") + ", " + (wick < 1e-6 ? "no wick" : "wick " + Math.max(1, Math.round(wick)) + "%") + ", moved " + Math.round(move) + "%" };
+      }
       const B = bbBars(code, list, w.g), price = last.q;
       if (!B) return bbWait("Loading candles");
       const end = (values, ago) => { const v = values[values.length - 1 - (ago || 0)]; return v === undefined ? null : v; }, decimals = decimalsOf(code);
@@ -5309,7 +5343,7 @@
 
     // Blocks that stay true for a whole candle give one signal for each candle.
     const BB_TURNS = { macd: ["up", "down"], sto: ["up", "down"], ao: ["up", "down"], st: ["tup", "tdown"] };
-    const bbCandleBlock = (w) => w.k === "pattern" ? Number(w.g) : BB_TURNS[w.k] && BB_TURNS[w.k].includes(w.is) ? Number(w.g) : 0;
+    const bbCandleBlock = (w) => w.k === "pattern" || w.k === "nowick" ? Number(w.g) : BB_TURNS[w.k] && BB_TURNS[w.k].includes(w.is) ? Number(w.g) : 0;
 
     // The blocks of a rule that are true, or null when the rule is not.
     function bbTrue(rule, code, list) {
@@ -5535,10 +5569,10 @@
       for (const [r, id] of bbAllRules(b)) {
         const at = (c, f) => '[data-r="' + id + '"][data-c="' + c + '"][data-f="' + f + '"]', name = bbNameOf(id);
         if (!r.when.length) return bad('.bb-add[data-r="' + id + '"]', name + " has no block. Add one, or delete the rule.");
-        for (let c = 0; c < r.when.length; c++) for (const x of bbFields(r.when[c].k)) if (!x.options && x.f !== "list" && off(r.when[c][x.f], x.min, x.max, x.step)) return bad(at(c, x.f), name + ", " + BLOCKS[r.when[c].k].name + ": " + x.label.toLowerCase() + " must be from " + x.min + " to " + x.max + ".");
+        for (let c = 0; c < r.when.length; c++) for (const x of bbFields(r.when[c].k)) if (!x.options && x.f !== "list" && !(x.on && r.when[c][x.on] === "off") && off(r.when[c][x.f], x.min, x.max, x.step)) return bad(at(c, x.f), name + ", " + BLOCKS[r.when[c].k].name + ": " + x.label.toLowerCase() + " must be from " + x.min + " to " + x.max + ".");
         for (let c = 0; c < r.when.length; c++) {
           const w = r.when[c], few = (n, side, d, f) => n > bbMembers(side, d).length ? bad(at(c, f), name + ", " + BLOCKS[w.k].name + ": only " + bbMembers(side, d).length + (bbMembers(side, d).length === 1 ? " digit fits" : " digits fit") + " that, so ask for fewer.") : null;
-          const wrong = w.k === "gain" ? few(w.n1, w.side, w.d, "n1") || few(w.n2, w.side2, w.d2, "n2") : w.k === "hot" ? few(w.n1, w.side, w.d, "n1") || (w.n1 > w.top ? bad(at(c, "n1"), name + ", Hot digits: only " + w.top + " digits can be hot, so ask for " + w.top + " or fewer.") : null) : w.k === "set" && !w.list.length ? bad('[data-r="' + id + '"][data-c="' + c + '"][data-do="digit"]', name + ", " + BLOCKS[w.k].name + ": tap at least one digit.") : null;
+          const wrong = w.k === "gain" ? few(w.n1, w.side, w.d, "n1") || few(w.n2, w.side2, w.d2, "n2") : w.k === "hot" ? few(w.n1, w.side, w.d, "n1") || (w.n1 > w.top ? bad(at(c, "n1"), name + ", Hot digits: only " + w.top + " digits can be hot, so ask for " + w.top + " or fewer.") : null) : w.k === "top" && BB_PLACES.every(([p]) => w["s" + p] === "off") ? bad(at(c, "s1"), name + ", Digit ranking: use at least one of the four places.") : w.k === "set" && !w.list.length ? bad('[data-r="' + id + '"][data-c="' + c + '"][data-do="digit"]', name + ", " + BLOCKS[w.k].name + ": tap at least one digit.") : null;
           if (wrong) return wrong;
         }
         if (r.buy.c === "none") continue;
@@ -5645,10 +5679,18 @@
         block("What it pays", "", '<p class="small bb-pays" data-pays="' + r + '"></p>') + "</ol>";
     }
 
+    // Digit ranking: one line for each place, with what that place reads now.
+    function bbRankHtml(w, at, r, c) {
+      return '<div class="bb-say"><span>In the last</span>' + bbNumber(at("n"), "Ticks", 10, 1000, 1, w.n) + "<span>ticks</span></div>" + BB_PLACES.map(([p, name]) => {
+        const s = w["s" + p], used = s !== "off";
+        return '<div class="bb-place' + (used ? "" : " off") + '"><b>' + name + ' appearing</b><div class="bb-say">' + bbSelect(at("s" + p), name + " appearing digit", BB_RANKED, s) + (bbNeedsDigit(s) ? bbDigitBox(at("d" + p), s, w["d" + p]) : "") +
+          (used ? bbSelect(at("o" + p), name + ", at least or at most", [["min", "at least"], ["max", "at most"]], w["o" + p]) + bbNumber(at("v" + p), name + " percent", 0, 100, "any", w["v" + p]) + "<span>%</span>" : "") + '</div><p class="bb-live" data-place="' + r + "/" + c + "/" + p + '"></p></div>';
+      }).join("");
+    }
     function bbBlockHtml(w, r, c) {
       const at = (f) => 'data-r="' + r + '" data-c="' + c + '" data-f="' + f + '"', B = BLOCKS[w.k];
-      return '<li class="bb-block k-' + w.k + '"><div class="bb-tag"><b>' + B.name + '</b><button type="button" class="bb-x" data-do="cut" data-r="' + r + '" data-c="' + c + '" aria-label="Remove this ' + B.name + ' block">&times;</button></div><div class="bb-say">' +
-        B.say.map((x) => typeof x === "string" ? "<span>" + x + "</span>" : x.f === "list" ? bbListHtml(w, x, r, c) : x.options ? bbSelect(at(x.f), x.label, x.options, w[x.f]) + (x.digit && bbNeedsDigit(w[x.f]) ? bbDigitBox(at(x.digit), w[x.f], w[x.digit]) : "") : bbNumber(at(x.f), x.label, x.min, x.max, x.step, w[x.f])).join("") +
+      return '<li class="bb-block k-' + w.k + '"><div class="bb-tag"><b>' + B.name + '</b><button type="button" class="bb-x" data-do="cut" data-r="' + r + '" data-c="' + c + '" aria-label="Remove this ' + B.name + ' block">&times;</button></div>' + (w.k === "top" ? bbRankHtml(w, at, r, c) + '<div class="bb-say">' : '<div class="bb-say">' +
+        B.say.map((x) => typeof x === "string" ? "<span>" + x + "</span>" : x.f === "list" ? bbListHtml(w, x, r, c) : x.options ? bbSelect(at(x.f), x.label, x.options, w[x.f]) + (x.digit && bbNeedsDigit(w[x.f]) ? bbDigitBox(at(x.digit), w[x.f], w[x.digit]) : "") : bbNumber(at(x.f), x.label, x.min, x.max, x.step, w[x.f])).join("")) +
         '</div><p class="bb-live" data-live="' + r + "/" + c + '"></p></li>';
     }
 
@@ -5658,7 +5700,7 @@
       return '<section class="bb-rule' + (rec ? " rec" : "") + '" data-rule="' + r + '"><h3><span>' + bbNameOf(r) + '</span><b class="bb-lamp" data-lamp="' + r + '"></b><span class="bb-tools">' + (count < most ? '<button type="button" data-do="twin" data-r="' + r + '">Copy</button>' : "") + (count > 1 ? '<button type="button" data-do="drop" data-r="' + r + '">Delete</button>' : "") + "</span></h3>" + '<p class="bb-often" data-often="' + r + '"></p>' +
         '<div class="bb-if"><b>IF</b>' + (rule.when.length > 1 ? bbSelect('data-r="' + r + '" data-f="all"', "How the blocks are joined", [["all", "all of these are true"], ["any", "any one of these is true"]], rule.all ? "all" : "any") : "<span>this is true</span>") + "</div>" +
         "<ol>" + rule.when.map((w, c) => bbBlockHtml(w, r, c)).join("") + "</ol>" +
-        (rule.when.length < BB_MOST.blocks ? '<select class="bb-add" data-r="' + r + '" aria-label="Add a block to rule ' + (r + 1) + '"><option value="">+ Add a block</option>' + [["Digits", ["share", "gain", "hot", "top", "seq", "set", "gone"]], ["Entry methods", ["row", "turn", "entry"]], ["Lines and candles", ["touch", "pattern"]], ["Good for hedging", ["move"]], ["Momentum", ["score", "rsi", "macd", "sto", "adx", "st", "cci", "roc", "ao"]], ["Averages and bands", ["bb", "ma"]]].map(([name, keys]) => '<optgroup label="' + name + '">' + keys.map((k) => '<option value="' + k + '">' + BLOCKS[k].name + "</option>").join("") + "</optgroup>").join("") + "</select>" : "") +
+        (rule.when.length < BB_MOST.blocks ? '<select class="bb-add" data-r="' + r + '" aria-label="Add a block to rule ' + (r + 1) + '"><option value="">+ Add a block</option>' + [["Digits", ["share", "gain", "hot", "top", "seq", "set", "gone"]], ["Entry methods", ["row", "turn", "entry"]], ["Lines and candles", ["touch", "pattern", "nowick"]], ["Good for hedging", ["move"]], ["Momentum", ["score", "rsi", "macd", "sto", "adx", "st", "cci", "roc", "ao"]], ["Averages and bands", ["bb", "ma"]]].map(([name, keys]) => '<optgroup label="' + name + '">' + keys.map((k) => '<option value="' + k + '">' + BLOCKS[k].name + "</option>").join("") + "</optgroup>").join("") + "</select>" : "") +
         '<div class="bb-then' + (buy.c === "none" ? " no" : "") + '"><b>' + (buy.c === "none" ? "THEN" : "THEN buy") + "</b>" + bbSelect(at("c"), "Contract", rec ? BB_BUYS.filter((x) => x[0] !== "both") : BB_BUYS, buy.c) + (buy.c === "both" ? bbPairHtml(rule, r) : buy.c === "none" ? "<span>on that market, whatever the other rules say</span>" : (bbNeedsDigit(buy.c) ? bbDigitBox(at("d"), buy.c, buy.d) : "") + "<span>for</span>" + bbNumber(at("len"), "Duration", U[1], U[2], 1, buy.len) + (rf ? bbSelect(at("unit"), "Time unit", Object.keys(BB_UNITS).map((u) => [u, BB_UNITS[u][0]]), buy.unit) : "<span>ticks</span>")) + "</div></section>";
     }
 
@@ -5767,6 +5809,7 @@
           const text = (x.ok ? "✓ " : "") + "Now: " + x.now;
           if (el.textContent !== text) el.textContent = text;
           el.dataset.on = x.wait ? "wait" : x.ok ? "yes" : "no";
+          if (x.rows) x.rows.forEach((y) => { const line = document.querySelector('[data-place="' + r + "/" + c + "/" + y.p + '"]'), say = (y.ok ? "✓ " : "") + "Now: " + y.now; if (!line) return; if (line.textContent !== say) line.textContent = say; line.dataset.on = y.ok ? "yes" : "no"; });
         });
         const lamp = document.querySelector('[data-lamp="' + r + '"]');
         if (lamp) { const text = good ? (rule.buy.c === "none" ? "Keeps the bot out now" : "True now") : ""; if (lamp.textContent !== text) lamp.textContent = text; }
