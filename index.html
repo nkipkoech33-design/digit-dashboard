@@ -627,7 +627,7 @@
     .bb-rule ol { list-style: none; display: grid; gap: 0.45rem; padding: 0 0.6rem; } .bb-block { --k: #0A7468; border: 1px solid var(--line); border-left: 6px solid var(--k); border-radius: 8px; background: var(--sunk); padding: 0.35rem 0.6rem 0.4rem; }
     .k-row, .k-turn { --k: #5B3FD0; } .k-touch, .k-pattern { --k: #1D5BB8; } .k-bb, .k-macd, .k-rsi, .k-ma { --k: #B01E4B; }
     .bb-tag { display: flex; align-items: center; justify-content: space-between; } .bb-tag b { font-size: 0.85rem; font-weight: 800; } .bb-x { font: 700 1.25rem/1 system-ui, sans-serif; width: 34px; height: 30px; margin-right: -0.35rem; color: var(--muted); background: none; border: 0; border-radius: 6px; cursor: pointer; } .bb-x:hover { color: var(--loss); }
-    .bb-say { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.4rem; } #bb-list :is(.bb-say, .bb-if, .bb-then) :is(select, input) { width: auto; min-width: 0; max-width: 100%; min-height: 38px; padding: 0.15rem 0.45rem; font-weight: 700; } #bb-list :is(.bb-say, .bb-then) input[type="number"] { width: 4.9rem; }
+    .bb-say { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.4rem; } :is(#bb-list, #bb-rec) :is(.bb-say, .bb-if, .bb-then) :is(select, input) { width: auto; min-width: 0; max-width: 100%; min-height: 38px; padding: 0.15rem 0.45rem; font-weight: 700; } :is(#bb-list, #bb-rec) :is(.bb-say, .bb-then) input[type="number"] { width: 4.9rem; }
     .bb-live { font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-top: 0.25rem; min-height: 1.3em; } .bb-live[data-on="yes"] { color: var(--win); font-weight: 750; }
     .bb-add { width: calc(100% - 1.2rem); margin: 0.5rem 0.6rem 0; font-weight: 700; border-style: dashed; background: none; } .bb-help { margin-top: 0.8rem; } .bb-help summary { cursor: pointer; font-weight: 700; min-height: 34px; } .bb-help p { font-size: 0.9rem; margin: 0.3rem 0; }
     .bb-card { --step: #0A7468; border: 1px solid var(--line); border-radius: 10px; padding: 0 0.7rem 0.7rem; } .bb-card + .bb-card { margin-top: 0.7rem; } .bb-card.c2 { --step: #A84300; } .bb-card.c3 { --step: #8A2A8F; } .bb-card.c4 { --step: #1D5BB8; } .bb-card.c5 { --step: #5B3FD0; } .bb-card > h3 { background: var(--step); color: #fff; font-weight: 800; font-size: 0.98rem; margin: 0 -0.7rem 0.55rem; padding: 0.25rem 0.7rem; border-radius: 9px 9px 0 0; }
@@ -638,13 +638,20 @@
     .bb-small { font: 800 1.1rem/1 system-ui, sans-serif; width: 38px; height: 38px; color: var(--text); background: var(--panel); border: 1px solid var(--muted); border-radius: 8px; cursor: pointer; } .bb-small:disabled { opacity: 0.4; cursor: not-allowed; } .bb-seq, .bb-digits { display: flex; flex-wrap: wrap; gap: 0.25rem; }
     .bb-digits button { font: inherit; font-weight: 800; width: 36px; height: 38px; color: var(--text); background: var(--panel); border: 1px solid var(--muted); border-radius: 7px; cursor: pointer; } .bb-digits button[aria-pressed="true"] { background: var(--k); border-color: var(--k); color: #fff; } .phone .bb-small { width: 44px; height: 44px; } .phone .bb-digits { display: grid; grid-template-columns: repeat(5, 1fr); flex: 1 1 100%; } .phone .bb-digits button { width: auto; height: 44px; }
     .k-gain, .k-hot, .k-top, .k-gone { --k: #0A7468; } .k-seq, .k-set { --k: #A84300; } .k-entry { --k: #5B3FD0; } .k-sto, .k-adx, .k-st, .k-cci, .k-roc, .k-ao, .k-score { --k: #B01E4B; } .bb-then.no { background: #C2274522; } .bb-then p { flex: 1 1 100%; } .bb-pays { font-weight: 600; } .gap2 { margin-top: 0.5rem; } .bb-card input[type="time"] { display: block; min-height: 40px; margin-top: 0.15rem; padding: 0.2rem 0.5rem; font-weight: 700; } .phone .bb-card input[type="time"] { min-height: 44px; }
+    .bb-go #bb-reset { min-width: 0; } .phone .bb-go #bb-reset { flex: 0 1 96px; } #c-reset { flex: 0 1 auto; padding-inline: 0.8rem; }
+    #bb-tools { margin-bottom: 0.7rem; } #bb-tools[hidden], .phone #bb-tools.ph-off { display: none !important; } #bb-tools:not([hidden]) { display: grid; gap: 0.9rem 1.4rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); } #bb-tools h3 { font-size: 1rem; overflow-wrap: anywhere; } #bb-tools p { margin: 0.2rem 0 0; } .bm-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.45rem; } .bm-row .btn, #bm-bin .btn { min-height: 42px; padding: 0.2rem 0.8rem; font-size: 0.92rem; }
+    #bm-bin { list-style: none; padding: 0; margin: 0.3rem 0 0; max-height: 190px; overflow-y: auto; } #bm-bin li { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.25rem 0; } #bm-bin span { min-width: 0; overflow-wrap: anywhere; font-size: 0.92rem; } .lap #bb-tools { flex: none; max-height: 46vh; overflow-y: auto; margin: 0; } #bb-manage[aria-expanded="true"] { background: var(--text); color: var(--panel); }
+    .bb-rule .bb-then ol.bb-hedge { flex: 1 1 100%; padding: 0; } .k-hedge { --k: #0B5E8A; } .k-move { --k: #1D5BB8; }
+    /* These lines keep their height, so that no box moves away while its list is open. */
+    .bb-live { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .bb-often { font-size: 0.82rem; color: var(--muted); margin: 0.4rem 0.8rem 0; min-height: 2.7em; line-height: 1.35; } .bb-hedge .bb-pays { min-height: 5.6em; }
+    #bb-recbox { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 3px solid #8A2A8F; } #bb-recbox h2 { font-size: 1.15rem; margin: 0; } #bb-recbox > p { margin: 0.2rem 0 0.6rem; } .bb-rule.rec > h3 { background: #8A2A8F; } .bb-mix + .bb-mix { margin-top: 0.35rem; } .bb-mix ~ .bb-small { margin-top: 0.4rem; }
     body.own-bot #bot-fields { display: none !important; }
     @media (min-width: 761px) { #bb-fields { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
     .lap .page[data-page="builder"]:not([hidden]) { display: flex; flex-direction: column; gap: 0.6rem; } .lap .bb-top { flex: none; margin: 0; padding-block: 0.5rem !important; } .lap .bb-choose :is(select, .btn), .lap .bb-go .btn { min-height: 38px; }
     .lap #bb-body:not([hidden]) { flex: 1; min-height: 0; grid-template: minmax(0, 1fr) / minmax(0, 2.5fr) minmax(290px, 1fr); } .lap #bb-fields { min-height: 0; height: 100%; grid-template: minmax(0, 1fr) / minmax(0, 1.55fr) minmax(310px, 1fr); align-items: stretch; } .lap #bb-rules, .lap #bb-money { overflow-y: auto; } .lap #book-builder :is(th, td) { padding-inline: 0.25rem; font-size: 0.86rem; }
     .phone .bb-choose { flex: 1 1 100%; } .phone .bb-choose select { max-width: none; } .phone #bb-pick { flex: 1 1 100%; } .phone .bb-choose #bb-new { flex: 1 1 0; width: 0; } .phone .bb-choose :is(select, .btn) { min-height: 44px; } .phone .bb-top { padding: 0.6rem 0.75rem !important; } .phone .bb-top .tiles { flex: 1 1 100%; } .phone .bb-top .tiles div { flex: 1; padding: 0.25rem 0.5rem; } .phone .bb-now { flex: 1 1 100%; }
     .phone .bb-go { position: fixed; z-index: 8; left: 0; right: 0; bottom: 0; background: var(--panel); border-top: 1px solid var(--line); padding: 0.45rem 0.75rem calc(0.45rem + env(safe-area-inset-bottom)); } .phone .bb-go .btn { flex: 1; min-height: 46px; } .phone .bb-go:not(:has(.btn:not([hidden]))) { display: none; } .phone[data-page="builder"] { padding-bottom: 68px; }
-    .phone #bb-list :is(select, input), .phone .bb-card :is(input[type="number"], select) { min-height: 44px !important; } .phone .bb-x { width: 44px; height: 38px; } .phone .bb-tools button { min-height: 38px; }
+    .phone :is(#bb-list, #bb-rec) :is(select, input), .phone .bb-card :is(input[type="number"], select) { min-height: 44px !important; } .phone .bb-x { width: 44px; height: 38px; } .phone .bb-tools button { min-height: 38px; }
     #tools-btn { display: none; } .phone #tools-btn { display: inline-flex; align-items: center; } #tools-btn[aria-expanded="true"] { background: var(--text); color: var(--panel); }
     .phone #chart-box:not(.tools-open) :is(#ind-menu, #best-btn, #pat-btn, #best-row, .draw-bar, #chart-legend) { display: none !important; } .phone #chart-box .legend-row { min-height: 0; } .phone #chart-box:not(.tools-open) .legend-row:not(:has(#chart-score:not(:empty))):not(:has(#chart-closes:not(:empty))) { display: none; }
     .phone #chart-box .chart-tools { margin-bottom: 0.35rem; gap: 0.35rem; } .phone #chart-box .chart-tools > :is(select, .btn) { min-height: 38px; padding-block: 0.15rem; } .phone #chart-box .chart-tools select { flex: 1 1 24%; min-width: 0; } .phone #chart-box .chart-tools #ind-menu { order: 9; flex: 1 1 30%; } .phone #chart-box .chart-tools #ind-menu summary { min-height: 36px; padding-block: 0.2rem; } .phone #chart-box .chart-tools :is(#best-btn, #pat-btn) { flex: 1 1 28%; }
@@ -1253,11 +1260,19 @@
       <section class="page" data-page="builder" id="bb-page" hidden>
         <h1>Bot Builder</h1>
         <div class="panel bb-top">
-          <div class="bb-choose"><select id="bb-pick" aria-label="Your bots"></select><select id="bb-new" aria-label="Make a new bot"></select><button type="button" id="bb-copy" class="btn btn-line">Copy</button><button type="button" id="bb-delete" class="btn btn-line">Delete</button></div>
+          <div class="bb-choose"><select id="bb-pick" aria-label="Your bots"></select><select id="bb-new" aria-label="Make a new bot"></select><button type="button" id="bb-manage" class="btn btn-line" aria-expanded="false" aria-controls="bb-tools">Manage</button></div>
           <div class="bb-now"><p id="bb-state" class="state" role="status">Not running</p><p id="bb-next" class="small muted"></p></div>
           <div class="tiles tiles-4"><div class="f3"><span>Mode</span><strong id="bb-mode">Off</strong></div><div class="f1"><span>Trades</span><strong data-stat="runs">0</strong></div><div class="f2"><span>Won / lost</span><strong data-stat="wl">0 / 0</strong></div><div class="f4"><span>Profit</span><strong data-stat="profit">$0.00</strong></div></div>
-          <div class="bb-go"><button type="button" id="bb-start" class="btn btn-start">Start bot</button><button type="button" id="bb-pause" class="btn btn-gold" hidden>Pause</button><button type="button" id="bb-stop" class="btn btn-stop" hidden>Stop</button></div>
-          <p id="bb-problem" class="neg small" role="alert"></p><p id="bb-saved" class="neg small" role="alert"></p>
+          <div class="bb-go"><button type="button" id="bb-start" class="btn btn-start">Start bot</button><button type="button" id="bb-pause" class="btn btn-gold" hidden>Pause</button><button type="button" id="bb-stop" class="btn btn-stop" hidden>Stop</button><button type="button" id="bb-reset" class="btn btn-line">Reset</button></div>
+          <p id="bb-problem" class="neg small" role="alert"></p><p id="bb-saved" class="neg small" role="alert"></p><p id="bb-told" class="small" role="status"></p><p id="bb-lock" class="small muted" hidden>This bot is locked. You can start it. To change it, unlock it in Manage.</p>
+        </div>
+        <div class="panel" id="bb-tools" hidden>
+          <section id="bm-one"><h3>This bot: <span id="bm-now"></span></h3><p class="small muted" id="bm-kind"></p>
+            <div class="bm-row"><button type="button" id="bm-lock" class="btn btn-line">Lock this bot</button><button type="button" id="bm-copy" class="btn btn-line">Copy this bot</button><button type="button" id="bm-original" class="btn btn-line" hidden>Put back the original</button><button type="button" id="bm-delete" class="btn btn-line">Move to recycle bin</button></div></section>
+          <section><h3>All bots</h3><div class="bm-row"><button type="button" id="bm-lockall" class="btn btn-line">Lock all</button><button type="button" id="bm-unlockall" class="btn btn-line">Unlock all</button></div></section>
+          <section><h3>Backup</h3><p class="small muted" id="bm-when"></p><div class="bm-row"><button type="button" id="bm-save" class="btn btn-gold">Save a backup file</button><button type="button" id="bm-open" class="btn btn-line">Open a backup file</button><input type="file" id="bm-file" accept=".json,application/json" hidden></div></section>
+          <section><h3>Recycle bin</h3><p class="small muted" id="bm-empty">Empty. Bots you delete stay here for 30 days.</p><ul id="bm-bin"></ul></section>
+          <section id="bm-owner" hidden><h3>Your site</h3><p class="small muted">Only you see this. It makes the file that shows your bots to everyone. They can run a bot and change their own version, but there is no download.</p><label class="check" id="bm-pubrow"><input type="checkbox" id="bm-pub"> Show this bot on the site</label><div class="bm-row"><button type="button" id="bm-site" class="btn btn-gold">Make the site file</button></div></section>
         </div>
         <div class="panel" id="bb-empty"><h3>Make your first bot</h3><p>Choose an example to start from, then change anything in it.</p><div class="bb-examples" id="bb-examples"></div></div>
         <div id="bb-body" hidden>
@@ -1267,7 +1282,8 @@
               <p class="small muted" id="bb-where"></p>
               <div id="bb-list"></div>
               <button type="button" id="bb-more" class="btn btn-line">+ Add a rule</button>
-              <details class="bb-help"><summary>How rules work</summary><p>The bot checks every market you chose, on every price. The first rule that is true buys its contract. While a signal is being traded, no new signal is taken.</p><p>A <b>Do not trade</b> rule comes before all others. While it is true, the bot opens no new trade on that market and ends a set early. Runs that have started are still finished, and so are recovery trades.</p><p>A digit <b>gains</b> when it is picked and its percentage goes up, such as 10%, 11%, 12%. It <b>falls</b> when an old pick leaves the window. A digit is <b>hot</b> when it is among the most picked, or when its percentage rose most over the last fifth of the window.</p><p>The <b>momentum score</b> counts RSI, MACD, Stochastic, Awesome Oscillator, rate of change and CCI, each above or below its middle. MACD is compared with its signal line.</p><p>A candle pattern, a cross or a Supertrend turn gives one signal for each candle. The other blocks can give a new signal as soon as the last one is finished.</p><p>Rules follow the past prices exactly. They do not make the next price easier to guess, so test every bot on Demo first.</p></details>
+              <div id="bb-recbox" hidden><h2>Recovery rules</h2><p class="small muted">Used only after a loss, until it is recovered. They have the same blocks as your normal rules.</p><div id="bb-rec"></div><button type="button" id="bb-recmore" class="btn btn-line">+ Add a recovery rule</button></div>
+              <details class="bb-help"><summary>How rules work</summary><p>The bot checks every market you chose, on every price. The first rule that is true buys its contract. While a signal is being traded, no new signal is taken.</p><p>A <b>Do not trade</b> rule comes before all others. While it is true, the bot opens no new trade on that market and ends a set early. Runs that have started are still finished, and so are recovery trades.</p><p>A digit <b>gains</b> when it is picked and its percentage goes up, such as 10%, 11%, 12%. It <b>falls</b> when an old pick leaves the window. The <b>hottest</b> digits are those picked most, with extra points for a percentage that rose over the last fifth of the window.</p><p>The <b>momentum score</b> counts RSI, MACD, Stochastic, Awesome Oscillator, rate of change and CCI, each above or below its middle. MACD is compared with its signal line.</p><p>A candle pattern, a cross or a Supertrend turn gives one signal for each candle. The other blocks can give a new signal as soon as the last one is finished.</p><p>Rules follow the past prices exactly. They do not make the next price easier to guess, so test every bot on Demo first.</p></details>
             </div>
             <div class="panel" id="bb-money">
               <section class="bb-card c1"><h3>Markets</h3><details id="bb-dd" class="bb-dd"><summary aria-label="Markets"><b id="bb-marks"></b></summary><div class="bb-tools"><button type="button" id="bb-all">All</button><button type="button" id="bb-none">None</button></div><div id="bb-markets" role="group" aria-label="Markets"></div></details></section>
@@ -1278,7 +1294,9 @@
                 <div class="bb-form two"><label>Stop after trades<input type="number" data-b="stop" min="0" max="10000" step="1" inputmode="numeric"></label><label>Stop after losses in a row<input type="number" data-b="row" min="0" max="100" step="1" inputmode="numeric"></label></div><div class="bb-form two gap2"><label>Rest after losses in a row<input type="number" data-b="restn" min="0" max="100" step="1" inputmode="numeric"></label><label data-if="rest">Rest for (minutes)<input type="number" data-b="restm" min="1" max="1440" step="1" inputmode="numeric"></label></div><p class="small muted">0 means off. Virtual trades are not counted.</p>
                 <label class="check"><input type="checkbox" data-b="hours"> Trade only at set times</label><div class="bb-form two" data-if="hours"><label>From<input type="time" data-b="from"></label><label>To<input type="time" data-b="to"></label></div></section>
               <section class="bb-card c3"><h3>After a win or a loss</h3>
-                <label>Recovery method<select data-b="method"><option value="none">None (same stake)</option><option value="martingale">Martingale</option><option value="barrier">Over/Under recovery</option></select></label>
+                <label>Recovery method<select data-b="method"><option value="none">None (same stake)</option><option value="martingale">Martingale</option><option value="barrier">Over/Under recovery</option><option value="blocks">My own recovery, with blocks</option></select></label>
+                <div data-if="blocks"><p class="small muted">After a loss, the bot stops its normal rules and waits for one of your recovery rules.</p><button type="button" class="btn btn-line" id="bb-seerec">Show my recovery rules</button>
+                <div class="bb-form two gap2"><label>Recovery stake<select data-b="recstake"><option value="win">Enough to win the loss back</option><option value="times">The lost stake, multiplied</option><option value="same">My normal stake</option></select></label><label data-if="recwin">Part to win back each round (%)<input type="number" data-b="pct" min="10" max="100" step="any" inputmode="decimal"></label><label data-if="rectimes">Times the lost stake<input type="number" data-b="rmult" min="1" max="10" step="0.1" inputmode="decimal"></label><label>Back to normal<select data-b="recend"><option value="back">When the loss is won back</option><option value="one">After one recovery win</option></select></label></div></div>
                 <div class="bb-form two" data-if="martingale"><label>Multiply after a loss<input type="number" data-b="mult" min="1" max="10" step="0.1" inputmode="decimal"></label><label>Split over<select data-b="split"><option value="1">1 win</option><option value="2">2 wins</option><option value="3">3 wins</option><option value="4">4 wins</option></select></label></div><p class="small muted" id="bb-risk"></p>
                 <div class="bb-form two" data-if="barrier"><label>Recover with Over<select data-b="over"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label><label>Recover with Under<select data-b="under"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
                   <label>When<select data-b="rwhen"><option value="now">After the loss</option><option value="signal">On a pullback signal</option></select></label><label>Side<select data-b="rside"><option value="strong">Stronger side</option><option value="over">Only Over</option><option value="under">Only Under</option></select></label><label>Each round (%)<input type="number" data-b="pct" min="10" max="100" step="any" inputmode="decimal"></label></div>
@@ -1344,7 +1362,7 @@
               </div>
               <div class="c-digits" id="c-digits" hidden></div>
               <div class="c-run">
-                <button type="button" class="btn btn-start" id="c-start">Start bot</button><button type="button" class="btn btn-gold" id="c-pause" hidden>Pause</button><button type="button" class="btn btn-stop" id="c-stop" hidden>Stop</button>
+                <button type="button" class="btn btn-start" id="c-start">Start bot</button><button type="button" class="btn btn-gold" id="c-pause" hidden>Pause</button><button type="button" class="btn btn-stop" id="c-stop" hidden>Stop</button><button type="button" class="btn btn-line" id="c-reset">Reset</button>
                 <select id="c-speed" aria-label="Speed"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option><option value="super">Super fast</option></select>
                 <button type="button" class="btn btn-line" id="c-change" aria-expanded="false">Change</button>
                 <button type="button" class="btn btn-line" id="c-go" hidden></button>
@@ -1424,9 +1442,12 @@
             <p>Start from an example or an empty bot. Each rule says IF its blocks are true, THEN buy a contract. Tap a box in a block to change it, and add as many blocks as you need.</p>
             <p>Below each block you see what it reads now on the market at the top, so you can check a rule before you start.</p>
             <p>In Settings, the Runs box sets how many trades one signal gives. Tick <b>Do not stop until all runs are done</b>, and a loss, take profit, a rest or your trading hours cannot cut them short. Your stop loss and the Stop button can. If Deriv refuses a run, it is tried again up to twice.</p>
-            <p>THEN can buy one contract, buy both sides of a pair (a hedge), or say Do not trade. For a hedge you see what each ending pays before you start.</p>
+            <p>THEN can buy one contract, buy both sides of a pair (a hedge), or say Do not trade. For a hedge you set the pair, barriers, duration and smallest result in blocks, and you see what each ending pays before you start. Every rule can have its own pair. With All Matches, All Differs or My own mix you choose 2 to 4 digit contracts yourself.</p>
+            <p>For your own way of recovering, choose <b>My own recovery, with blocks</b> under After a win or a loss. Recovery rules then appear below your normal rules. If you set runs that must all be done, the runs finish first.</p>
+            <p>Under the name of a rule you see how often it was true in the last 300 ticks of the market at the top. Rules with a line touch, a candle pattern or candles are not counted.</p>
+            <p>Copy, delete, locks, the recycle bin and backups are in <b>Manage</b>. A locked bot runs but cannot be changed. Deleted bots can be restored for 30 days. Bots under "Bots of this site" can be run and changed, and Put back the original undoes your changes.</p>
             <p>On the right you set the markets, stake, limits, recovery and speed. They work as on the Bots page. Only one bot runs at a time, a built one or one from the Bots page.</p>
-            <p>Your bots are saved in this browser only. They are lost if you clear its data, and they do not appear on your other devices.</p></details>
+            <p>Your bots are saved in this browser only. Save a backup file in Manage, so that you can put them back if you clear its data, or open them on another device.</p></details>
           <details class="panel"><summary>Recovery after a loss</summary>
             <p><b>Over/Under recovery</b> waits for an Over or Under signal, then trades your safer barrier until the loss is back. At 50% it takes two wins. At 100% it takes one win with a bigger stake.</p>
             <p>Recovery always runs one trade at a time, whatever the speed.</p>
@@ -1454,7 +1475,7 @@
         <p>No strategy or bot on this site guarantees a profit. Only trade with money you can afford to lose.</p>
         <p>Dollar Heist is an independent site built on the Deriv API. It is not owned or run by Deriv. It may earn a commission on trades made here, which can lower your payout.</p>
         <p>Lightweight Charts™. Copyright © 2026 TradingView, Inc.</p></details>
-      <span>Version 43. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
+      <span>Version 45. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
     </div>
   </footer>
 
@@ -1680,6 +1701,8 @@
       const open = (a, i) => a.account_type === "demo" || REAL_FOR_ALL || REAL_LIST.includes(prints[i]) || here.includes(prints[i]);
       accounts = all.filter(open).sort((a, b) => (a.account_type === "demo" ? 0 : 1) - (b.account_type === "demo" ? 0 : 1));
       lockedReal = all.filter((a, i) => !open(a, i));
+      bbOwner = prints.some((p) => REAL_LIST.includes(p));
+      drawManage();
       const select = $("account-select");
       select.innerHTML = "";
       accounts.forEach((a) => { select.add(new Option((a.account_type === "demo" ? "DEMO" : "REAL") + " - " + a.account_id + " (" + a.currency + ")", a.account_id)); });
@@ -1721,7 +1744,7 @@
     function logout(message) {
       if (botRunning) stopBot();
       clearTrades();
-      loggedIn = false;
+      loggedIn = bbOwner = false;
       document.body.classList.remove("real");
       feedSource = "public";
       tradeFeedId = null;
@@ -2406,6 +2429,7 @@
     }
 
     function beginRun(market, type, side, why, signal) {
+      if (isOwn() && type === "hedge") bbUsePair(signal.rule);          // the pair of the rule that gave the signal
       const fixed = settings.bot === "mtf" && type === "rf" ? settings.mtf.runs : 0;      // a set number of trades for each candle
       run = { market: market, type: type, side: side, left: settings.hold ? settings.per : fixed || settings.per || Infinity, wins: 0, fixed: fixed > 0, hold: !!settings.hold, note: signal && signal.note };
       if (signal && signal.key) usedCandles.add(signal.key);
@@ -2871,9 +2895,16 @@
       if (settings.recWhen === "now") { goOn(); return; }
       if (settings.bot === "hand") return;         // you choose when to recover
       if (recRun || botPaused || Date.now() < (restUntil[code] || 0) || (botMode === "auto" && !settings.markets.includes(code))) return;
-      const signal = recoverySignal(list);
+      const signal = settings.recBlocks ? bbRecSignal(code, list) : recoverySignal(list);
       if (!signal) return;
       debtMarket = code;
+      if (settings.recBlocks) {
+        if (signal.key) usedCandles.add(signal.key);
+        recRun = { market: code, type: "own", side: signal.side, buy: signal.buy, placed: false };
+        placeRecovery();
+        showBot();
+        return;
+      }
       recRun = { market: code, type: "ou", side: signal.side, placed: false };
       if (settings.bot === "oup") { recRun.marks = [shareOver(list, signal.side, settings.oup.watch[signal.side], settings.oup.size)]; recRun.markTime = list[list.length - 1].t; }
       if (settings.bot === "mtf") { const share = mtfShare(list, "ou"); recRun.marks = [share(signal.side, 30), share(signal.side, 50)]; recRun.markTime = list[list.length - 1].t; }
@@ -2883,6 +2914,7 @@
 
     // After a recovery trade: go on while the signal holds, otherwise wait for the next one.
     function nextRecovery() {
+      if (settings.recBlocks) { if (recRun && !recRun.placed) placeRecovery(); else recRun = null; return; }      // each recovery trade needs its own signal
       if (settings.recWhen === "now" || (recRun && (!recRun.placed || keepGoing(recRun)))) { placeRecovery(); return; }
       recRun = null;
     }
@@ -2893,10 +2925,10 @@
       const id = nextReq++;
       ratioAsks.set(id, plan.key);
       const market = debtMarket || (botMode === "manual" ? $("market-select").value : settings.markets[0]);
-      sendTrade({ proposal: 1, req_id: id, amount: Math.max(1, currentStake), basis: "stake", currency: activeAccount.currency, contract_type: plan.type, barrier: String(plan.barrier), underlying_symbol: market, duration: settings.ticks, duration_unit: "t" });
+      sendTrade(Object.assign({ proposal: 1, req_id: id, amount: Math.max(1, currentStake), basis: "stake", currency: activeAccount.currency, underlying_symbol: market }, plan.contract || { contract_type: plan.type, barrier: String(plan.barrier), duration: settings.ticks, duration_unit: "t" }));
       setTimeout(() => {            // no answer: use the usual payout for this barrier
         if (!ratioAsks.delete(id)) return;
-        ratios[plan.key] = usualRatio(plan.type, plan.barrier);
+        ratios[plan.key] = plan.buy ? bbUsual(plan.buy) : usualRatio(plan.type, plan.barrier);
         goOn();
       }, 4000);
     }
@@ -2904,12 +2936,12 @@
     function placeRecovery() {
       if (!botRunning || botPaused || botTrades.size || paperTrades.length || !tradingReady()) return;
       if (settings.recWhen === "signal" && !recRun) return;
-      const plan = recoveryPlan(), ratio = ratios[plan.key];
-      if (!ratio) { askRatio(plan); return; }
-      const stake = recoveryStake(debt, debtBase, settings.pct, ratio);
+      const plan = settings.recBlocks ? bbRecPlan() : recoveryPlan(), ratio = ratios[plan.key];
+      if (!ratio && !(settings.recBlocks && settings.own.recstake !== "win")) { askRatio(plan); return; }
+      const stake = settings.recBlocks ? bbRecStake(ratio) : recoveryStake(debt, debtBase, settings.pct, ratio);
       if (!stakeAllowed(stake)) return;
       if (!orderAllowed(placeRecovery)) return;
-      sendBotTrade({ market: debtMarket, name: plan.name, stake: stake, recovery: true, key: plan.key, contract: { contract_type: plan.type, barrier: String(plan.barrier) } });
+      sendBotTrade({ market: debtMarket, name: plan.name, stake: stake, recovery: true, key: plan.key, note: plan.buy ? "recovery rule " + (recRun.side + 1) : undefined, wait: plan.buy ? plan.buy.len * BB_WAIT[plan.buy.unit] : undefined, contract: plan.contract || { contract_type: plan.type, barrier: String(plan.barrier) } });
       if (recRun) recRun.placed = true;
       log("Recovery: " + plan.name + " on " + MARKETS[debtMarket] + " with " + money(stake) + ". Left to recover " + money(debt) + ".");
       updateControls();
@@ -3052,7 +3084,7 @@
         run.left--;
         if (run.type === "own") { paperTrades.push(bbPaper(run, name)); log("Virtual " + name + " on " + MARKETS[run.market] + "..."); return; }
         const PH = run.type === "hedge" ? hedgeNow(hedgeOf(run.market)) : null;
-        paperTrades.push({ market: run.market, type: run.type, side: run.side, hedge: PH, seen: 0, entry: null, path: [], book: bookAdd({ name: PH ? PH.name : name, note: run.note, market: run.market, stake: 0, virtual: true, len: PH ? PH.dur : settings.ticks, unit: PH ? PH.unit : "t", digits: PH ? ["ou", "md"].includes(PH.pair) : run.type !== "rf" }) });
+        paperTrades.push({ market: run.market, type: run.type, side: run.side, hedge: PH, seen: 0, entry: null, path: [], book: bookAdd({ name: PH ? PH.name : name, note: run.note, market: run.market, stake: 0, virtual: true, len: PH ? PH.dur : settings.ticks, unit: PH ? PH.unit : "t", digits: PH ? !!PH.mix || ["ou", "md"].includes(PH.pair) : run.type !== "rf" }) });
         if (PH && PH.closeAt) Object.assign(paperTrades[paperTrades.length - 1].book, { end: PH.closeAt });
         log("Virtual " + name + " on " + MARKETS[run.market] + "...");
         return;
@@ -3204,16 +3236,18 @@
       if (!t.recovery && !t.recovering) realDone++;
       log((won ? "WON " : "LOST ") + money(Math.abs(profit)) + " on " + t.name + ". Session " + money(sessionProfit), won ? "win" : "loss");
       if (settings && settings.method === "barrier") {
+        if (!won) bbLost = t.unit || t.stake;
+        if (settings.recBlocks) recRun = null;
         if (won && t.recovery) ratios[t.key] = profit / t.stake;
         if (won && debt > 0) {
-          debt = Math.max(0, round2(debt - profit));
+          debt = settings.recBlocks && settings.own.recend === "one" && t.recovery ? 0 : Math.max(0, round2(debt - profit));
           if (!debt) { debtBase = 0; recRun = null; log("The loss is recovered. Back to your normal trades.", "win"); }
         } else if (!won) {
           debt = round2(debt - profit);
           debtBase = debt;
           debtMarket = t.market;
           recRun = null;             // a loss always needs a new signal
-          if (botRunning && settings.recWhen === "signal") log((settings.bot === "hand" ? "Tap Over or Under when you are ready to recover " : "Waiting for an Over/Under signal to recover ") + money(debt) + ".");
+          if (botRunning && settings.recWhen === "signal") log((settings.bot === "hand" ? "Tap Over or Under when you are ready to recover " : settings.recBlocks ? "Waiting for a recovery rule, to win back " : "Waiting for an Over/Under signal to recover ") + money(debt) + ".");
         }
       } else if (settings && settings.mult > 1 && !isDir()) {
         if (won) { if (t.recovering && recoveryLeft > 0 && (t.unit || t.stake) >= currentStake - 1e-9 && --recoveryLeft === 0) currentStake = settings.stake; }
@@ -3358,7 +3392,7 @@
       Object.keys(shareUsed).forEach((k) => delete shareUsed[k]);
       botRunning = true;
       botPaused = false;
-      if (settings.method === "barrier") [0, 1].forEach((side) => { const plan = sidePlan(side); delete ratios[plan.key]; askRatio(plan); });   // prices ready before they are needed
+      if (settings.method === "barrier" && !settings.recBlocks) [0, 1].forEach((side) => { const plan = sidePlan(side); delete ratios[plan.key]; askRatio(plan); });   // prices ready before they are needed
       updateControls();
       updateScanner();
       if (isShare()) askSharePays();
@@ -3544,9 +3578,10 @@
         : checking && unsureTrades().length ? "Checking a trade with Deriv"
         : botPaused ? "Paused"
         : bbGate() && !botTrades.size ? bbGate()
-        : debt && !runsFirst() ? (handRecovery() ? "Tap Over or Under to recover " : settings.recWhen === "signal" && !recRun ? "Waiting for an Over/Under signal to recover " : "Recovering ") + money(debt)
+        : debt && !runsFirst() ? (handRecovery() ? "Tap Over or Under to recover " : settings.recWhen === "signal" && !recRun ? (settings.recBlocks ? "Waiting for a recovery rule, to win back " : "Waiting for an Over/Under signal to recover ") : "Recovering ") + money(debt)
         : run ? "Trading " + contractName(run.type, run.side, settings) + " on " + market + (isDir() ? ", trade " + Math.min(settings.per, settings.per - run.left) + " of " + settings.per : run.hold ? ", run " + (settings.per - run.left) + " of " + settings.per : "")
-        : settings.bot === "hedge" || (isOwn() && hedgeCheck) ? hedgeText()
+        : isOwn() && hedgeCheck ? "Asking Deriv for the prices of your hedges"
+        : settings.bot === "hedge" ? hedgeText()
         : holds.length && !debt ? holdText()
         : isLines() ? lineState()
         : isShare() ? shareState()
@@ -4032,7 +4067,7 @@
       dashboard: { Price: ["#dash-price"], "Last digit": ["#dash-dial"], Trades: ["#book-dashboard"] },
       trade: { Trade: [".ticket"], Chart: ["#trader-slot"], Digits: ["#tool-trade"] },
       bots: { Settings: ["#bot-form"], Run: [".deck", ".info", "#book-bots"], Details: [".info", "#info-tabs", "#info-panes"] },
-      builder: { Rules: ["#bb-rules", ".bb-choose"], Settings: ["#bb-money", ".bb-choose"], Run: ["#book-builder", ".bb-top .tiles"] },
+      builder: { Rules: ["#bb-rules", ".bb-choose", "#bb-tools"], Settings: ["#bb-money", ".bb-choose", "#bb-tools"], Run: ["#book-builder", ".bb-top .tiles"] },
       analysis: { Tool: ["#tool-analysis", "#tool-ou", "#tool-two", "#tool-cells", "#tool-letter-row", "#tool-fact-row"], Bot: ["#run-analysis"], Trades: ["#book-analysis"] }
     };
     const phoneTab = {};
@@ -4081,8 +4116,14 @@
       runs: { name: "Only Ups/Only Downs", sides: ["Only Ups", "Only Downs"], types: ["RUNHIGH", "RUNLOW"], kind: "", start: [0, 0], units: { t: [2, 5] }, from: { t: 2 } },
       ends: { name: "Ends Outside/Ends Between", sides: ["Ends Outside", "Ends Between"], types: ["EXPIRYMISS", "EXPIRYRANGE"], kind: "band", start: [0.8, 1.3], units: { m: [2, 1440] }, from: { m: 2 } },
       stays: { name: "Goes Outside/Stays Between", sides: ["Goes Outside", "Stays Between"], types: ["UPORDOWN", "RANGE"], kind: "band", start: [1.2, 1.8], units: { m: [2, 1440] }, from: { m: 2 } },
-      md: { name: "Matches/Differs", sides: ["Matches", "Differs"], types: ["DIGITMATCH", "DIGITDIFF"], kind: "digit", start: [5, 4], units: { t: [1, 10] }, from: { t: 1 } }
+      md: { name: "Matches/Differs", sides: ["Matches", "Differs"], types: ["DIGITMATCH", "DIGITDIFF"], kind: "digit", start: [5, 4], units: { t: [1, 10] }, from: { t: 1 } },
+      mm: { name: "All Matches", own: true, sides: [], types: [], kind: "digit", start: [0, 0], units: { t: [1, 10] }, from: { t: 1 } },
+      dd: { name: "All Differs", own: true, sides: [], types: [], kind: "digit", start: [0, 0], units: { t: [1, 10] }, from: { t: 1 } },
+      mix: { name: "My own mix of digit contracts", own: true, sides: [], types: [], kind: "digit", start: [0, 0], units: { t: [1, 10] }, from: { t: 1 } }
     };
+    // What each last digit gives for stakes of 1, when a hedge is a mix of digit contracts.
+    const digitWins = (buy, d) => buy.c === "match" ? d === buy.d : buy.c === "differ" ? d !== buy.d : buy.c === "even" ? d % 2 === 0 : buy.c === "odd" ? d % 2 === 1 : buy.c === "over" ? d > buy.d : d < buy.d;
+    const hedgeDigits = (h, pays) => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => h.mix.reduce((sum, buy, i) => sum + (digitWins(buy, d) ? pays[i] : 0), -h.mix.length));
     let hedgeSaved = {};             // values for each pair, and for each market when they are prices
     let hedgeView = "";              // the pair and market the boxes were made for
     let hedgeKey = "";               // what the prices below belong to
@@ -4155,6 +4196,10 @@
 
     // The two contracts for one market, with its names.
     function hedgeMake(base, market, v, decimals, plain) {
+      if (base.mix) {
+        const names = base.mix.map(bbBuyName);
+        return Object.assign({}, base, { market: market, v: v, legs: base.mix.map((x) => bbContract({ c: x.c, d: x.d, len: base.dur, unit: base.unit })), names: names, name: names.join(" + "), pays: null });
+      }
       const pair = base.pair, P = PAIRS[pair], off = (x) => (x < 0 ? "-" : "+") + Math.abs(x).toFixed(decimals);
       const label = (i) => P.sides[i] + (P.kind === "digit" || P.kind === "tick" ? " " + v[i] : P.kind === "price" ? " " + off(v[i]) : P.kind === "band" ? " \u00B1" + v[i].toFixed(decimals) : "");
       const legs = [0, 1].map((i) => {
@@ -4181,6 +4226,7 @@
 
     // The best that can happen for 1.00 on each side.
     function hedgeBest(h, pays) {
+      if (h.mix) return Math.max(...hedgeDigits(h, pays));
       return hedgeEnds(h).win ? pays[0] + pays[1] - 2 : Math.max(pays[0], pays[1]) - 2;
     }
     const lostDigits = (h) => h.pair === "ou" && h.v[1] <= h.v[0] ? Array.from({ length: h.v[0] - h.v[1] + 1 }, (_, i) => h.v[1] + i) : [];
@@ -4215,8 +4261,8 @@
     let hedgeCheck = null;           // asks Deriv about one market after another when the bot starts
 
     // The pair for another market. null: its prices are not there yet.
-    function hedgeFor(market, step, plain) {
-      const base = settings.hedge, P = PAIRS[base.pair], priced = P.kind === "price" || P.kind === "band", d = decimalsOf(market);
+    function hedgeFor(market, step, plain, base) {
+      const P = PAIRS[base.pair], priced = P.kind === "price" || P.kind === "band", d = decimalsOf(market);
       let v = base.v, typed = base.typed;
       if (priced && market !== base.market) {
         const own = isOwn() ? null : hedgeSaved[hedgeSpot(base.pair, market)], here = usualMove(base.dur, base.unit, pricesOf(base.market)), there = usualMove(base.dur, base.unit, pricesOf(market));
@@ -4229,11 +4275,15 @@
     }
 
     function checkHedges() {
+      if (isOwn()) { const p = bbPairList()[0]; startHedgeCheck(p.base, p.good, p.out); return; }
       settings.hedges = {};
       settings.hedgeOut = {};
       const h = settings.hedge, known = settings.markets.includes(h.market) && !!h.pays;
       if (known) settings.hedges[h.market] = h;
-      hedgeCheck = { s: settings, queue: settings.markets.filter((c) => !known || c !== h.market), ids: new Map(), wait: 0 };
+      startHedgeCheck(h, settings.hedges, settings.hedgeOut, known);
+    }
+    function startHedgeCheck(h, good, out, known) {
+      hedgeCheck = { s: settings, base: h, good: good, out: out, queue: settings.markets.filter((c) => !known || c !== h.market), ids: new Map(), wait: 0 };
       newHedgeMarket();
       askNextHedge();
     }
@@ -4247,6 +4297,7 @@
       if (!C || !botRunning || C.s !== settings) { hedgeCheck = null; return; }
       if (!C.queue.length) {
         hedgeCheck = null;
+        if (isOwn()) { bbPairChecked(C); return; }
         const out = Object.keys(settings.hedgeOut), n = Object.keys(settings.hedges).length;
         if (!n) { const why = "Deriv did not accept this pair on your markets. Its reason: " + settings.hedgeOut[out[0]] + " Try another pair, duration or market."; log(why, "loss"); stopBot(why); return; }
         log("Hedging is ready on " + n + (n === 1 ? " market" : " markets") + "." + (out.length ? " Left out: " + out.map((c) => shortName(c) + " (" + settings.hedgeOut[c] + ")").join(", ") : ""));
@@ -4257,16 +4308,16 @@
       if (!tradingReady() || Date.now() < holdUntil) { again(1000); return; }
       buyTimes = buyTimes.filter((t) => Date.now() - t < 60000);
       if (buyTimes.length > 60) { again(2000); return; }        // orders come first
-      const code = C.queue[0], h = hedgeFor(code, C.step, C.plain);
+      const code = C.queue[0], h = hedgeFor(code, C.step, C.plain, C.base);
       if (!h) {
-        if (++C.wait > 60) { settings.hedgeOut[code] = "no prices"; C.queue.shift(); C.wait = 0; newHedgeMarket(); again(10); return; }
+        if (++C.wait > 60) { C.out[code] = "no prices"; C.queue.shift(); C.wait = 0; newHedgeMarket(); again(10); return; }
         C.queue.push(C.queue.shift());
         again(500);
         return;
       }
       C.h = h;
-      C.pays = [null, null];
-      C.errs = [null, null];
+      C.pays = h.legs.map(() => null);
+      C.errs = h.legs.map(() => null);
       C.ids.clear();
       h.legs.forEach((leg, i) => {
         const id = nextReq++;
@@ -4274,7 +4325,7 @@
         sendTrade(Object.assign({ proposal: 1, req_id: id, amount: settings.stake, basis: "stake", currency: activeAccount.currency, underlying_symbol: code }, leg));
       });
       const mark = C.ids.keys().next().value;
-      soon(() => { if (hedgeCheck === C && C.ids.has(mark) || hedgeCheck === C && C.ids.has(mark + 1)) askNextHedge(); }, 8000);      // no answer: ask again
+      soon(() => { if (hedgeCheck === C && h.legs.some((leg, i) => C.ids.has(mark + i))) askNextHedge(); }, 8000);      // no answer: ask again
     }
 
     function onHedgeCheck(msg) {
@@ -4292,9 +4343,10 @@
         if (h.pair === "hl" && !C.turned && /contract.?type/i.test(said)) { C.turned = more = true; C.plain = !C.plain; }
         else if (priced && !/duration|expir|offered|available/i.test(said)) errs.forEach((e, i) => { if (e && C.step[i] < FIND_SCALES.length - 1) { C.step[i]++; more = true; } });
         if (more && ++C.tries < 8) { askNextHedge(); return true; }
-        settings.hedgeOut[code] = said;
-      } else if (hedgeBest(h, C.pays) <= 0) settings.hedgeOut[code] = "it loses however it ends.";
-      else { h.pays = C.pays; settings.hedges[code] = h; }
+        C.out[code] = said;
+      } else if (hedgeBest(h, C.pays) <= 0) C.out[code] = "it loses however it ends.";
+      else if (h.least && hedgeBest(h, C.pays) / h.legs.length * 100 < h.least) C.out[code] = "its best result is " + (hedgeBest(h, C.pays) / h.legs.length * 100).toFixed(1) + "% of the cost.";
+      else { h.pays = C.pays; C.good[code] = h; }
       C.queue.shift();
       newHedgeMarket();
       askNextHedge();
@@ -4473,10 +4525,10 @@
     }
 
     function placeHedge() {
-      const h = hedgeNow(hedgeOf(run.market)), total = round2(currentStake * 2);
-      if (!tradingReady() || !stakeAllowed(total) || !orderAllowed(placeBotTrade, 2)) return;
+      const h = hedgeNow(hedgeOf(run.market)), size = h.legs.length, total = round2(currentStake * size);
+      if (!tradingReady() || !stakeAllowed(total) || !orderAllowed(placeBotTrade, size)) return;
       run.left--;
-      const round = { left: 2, net: 0, done: 0, total: total, unit: currentStake, market: h.market, recovering: recoveryLeft > 0, name: h.name, closeAt: h.closeAt };
+      const round = { left: size, net: 0, done: 0, total: total, unit: currentStake, market: h.market, recovering: recoveryLeft > 0, name: h.name, closeAt: h.closeAt };
       log("Hedging " + h.name + " on " + MARKETS[h.market] + ", " + money(currentStake) + " each, " + money(total) + " in all...");
       h.legs.forEach((c, i) => sendBotTrade({ market: h.market, name: h.names[i], note: run.note, stake: currentStake, round: round, wait: h.wait, contract: c }));
       updateControls();
@@ -4484,6 +4536,7 @@
 
     // Did this side win, judging by the prices from entry to exit? Used for virtual hedges.
     function hedgeLegWon(h, i, path) {
+      if (h.mix) return digitWins(h.mix[i], path[path.length - 1].d);
       const a = h.v[i], first = path[0].q, last = path[path.length - 1], q = path.map((p) => p.q), after = q.slice(1);
       if (h.pair === "ou") return i ? last.d < a : last.d > a;
       if (h.pair === "md") return i ? last.d !== a : last.d === a;
@@ -4496,13 +4549,13 @@
     }
 
     function paperHedge(t, now) {
-      const h = t.hedge || hedgeOf(t.market), need = h.pair === "ou" || h.pair === "md" || h.pair === "ticks" ? h.dur : h.dur + 1;
+      const h = t.hedge || hedgeOf(t.market), need = h.mix || h.pair === "ou" || h.pair === "md" || h.pair === "ticks" ? h.dur : h.dur + 1;
       t.path.push(now);
       t.book.entry = t.book.entry || priceText(now.q, h.market);
       const end = h.closeAt || t.path[0].t + h.dur * (h.unit === "m" ? 60 : 1);
       if (h.unit === "t" ? t.path.length < need : now.t < end) return;
       if (h.unit !== "t" && now.t > end && t.path.length > 1) { t.path.pop(); now = t.path[t.path.length - 1]; }      // the last price inside the time
-      const net = [0, 1].reduce((sum, i) => sum + (hedgeLegWon(h, i, t.path) ? h.pays[i] : 0), -2);
+      const net = h.legs.reduce((sum, c, i) => sum + (hedgeLegWon(h, i, t.path) ? h.pays[i] : 0), -h.legs.length);
       t.book.exit = priceText(now.q, h.market);
       bookEnd(t.book, net >= 0 ? 0 : -1);
       paperTrades = paperTrades.filter((x) => x !== t);
@@ -4510,7 +4563,7 @@
     }
 
     function setUpHedge() {
-      $("b-hpair").innerHTML = Object.keys(PAIRS).map((k) => '<option value="' + k + '">' + PAIRS[k].name + "</option>").join("");
+      $("b-hpair").innerHTML = Object.keys(PAIRS).filter((k) => !PAIRS[k].own).map((k) => '<option value="' + k + '">' + PAIRS[k].name + "</option>").join("");
       ["ct-hedge", "g-hedge"].forEach((id) => $(id).addEventListener("change", onHedgeChange));
     }
 
@@ -4689,7 +4742,7 @@
     // A bot is a list of rules. A rule is: IF its blocks are true THEN buy one contract. The first rule that is true wins.
     // Bots are kept on this device only. While one runs, a copy is used, so nothing can change under it.
     const BB_SIDES = [["even", "Even"], ["odd", "Odd"], ["over", "Over"], ["under", "Under"], ["digit", "Digit"], ["rise", "Rise"], ["fall", "Fall"]];
-    const BB_BUYS = [["even", "Even"], ["odd", "Odd"], ["over", "Over"], ["under", "Under"], ["match", "Matches"], ["differ", "Differs"], ["rise", "Rise"], ["fall", "Fall"], ["both", "Both sides (hedge)"], ["none", "Do not trade"]];
+    const BB_BUYS = [["even", "Even"], ["odd", "Odd"], ["over", "Over"], ["under", "Under"], ["match", "Matches"], ["differ", "Differs"], ["rise", "Rise"], ["fall", "Fall"], ["both", "A hedge (several together)"], ["none", "Do not trade"]];
     const BB_TYPES = { even: "DIGITEVEN", odd: "DIGITODD", over: "DIGITOVER", under: "DIGITUNDER", match: "DIGITMATCH", differ: "DIGITDIFF", rise: "CALL", fall: "PUT" };
     const BB_UNITS = { t: ["ticks", 1, 10, 1], s: ["seconds", 15, 3600, 15], m: ["minutes", 1, 1440, 1] };
     const BB_WAIT = { t: 2.5, s: 1, m: 60 };
@@ -4716,10 +4769,11 @@
       turn: { name: "Entry 1: run, then switch", say: ["Wait for", bbNum("n", "Number of ticks", 1, 20, 3), "or more", BB_SIDE, "in a row, then the other side appears"] },
       entry: { name: "Entry 2: run, then pattern", say: ["Wait for more than", bbNum("n", "Number of ticks", 1, 20, 5), bbPick("run", "Run of", [["any", "evens or odds"], ["even", "evens"], ["odd", "odds"]], "any"), "in a row, then the pattern", bbPick("is", "Pattern", [["EO", "Even, Odd"], ["OE", "Odd, Even"]], "EO"), "within", bbNum("w", "Ticks after the run", 2, 50, 10), "ticks"] },
       gain: { name: "Gaining digits", say: ["At least", bbNum("n1", "Number of digits", 1, 10, 3), bbGroup("side", "d", "even"), "digits are", bbPick("is", "State", BB_STATES, "up"), "and at least", bbNum("n2", "Number of digits", 0, 10, 3), bbGroup("side2", "d2", "odd"), "digits are", bbPick("is2", "State", BB_STATES, "not"), "in the last", bbNum("n", "Ticks", 10, 1000, 100), "ticks. Gaining means", bbNum("r", "Rises in a row", 1, 10, 2), "rises in a row"] },
-      hot: { name: "Hot digits", say: ["At least", bbNum("n1", "Number of digits", 1, 10, 2), bbGroup("side", "d", "even"), "digits are hot in the last", bbNum("n", "Ticks", 10, 1000, 100), "ticks. Hot means in the top", bbNum("top", "Top", 1, 5, 3), "of the digits", bbPick("is", "What hot means", [["both", "picked most or rising fastest"], ["most", "picked most"], ["fast", "rising fastest"]], "both")] },
-      top: { name: "Digit ranking", say: ["The", bbPick("is", "Place", [["1", "most"], ["2", "second most"], ["9", "second least"], ["10", "least"]], "1"), "appearing digit is", Object.assign(bbPick("side", "Which digit", [["any", "any digit"], ["even", "even"], ["odd", "odd"], ["over", "Over"], ["under", "Under"], ["digit", "Digit"]], "any"), { digit: "d" }), "with", bbPick("op", "At least or at most", [["min", "at least"], ["max", "at most"]], "min"), bbNum("v", "Percent", 0, 100, 12, "any"), "% in the last", bbNum("n", "Ticks", 10, 1000, 100), "ticks"] },
+      hot: { name: "Hot digits", say: ["At least", bbNum("n1", "Number of digits", 1, 5, 3), bbGroup("side", "d", "even"), "digits are hot in the last", bbNum("n", "Ticks", 10, 1000, 100), "ticks. Hot means one of the", bbNum("top", "Top", 1, 5, 4), "hottest digits", bbPick("is", "What hot means", [["both", "by picks and rise together"], ["most", "by picks only"], ["fast", "by rise only"]], "both")] },
+      top: { name: "Digit ranking", say: ["The", bbPick("is", "Place", [["1", "most"], ["2", "second most"], ["9", "second least"], ["10", "least"]], "1"), "appearing digit is", Object.assign(bbPick("side", "Which digit", [["any", "any digit"], ["even", "even"], ["odd", "odd"], ["over", "Over"], ["under", "Under"], ["digit", "Digit"]], "even"), { digit: "d" }), "with", bbPick("op", "At least or at most", [["min", "at least"], ["max", "at most"]], "min"), bbNum("v", "Percent", 0, 100, 15, "any"), "% in the last", bbNum("n", "Ticks", 10, 1000, 100), "ticks"] },
       seq: { name: "Digit sequence", say: ["The last digits were", { f: "list", label: "Digits", seq: true, start: ["4", "5", "7"] }, bbPick("is", "Order", [["order", "in this order, newest last"], ["any", "in any order"]], "order")] },
       set: { name: "Digit list", say: [bbPick("is", "How many", [["any", "Any"], ["all", "All"], ["none", "None"]], "any"), "of these digits", { f: "list", label: "Digits", set: true, start: ["4", "5"] }, "came in the last", bbNum("n", "Ticks", 1, 100, 1), "ticks"] },
+      move: { name: "Market movement", say: ["In the last", bbNum("n", "Ticks", 5, 150, 20), "ticks the price moved", bbPick("op", "More or less", [["above", "more"], ["below", "less"]], "above"), "than", bbNum("v", "Times", 0.1, 10, 1.3, "any"), "times its usual move"] },
       gone: { name: "Missing", say: [Object.assign({}, BB_SIDE, { start: "digit" }), "has not come for", bbNum("n", "Ticks", 1, 500, 20), "or more ticks"] },
       touch: { name: "Line touch", say: ["Price touches", bbPick("line", "Line", [["any", "any line"], ["support", "support"], ["resistance", "resistance"], ["up", "a rising trend line"], ["down", "a falling trend line"]], "any"), "touched", bbNum("n", "Earlier touches", 2, 10, 2), "or more times before"] },
       pattern: { name: "Candle pattern", say: [bbPick("is", "Pattern", [["pin0", "Bullish pin bar"], ["pin1", "Bearish pin bar"], ["engulf0", "Bullish engulfing"], ["engulf1", "Bearish engulfing"], ["dbl0", "Double bottom"], ["dbl1", "Double top"]], "engulf0"), "just closed on", bbPick("g", "Candles", BB_CANDLES, "60")] },
@@ -4739,13 +4793,13 @@
     // The settings beside the rules. Every number has its limits here.
     const BB_NUMBERS = {
       stake: ["Stake", 0.35, 5000, 1, 0.01], tp: ["Take profit", 0.1, 100000, 10, "any"], sl: ["Stop loss", 0.35, 100000, 20, "any"], stop: ["Stop after trades", 0, 10000, 0, 1], row: ["Stop after losses in a row", 0, 100, 0, 1],
-      mult: ["Multiply after a loss", 1, 10, 1.5, 0.1], pct: ["Each round (%)", 10, 100, 50, "any"], vloss: ["Virtual losses", 1, 50, 3, 1], vreal: ["Real trades", 1, 100, 3, 1], restn: ["Rest after losses in a row", 0, 100, 0, 1], restm: ["Rest for minutes", 1, 1440, 5, 1], per: ["Trades on each signal", 0, 100, 1, 1], rest: ["Rest (seconds)", 1, 60, 1, 1], open: ["Max open trades", 2, 5, 3, 1]
+      mult: ["Multiply after a loss", 1, 10, 1.5, 0.1], pct: ["Each round (%)", 10, 100, 50, "any"], rmult: ["Times the lost stake", 1, 10, 2, 0.1], vloss: ["Virtual losses", 1, 50, 3, 1], vreal: ["Real trades", 1, 100, 3, 1], restn: ["Rest after losses in a row", 0, 100, 0, 1], restm: ["Rest for minutes", 1, 1440, 5, 1], per: ["Trades on each signal", 0, 100, 1, 1], rest: ["Rest (seconds)", 1, 60, 1, 1], open: ["Max open trades", 2, 5, 3, 1]
     };
-    const BB_CHOICES = { method: ["none", "martingale", "barrier"], split: ["1", "2", "3", "4"], over: "012345678".split(""), under: "123456789".split(""), rwhen: ["now", "signal"], rside: ["strong", "over", "under"], start: ["virtual", "real"], speed: ["slow", "normal", "fast", "super"], after: ["again", "stop"] };
-    const BB_START = { method: "none", split: "1", over: "2", under: "7", rwhen: "now", rside: "strong", start: "virtual", speed: "normal", after: "again" };
+    const BB_CHOICES = { recstake: ["win", "times", "same"], recend: ["back", "one"], method: ["none", "martingale", "barrier", "blocks"], split: ["1", "2", "3", "4"], over: "012345678".split(""), under: "123456789".split(""), rwhen: ["now", "signal"], rside: ["strong", "over", "under"], start: ["virtual", "real"], speed: ["slow", "normal", "fast", "super"], after: ["again", "stop"] };
+    const BB_START = { method: "none", split: "1", over: "2", under: "7", rwhen: "now", rside: "strong", start: "virtual", speed: "normal", after: "again", recstake: "win", recend: "back" };
     const BB_TIMES = { from: "08:00", to: "20:00" };
     const BB_SWITCHES = { hours: false, hook: false, hold: true, alt: true, auto: false };
-    const BB_MOST = { rules: 8, blocks: 10, bots: 50 };
+    const BB_MOST = { rules: 8, rec: 4, blocks: 10, bots: 50 };
 
     let bbList = [];                 // the saved bots
     let bbId = "";                   // the one on screen
@@ -4764,9 +4818,14 @@
 
     // ---------- Making and saving bots ----------
     const bbBlock = (k, more) => Object.assign({ k: k }, Object.fromEntries(bbFields(k).map((x) => [x.f, x.start])), Object.fromEntries(bbFields(k).filter((x) => x.digit).map((x) => [x.digit, 5])), JSON.parse(JSON.stringify(Object.fromEntries(bbFields(k).filter((x) => x.f === "list").map((x) => ["list", x.start])))), more);
-    const bbPair = (pair) => { const unit = Object.keys(PAIRS[pair].from)[0]; return { pair: pair, unit: unit, len: PAIRS[pair].from[unit], a: PAIRS[pair].start[0], b: PAIRS[pair].start[1] }; };
-    const bbRule = (when, buy, all) => ({ all: all !== false, when: when || [], buy: Object.assign({ c: "even", d: 5, len: 1, unit: "t" }, buy) });
-    const bbBlank = (name, rules, more) => Object.assign({ id: bbNewId(), name: name, markets: null, rules: rules, hedge: bbPair("ou") }, Object.fromEntries(Object.keys(BB_NUMBERS).map((k) => [k, BB_NUMBERS[k][3]])), BB_START, BB_SWITCHES, BB_TIMES, more);
+    const bbPair = (pair) => { const unit = Object.keys(PAIRS[pair].from)[0]; return { pair: pair, unit: unit, len: PAIRS[pair].from[unit], a: PAIRS[pair].start[0], b: PAIRS[pair].start[1], least: 0, ...(PAIRS[pair].own ? { mix: bbMixStart(pair) } : {}) }; };
+    const bbRule = (when, buy, all) => ({ all: all !== false, when: when || [], buy: Object.assign({ c: "even", d: 5, len: 1, unit: "t" }, buy), ...(buy && buy.c === "both" ? { hedge: bbPair("ou") } : {}) });
+    // Recovery rules are kept apart. On the page they have the numbers 100, 101 and so on.
+    const BB_REC = 100, bbRuleAt = (b, r) => r >= BB_REC ? b.rec[r - BB_REC] : b.rules[r], bbListOf = (b, r) => r >= BB_REC ? b.rec : b.rules;
+    const bbRecovers = (b) => b.method === "blocks", bbAllRules = (b) => b.rules.map((r, i) => [r, i]).concat(bbRecovers(b) ? b.rec.map((r, i) => [r, BB_REC + i]) : []);
+    const bbNameOf = (r) => r >= BB_REC ? "Recovery rule " + (r - BB_REC + 1) : "Rule " + (r + 1);
+    const bbHedgeRule = (when, pair, more) => { const r = bbRule(when, { c: "both" }); r.hedge = Object.assign(bbPair(pair), more); return r; };
+    const bbBlank = (name, rules, more) => Object.assign({ id: bbNewId(), name: name, markets: null, rules: rules, rec: [] }, Object.fromEntries(Object.keys(BB_NUMBERS).map((k) => [k, BB_NUMBERS[k][3]])), BB_START, BB_SWITCHES, BB_TIMES, more);
     const EXAMPLES = {
       blank: ["Empty bot", () => bbBlank("My bot", [bbRule([bbBlock("share")])])],
       share: ["Even/Odd percentage", () => bbBlank("Even/Odd percentage", ["even", "odd"].map((c) => bbRule([bbBlock("share", { side: c, v: 55, n: 100, move: "up" }), bbBlock("share", { side: c, v: 52, n: 500 })], { c: c })), { per: 3 })],
@@ -4774,11 +4833,19 @@
       over: ["Over/Under", () => bbBlank("Over/Under", [bbRule([bbBlock("share", { side: "over", d: 5, v: 45, n: 100, move: "up" })], { c: "over", d: 5 }), bbRule([bbBlock("share", { side: "under", d: 4, v: 45, n: 100, move: "up" })], { c: "under", d: 4 })])],
       touch: ["Bounce from a line", () => bbBlank("Bounce from a line", [bbRule([bbBlock("touch", { line: "support" })], { c: "rise", len: 5 }), bbRule([bbBlock("touch", { line: "resistance" })], { c: "fall", len: 5 })])],
       candle: ["RSI and Bollinger Bands", () => bbBlank("RSI and Bollinger Bands", [bbRule([bbBlock("rsi", { op: "below", v: 30 }), bbBlock("bb", { is: "under" })], { c: "rise", len: 1, unit: "m" }), bbRule([bbBlock("rsi", { op: "above", v: 70 }), bbBlock("bb", { is: "over" })], { c: "fall", len: 1, unit: "m" })])],
-      entry: ["Run, then Even/Odd pattern", () => bbBlank("Run, then pattern", [bbRule([bbBlock("entry", { is: "EO" }), bbBlock("hot", { side: "odd" })], { c: "odd" }), bbRule([bbBlock("entry", { is: "OE" }), bbBlock("hot", { side: "even" })], { c: "even" })])],
+      entry: ["Run, then Even/Odd pattern", () => bbBlank("Run, then pattern", [bbRule([bbBlock("entry", { is: "EO" }), bbBlock("hot", { side: "odd", n1: 2, top: 3 })], { c: "odd" }), bbRule([bbBlock("entry", { is: "OE" }), bbBlock("hot", { side: "even", n1: 2, top: 3 })], { c: "even" })])],
       avoid: ["Gaining digits, with digits to avoid", () => bbBlank("Gaining digits", [bbRule([bbBlock("set", { list: ["4", "5"], n: 1 })], { c: "none" }), bbRule([bbBlock("gain")], { c: "even" }), bbRule([bbBlock("gain", { side: "odd", side2: "even" })], { c: "odd" })])],
       power: ["Momentum score", () => bbBlank("Momentum score", [bbRule([bbBlock("score"), bbBlock("adx")], { c: "rise", len: 1, unit: "m" }), bbRule([bbBlock("score", { is: "down" }), bbBlock("adx", { is: "down" })], { c: "fall", len: 1, unit: "m" })])],
-      hedge: ["Hedge on a line touch", () => bbBlank("Hedge on a line touch", [bbRule([bbBlock("touch")], { c: "both" })])]
+      hedge: ["Hedge on a line touch", () => bbBlank("Hedge on a line touch", [bbHedgeRule([bbBlock("touch")], "touch")])],
+      calm: ["Hedges for calm and lively markets", () => bbBlank("Calm and lively hedges", [bbHedgeRule([bbBlock("move", { op: "below", v: 0.8 })], "stays"), bbHedgeRule([bbBlock("move", { op: "above", v: 1.3 })], "touch")])],
+      rec: ["Even/Odd with its own recovery", () => bbBlank("Own recovery", ["even", "odd"].map((c) => bbRule([bbBlock("share", { side: c, v: 52, n: 100 })], { c: c })), { method: "blocks", pct: 100, rec: [bbRule([bbBlock("turn", { side: "under", d: 3, n: 2 })], { c: "over", d: 2 }), bbRule([bbBlock("turn", { side: "over", d: 6, n: 2 })], { c: "under", d: 7 })] })],
+      differ: ["Differs hedge", () => bbBlank("Differs hedge", [bbHedgeRule([bbBlock("set", { list: ["4", "5"], is: "none", n: 5 })], "dd")])]
     };
+
+    // Three more kinds of hedge: 2 to 4 digit contracts, each one your choice.
+    const BB_MIX = { mm: "match", dd: "differ", mix: "" }, BB_MIXES = [["even", "Even"], ["odd", "Odd"], ["over", "Over"], ["under", "Under"], ["match", "Matches"], ["differ", "Differs"]];
+    const bbSize = (H) => H.mix ? H.mix.length : 2;
+    const bbMixStart = (pair) => ({ mm: [["match", 4], ["match", 5]], dd: [["differ", 4], ["differ", 5]], mix: [["over", 5], ["even", 5]] }[pair].map(([c, d]) => ({ c: c, d: d })));
 
     // Whatever was saved is checked piece by piece, so a damaged or old bot can never stop the page.
     const bbClamp = (v, min, max, start, step) => { const n = Number(v); if (v === null || v === "" || !Number.isFinite(n)) return start; const kept = Math.min(max, Math.max(min, n)); return step === 1 ? Math.round(kept) : kept; };
@@ -4792,18 +4859,25 @@
       Object.keys(BB_CHOICES).forEach((k) => { b[k] = bbOne(raw[k], BB_CHOICES[k], BB_START[k]); });
       Object.keys(BB_SWITCHES).forEach((k) => { b[k] = k in raw ? raw[k] === true : BB_SWITCHES[k]; });
       Object.keys(BB_TIMES).forEach((k) => { b[k] = /^([01]\d|2[0-3]):[0-5]\d$/.test(raw[k]) ? raw[k] : BB_TIMES[k]; });
-      b.hedge = bbCleanPair(raw.hedge);
+      if (raw.lock === true) b.lock = true;
+      if (typeof raw.site === "string" && /^\w{1,20}$/.test(raw.site)) b.site = raw.site;
+      if (raw.taken === true) b.taken = true;
+      if (raw.changed === true) b.changed = true;
+      if (raw.pub === false) b.pub = false;
       const digit = (c, d) => { const [low, high] = bbDigits(c); return bbClamp(d, low, high, 5, 1); };
-      (Array.isArray(raw.rules) ? raw.rules : []).slice(0, BB_MOST.rules).forEach((r) => {
-        if (!r || typeof r !== "object") return;
+      const take = (from, to, most, rec) => (Array.isArray(from) ? from : []).slice(0, most).forEach((r) => {
+        if (!r || typeof r !== "object" || (rec && r.buy && r.buy.c === "both")) return;
         const buy = r.buy || {}, c = bbOne(buy.c, BB_BUYS.map((x) => x[0]), "even"), unit = c === "rise" || c === "fall" ? bbOne(buy.unit, ["t", "s", "m"], "t") : "t", U = BB_UNITS[unit];
-        b.rules.push(bbRule((Array.isArray(r.when) ? r.when : []).map((w) => w && w.k === "rank" ? { k: "top", is: w.is === "least" ? "10" : "1", side: "digit", d: w.d, op: "min", v: 0, n: w.n } : w).filter((w) => w && Object.prototype.hasOwnProperty.call(BLOCKS, w.k)).slice(0, BB_MOST.blocks).map((w) => {
+        to.push(bbRule((Array.isArray(r.when) ? r.when : []).map((w) => w && w.k === "rank" ? { k: "top", is: w.is === "least" ? "10" : "1", side: "digit", d: w.d, op: "min", v: 0, n: w.n } : w).filter((w) => w && Object.prototype.hasOwnProperty.call(BLOCKS, w.k)).slice(0, BB_MOST.blocks).map((w) => {
           const out = { k: w.k };
           bbFields(w.k).forEach((x) => { out[x.f] = x.f === "list" ? bbCleanList(w.list, x) : x.options ? bbOne(w[x.f], x.options.map((o) => o[0]), x.start) : bbClamp(w[x.f], x.min, x.max, x.start, x.step); });
           bbFields(w.k).filter((x) => x.digit).forEach((x) => { out[x.digit] = digit(out[x.f], w[x.digit]); });
           return out;
         }), { c: c, d: digit(c, buy.d), unit: unit, len: bbClamp(buy.len, U[1], U[2], U[3], 1) }, r.all !== false));
+        if (c === "both") to[to.length - 1].hedge = bbCleanPair(r.hedge || raw.hedge);      // before version 44 a bot had one pair
       });
+      take(raw.rules, b.rules, BB_MOST.rules, false);
+      take(raw.rec, b.rec, BB_MOST.rec, true);
       if (!b.rules.length) b.rules.push(bbRule());
       return b;
     }
@@ -4821,32 +4895,226 @@
       const [low, high] = P.units[out.unit];
       out.len = bbClamp(raw.len, low, high, P.from[out.unit] || low, 1);
       ["a", "b"].forEach((k, i) => { const [min, max] = bbPairLimits(pair, i); out[k] = bbClamp(raw[k], min, max, P.start[i], P.kind === "digit" || P.kind === "tick" ? 1 : "any"); });
+      out.least = bbClamp(raw.least, 0, 500, 0, "any");
+      if (P.own && Array.isArray(raw.mix) && raw.mix.length > 1) out.mix = raw.mix.slice(0, 4).map((x) => { const c = BB_MIX[pair] || bbOne(x && x.c, BB_MIXES.map((y) => y[0]), "even"), [low, high] = bbDigits(c); return { c: c, d: bbClamp(x && x.d, low, high, 5, 1) }; });
       return out;
     }
 
+    // Kept on this device: your bots, the recycle bin and when you last made a backup. A second copy helps when the first is damaged.
+    const BB_DAYS = 30;
+    let bbBin = [];                  // [{at, bot}]
+    let bbBackup = null;             // {at, sign}
+    let bbOwner = false;             // the owner of the site is logged in
+    let bbSite = new Map();          // the bots of the site, as the owner made them
+    let bbNews = null;               // site bots that arrived while a bot was running
+    let bbOutside = false;           // another tab changed the bots while a bot was running
     function bbSave() {
-      try { localStorage.setItem("built-bots", JSON.stringify({ now: bbId, list: bbList })); $("bb-saved").textContent = ""; }
-      catch (e) { $("bb-saved").textContent = "This browser does not let the site save your bots. They are lost when you close the page."; }
+      try { localStorage.setItem("built-bots", JSON.stringify({ now: bbId, list: bbList, bin: bbBin, backup: bbBackup })); $("bb-saved").textContent = ""; }
+      catch (e) { $("bb-saved").textContent = "This browser does not let the site save your bots. Make a backup in Manage before you close the page."; }
     }
+    function bbRead(key) { const x = JSON.parse(localStorage.getItem(key) || "null"); return x && Array.isArray(x.list) ? x : null; }
     function bbLoad() {
+      let saved = null;
+      try { saved = bbRead("built-bots"); } catch (e) { saved = null; }
       try {
-        const saved = JSON.parse(localStorage.getItem("built-bots") || "{}") || {}, seen = new Set();
-        bbList = (Array.isArray(saved.list) ? saved.list : []).slice(0, BB_MOST.bots).map(bbClean).filter((b) => { if (!b) return false; if (seen.has(b.id)) b.id = bbNewId(); seen.add(b.id); return true; });
-        bbId = bbList.some((b) => b.id === saved.now) ? saved.now : bbList.length ? bbList[0].id : "";
-      } catch (e) { bbList = []; bbId = ""; }
+        if (saved) { if (saved.list.length) localStorage.setItem("built-bots-copy", JSON.stringify(saved)); }
+        else saved = bbRead("built-bots-copy");
+      } catch (e) { /* no second copy, or no room for one */ }
+      saved = saved || { list: [] };
+      const seen = new Set(), fresh = (b) => { if (!b) return false; if (seen.has(b.id)) b.id = bbNewId(); seen.add(b.id); return true; };
+      bbList = saved.list.slice(0, BB_MOST.bots * 2).map(bbClean).filter(fresh);
+      bbBin = (Array.isArray(saved.bin) ? saved.bin : []).filter((x) => x && Number(x.at) > Date.now() - BB_DAYS * 86400000).slice(0, BB_MOST.bots).map((x) => ({ at: Number(x.at), bot: bbClean(x.bot) })).filter((x) => x.bot);
+      bbBackup = saved.backup && Number(saved.backup.at) ? { at: Number(saved.backup.at), sign: String(saved.backup.sign) } : null;
+      bbList.forEach((b) => { if (b.site && !b.changed) bbBase.set(b.id, bbSign(b)); });
+      bbId = bbList.some((b) => b.id === saved.now) ? saved.now : bbList.length ? bbList[0].id : "";
+    }
+
+    // A short sign of what a bot does. Two bots with the same rules and settings have the same sign.
+    function bbHash(text) { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < text.length; i++) { const c = text.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } return (a >>> 0).toString(36) + (b >>> 0).toString(36); }
+    function bbSign(bot) { const b = bbClean(bot); ["id", "lock", "site", "taken", "pub", "changed"].forEach((k) => delete b[k]); return bbHash(JSON.stringify(b)); }
+    const bbEdited = (b) => !!b.site && b.changed === true;
+    const bbBase = new Map();        // the sign of each site bot before you change it
+    const bbMine = () => bbList.filter((b) => !b.site);
+    const bbCopyOf = (b) => JSON.parse(JSON.stringify(b));
+
+    // ---------- Bots of the site: made by the owner, for everyone ----------
+    // They come from site-bots.json. Everyone may run them and change their own version. The original stays as it is.
+    function bbScramble(bytes, salt) { let x = (salt ^ 0x5bd1e995) >>> 0 || 1; return bytes.map((v) => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return v ^ (x & 255); }); }
+    function bbPack(list) {
+      const salt = Math.floor(Math.random() * 4294967295), bytes = bbScramble(new TextEncoder().encode(JSON.stringify(list)), salt);
+      let text = "";
+      bytes.forEach((v) => { text += String.fromCharCode(v); });
+      return JSON.stringify({ site: "dollar-heist", version: 1, salt: salt, data: btoa(text) });
+    }
+    function bbUnpack(text) {
+      const f = JSON.parse(text);
+      if (!f || f.site !== "dollar-heist") throw new Error("not a site file");
+      const list = JSON.parse(new TextDecoder().decode(bbScramble(Uint8Array.from(atob(f.data), (c) => c.charCodeAt(0)), f.salt)));
+      return (Array.isArray(list) ? list : []).slice(0, BB_MOST.bots).map(bbClean).filter(Boolean);
+    }
+    async function bbFetchSite() {
+      try {
+        const answer = await fetch("/site-bots.json", { cache: "no-store" });
+        if (answer.status === 404) { bbNews = []; return; }
+        if (answer.ok) bbNews = bbUnpack(await answer.text());
+      } catch (e) { /* no connection, or a damaged file: the site bots of last time stay */ }
+    }
+    // Puts the newest site bots in the list. Your own bots and the versions you changed are never touched.
+    function bbArrive() {
+      const list = bbNews, before = JSON.stringify([bbId, bbList]);
+      bbNews = null;
+      bbSite = new Map(list.map((b) => { ["lock", "taken", "pub", "changed"].forEach((k) => delete b[k]); b.site = "1"; bbBase.set(b.id, bbSign(b)); return [b.id, b]; }));
+      bbList = bbList.filter((b) => !b.site || bbEdited(b) || bbSite.has(b.id));
+      bbSite.forEach((s, id) => {
+        const at = bbList.findIndex((b) => b.id === id);
+        if (at < 0) bbList.push(bbCopyOf(s));
+        else if (bbList[at].site && !bbEdited(bbList[at])) bbList[at] = Object.assign(bbCopyOf(s), bbList[at].lock ? { lock: true } : {});
+      });
+      if (!bbNow()) bbId = bbList.length ? bbList[0].id : "";
+      if (JSON.stringify([bbId, bbList]) !== before) bbChanged(true);
+    }
+
+    // ---------- Recycle bin, locks and backup ----------
+    function bbDelete() {
+      const b = bbNow();
+      if (!b || bbFixed()) return;
+      if (!confirm('Move "' + b.name + '" to the recycle bin? You can restore it for ' + BB_DAYS + " days.")) return;
+      const at = bbList.indexOf(b);
+      bbList.splice(at, 1);
+      bbBin.unshift({ at: Date.now(), bot: b });
+      bbBin = bbBin.slice(0, BB_MOST.bots);
+      bbId = bbList.length ? bbList[Math.min(at, bbList.length - 1)].id : "";
+      bbChanged(true);
+      bbTell('"' + b.name + '" is in the recycle bin.');
+    }
+    function bbRestore(id) {
+      const x = bbBin.find((y) => y.bot.id === id);
+      if (!x || bbLocked()) return;
+      if (bbMine().length >= BB_MOST.bots) { bbTell("You have " + BB_MOST.bots + " bots. Delete one first."); return; }
+      bbBin = bbBin.filter((y) => y !== x);
+      if (bbList.some((b) => b.id === x.bot.id)) x.bot.id = bbNewId();
+      x.bot.name = bbFreeName(x.bot.name);
+      bbList.push(x.bot);
+      bbId = x.bot.id;
+      bbChanged(true);
+      bbTell('"' + x.bot.name + '" is back.');
+    }
+    function bbLockAll(on) {
+      if (bbLocked()) return;
+      bbList.forEach((b) => { if (on) b.lock = true; else delete b.lock; });
+      bbChanged(true);
+      bbTell(on ? "All bots are locked. They still run." : "All bots are unlocked.");
+    }
+    // What may go into a file: your own bots. Bots of the site, and copies of them, stay on the site. The owner may save everything.
+    const bbForFile = () => bbList.filter((b) => bbOwner || (!b.site && !b.taken)).map((x) => { const b = bbCopyOf(x); delete b.site; delete b.taken; delete b.changed; return b; });
+    const bbFileSign = () => bbHash(JSON.stringify(bbForFile().map((b) => b.id + bbSign(b) + b.name)));
+    function bbDownload(name, text) {
+      const url = URL.createObjectURL(new Blob([text], { type: "application/json" })), a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+    function bbMakeBackup() {
+      const list = bbForFile();
+      if (!list.length) { bbTell("There is nothing to back up yet. Bots of the site are not in a backup."); return; }
+      bbDownload("dollar-heist-bots-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify({ backup: "dollar-heist", version: 1, bots: list }, null, 1));
+      bbBackup = { at: Date.now(), sign: bbFileSign() };
+      bbSave();
+      drawManage();
+      bbTell((list.length === 1 ? "1 bot was" : list.length + " bots were") + " saved to a file in your downloads. Keep it somewhere safe.");
+    }
+    async function bbOpenBackup(file) {
+      if (!file || bbLocked()) return;
+      try {
+        if (file.size > 3000000) throw new Error("big");
+        const raw = JSON.parse(await file.text());
+        if (!raw || raw.backup !== "dollar-heist" || !Array.isArray(raw.bots)) throw new Error("other file");
+        if (bbLocked()) return;
+        let added = 0, had = 0, full = 0;
+        raw.bots.map(bbClean).filter(Boolean).forEach((b) => {
+          if (bbList.some((x) => x.name === b.name && bbSign(x) === bbSign(b))) { had++; return; }
+          if (bbMine().length >= BB_MOST.bots) { full++; return; }
+          delete b.site;
+          delete b.changed;
+          if (bbList.some((x) => x.id === b.id)) b.id = bbNewId();       // never over a bot you already have
+          b.name = bbFreeName(b.name);
+          bbList.push(b);
+          bbId = b.id;
+          added++;
+        });
+        bbChanged(true);
+        bbTell((added === 1 ? "1 bot was" : added + " bots were") + " added." + (had ? " You already have the other " + had + "." : "") + (full ? " There was no room for " + full + "." : ""));
+      } catch (e) { bbTell("This file is not a Dollar Heist backup, or it is damaged. Nothing was changed."); }
+    }
+    function bbMakeSite() {
+      if (!bbOwner) return;
+      const list = bbList.filter((b) => b.pub !== false).map((x) => { const b = bbCopyOf(x); ["site", "taken", "lock", "pub", "changed"].forEach((k) => delete b[k]); return b; });
+      for (const b of list) { const wrong = bbProblem(b); if (wrong) { bbTell('"' + b.name + '" is not ready: ' + wrong.text); return; } }
+      bbDownload("site-bots.json", bbPack(list));
+      bbTell(list.length + (list.length === 1 ? " bot is" : " bots are") + " in site-bots.json. Upload that file to GitHub, next to index.html.");
+    }
+    function bbOriginal() {
+      const b = bbNow(), s = b && bbSite.get(b.id);
+      if (!b || !b.site || bbFixed() || !s) return;
+      if (!confirm('Put "' + s.name + '" back as the site made it? Your changes to it are lost.')) return;
+      bbList[bbList.indexOf(b)] = bbCopyOf(s);
+      bbChanged(true);
+    }
+    let bbManaged = "";
+    let bbToldAt = 0;
+    function bbTell(text) { $("bb-told").textContent = text; bbToldAt = Date.now(); }
+
+    // What Manage shows.
+    function drawManage() {
+      const b = bbNow(), run = bbLocked(), shut = bbFixed();
+      $("bm-now").textContent = b ? b.name || "No name" : "";
+      $("bm-one").hidden = !b;
+      $("bm-kind").textContent = !b ? "" : b.site ? (bbEdited(b) ? "A bot of this site, changed by you. The original is safe." : "A bot of this site. You can run it, and change your own version.") : b.lock ? "Locked. It runs, but nothing in it can be changed." : "";
+      $("bm-lock").textContent = b && b.lock ? "Unlock this bot" : "Lock this bot";
+      $("bm-delete").hidden = !b || !!b.site;
+      $("bm-original").hidden = !b || !b.site || !bbEdited(b);
+      $("bm-original").disabled = shut || !(b && bbSite.has(b.id));
+      $("bm-delete").disabled = shut;
+      ["bm-copy", "bm-lock", "bm-lockall", "bm-unlockall", "bm-open"].forEach((id) => { $(id).disabled = run; });
+      $("bm-owner").hidden = !bbOwner;
+      $("bm-pubrow").hidden = !b;
+      $("bm-pub").checked = !!b && b.pub !== false;
+      $("bm-pub").disabled = run;
+      const days = bbBackup ? Math.floor((Date.now() - bbBackup.at) / 86400000) : 0, any = bbForFile().length;
+      $("bm-when").textContent = !any ? "Bots that you make yourself can be saved to a file." : !bbBackup ? "You have no backup yet." : "Last backup: " + (days ? days + (days === 1 ? " day ago" : " days ago") : "today") + "." + (bbBackup.sign !== bbFileSign() ? " Your bots have changed since." : "");
+      $("bm-bin").innerHTML = "";
+      bbBin.forEach((x) => {
+        const li = document.createElement("li"), name = document.createElement("span"), go = document.createElement("button"), left = Math.max(1, Math.ceil((x.at + BB_DAYS * 86400000 - Date.now()) / 86400000));
+        name.textContent = x.bot.name + " (" + left + (left === 1 ? " day" : " days") + " left)";
+        go.type = "button";
+        go.className = "btn btn-line";
+        go.textContent = "Restore";
+        go.disabled = run;
+        go.onclick = () => bbRestore(x.bot.id);
+        li.append(name, go);
+        $("bm-bin").append(li);
+      });
+      $("bm-empty").hidden = bbBin.length > 0;
     }
     const bbLocked = () => isOwn() && (botRunning || botTrades.size > 0);
+    const bbFixed = () => bbLocked() || !!(bbNow() && bbNow().lock);      // running, or locked by you: nothing in it changes
     function bbFreeName(name) { let out = name.slice(0, 34), n = 2; while (bbList.some((b) => b.name === out)) out = name.slice(0, 34) + " " + n++; return out; }
     function bbAdd(bot) {
       if (bbLocked()) return;
-      if (bbList.length >= BB_MOST.bots) { bbSaid = "You have " + BB_MOST.bots + " bots. Delete one first."; showBuilder(); return; }
+      if (bbMine().length >= BB_MOST.bots) { bbSaid = "You have " + BB_MOST.bots + " bots. Delete one first."; showBuilder(); return; }
       bot.id = bbNewId();
       bot.name = bbFreeName(bot.name);
       bbList.push(bot);
       bbId = bot.id;
       bbChanged(true);
+      try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* the browser decides */ }      // asks the browser not to clear the bots by itself
     }
     function bbChanged(draw) {
+      const now = bbNow();
+      if (now && now.site && bbBase.has(now.id)) { if (bbSign(now) === bbBase.get(now.id)) delete now.changed; else now.changed = true; }
       bbSaid = "";
       bbSave();
       if (draw) drawBuilder();
@@ -4889,10 +5157,13 @@
       return out.map((x) => x || "flat");
     }
     const bbCounts = (list, n, ago) => { const c = Array(10).fill(0), end = list.length - ago; for (let i = end - n; i < end; i++) c[list[i].d]++; return c; };
+    // Exactly the hottest digits, as many as "top" says. The score of a digit is how often it was picked, plus how much that rose lately.
     function bbHot(list, n, top, how) {
       const now = bbCounts(list, n, 0), back = Math.max(5, Math.round(n / 5)), before = bbCounts(list, n, back), rise = now.map((c, d) => c - before[d]);
-      const best = (all, d) => all.filter((x) => x > all[d]).length < top;
-      return now.map((c, d) => (how !== "fast" && c > n / 10 && best(now, d)) || (how !== "most" && rise[d] > 0 && best(rise, d)));
+      const score = now.map((c, d) => how === "most" ? c : how === "fast" ? rise[d] : c + rise[d]), least = how === "fast" ? 0 : n / 10, seen = Array(10).fill(-1);
+      for (let i = list.length - n; i < list.length; i++) seen[list[i].d] = i;
+      const best = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter((d) => score[d] > least).sort((a, b) => score[b] - score[a] || seen[b] - seen[a]).slice(0, top);      // equal scores: the one picked last comes first
+      return now.map((c, d) => best.includes(d));
     }
 
     // Blocks that only look at digits.
@@ -4974,6 +5245,14 @@
         const hit = fresh.find((x) => x.tests >= n && (w.line === "any" || x.kind === kinds[w.line]));
         return { ok: !!hit, now: hit ? "Touched " + hit.kind : "No touch now" };
       }
+      if (w.k === "move") {             // this stretch of ticks against the stretches of the same length before it
+        const span = (end) => { let hi = -Infinity, lo = Infinity; for (let i = end - n; i <= end; i++) { hi = Math.max(hi, list[i].q); lo = Math.min(lo, list[i].q); } return hi - lo; }, before = [];
+        for (let end = len - 1 - n; end - n >= 0 && before.length < 10; end -= n) before.push(span(end));
+        const usual = before.reduce((a, b) => a + b, 0) / before.length;
+        if (before.length < 5 || !usual) return bbWait(len + " of " + (n * 6 + 1) + " ticks");
+        const times = span(len - 1) / usual;
+        return { ok: w.op === "above" ? times > w.v : times < w.v, now: times.toFixed(2) + " times the usual move" };
+      }
       if (w.k === "pattern") {
         const found = bbPatterns(code, w.g);
         return !found ? bbWait("Loading candles") : { ok: found.includes(w.is), now: found.includes(w.is) ? "Yes" : "Not on the last candle" };
@@ -5040,29 +5319,29 @@
     }
     // A "Do not trade" rule. While it cannot be read yet, it also keeps the bot out.
     const bbVeto = (own, code, list) => own.rules.findIndex((r) => r.buy.c === "none" && r.when.length && (!!bbTrue(r, code, list) || r.when.some((w) => bbTest(w, code, list).wait)));
-    function bbSignal(own, code, list) {
+    function bbSignal(own, code, list, tag) {
       if (!list || list.length < 30) return null;
       for (let i = 0; i < own.rules.length; i++) {
         const rule = own.rules[i], both = rule.buy.c === "both";
-        if (!rule.when.length || rule.buy.c === "none" || (both && botRunning && !(settings.hedges && settings.hedges[code]))) continue;      // Deriv has not accepted the pair here
+        if (!rule.when.length || rule.buy.c === "none" || (both && botRunning && !(settings.pairs && settings.pairs[i] && settings.pairs[i].good[code]))) continue;      // Deriv has not accepted the pair here
         const yes = bbTrue(rule, code, list);
         if (!yes) continue;
         const slow = yes.map(bbCandleBlock), frame = rule.all ? Math.max(...slow) : slow.every(Boolean) ? Math.min(...slow) : 0, C = frame && scanBook[code].lc[frame];
-        const key = frame ? ["own", bbRun, i, code, frame, C[C.length - 1].t].join("/") : "";
+        const key = frame ? [tag || "own", bbRun, i, code, frame, C[C.length - 1].t].join("/") : "";
         if (key && usedCandles.has(key)) continue;
         if (bbVeto(own, code, list) >= 0) return null;
-        return { type: both ? "hedge" : "own", side: both ? 0 : i, kind: "Rule " + (i + 1), confidence: null, key: key, note: "rule " + (i + 1) };
+        return { type: both ? "hedge" : "own", side: both ? 0 : i, kind: "Rule " + (i + 1), confidence: null, key: key, rule: i, note: "rule " + (i + 1) };
       }
       return null;
     }
 
     // What the bot needs from the market besides ticks. Only asked for while it runs or while you look at it.
     const bbActive = () => botRunning ? (isOwn() ? settings.own : null) : loggedIn && page === "builder" ? bbNow() : null;
-    const bbUses = (test) => { const b = bbActive(); return !!b && b.rules.some((r) => r.when.some(test)); };
+    const bbUses = (test) => { const b = bbActive(); return !!b && bbAllRules(b).some(([r]) => r.when.some(test)); };
     const bbWantsCandles = () => bbUses((w) => w.k === "pattern" || (w.g !== undefined && w.g !== "0"));
     const bbWantsTouch = () => bbUses((w) => w.k === "touch");
     function bbTouchRule() {
-      const all = bbActive().rules.flatMap((r) => r.when.filter((w) => w.k === "touch"));
+      const all = bbAllRules(bbActive()).flatMap(([r]) => r.when.filter((w) => w.k === "touch"));
       return { need: Math.min(...all.map((w) => w.n)), flat: all.some((w) => ["any", "support", "resistance"].includes(w.line)), sloped: all.some((w) => ["any", "up", "down"].includes(w.line)) };
     }
 
@@ -5108,48 +5387,102 @@
     }
 
     // ---------- Hedges: the pair is bought by the same code as the hedging bot ----------
+    const bbCostly = (b) => Math.max(1, ...b.rules.map((r) => r.buy.c === "both" ? bbSize(r.hedge) : 1));      // stakes of the biggest trade
     const bbHedges = (b) => b.rules.some((r) => r.buy.c === "both");
-    function bbHedge(b, market) {       // null while the prices needed for the distances are missing
-      const H = b.hedge, P = PAIRS[H.pair], priced = P.kind === "price" || P.kind === "band", d = decimalsOf(market), move = priced ? usualMove(H.len, H.unit, pricesOf(market)) : 1;
+    function bbHedge(H, market) {       // null while the prices needed for the distances are missing
+      const P = PAIRS[H.pair], priced = P.kind === "price" || P.kind === "band", d = decimalsOf(market), move = priced ? usualMove(H.len, H.unit, pricesOf(market)) : 1;
       if (!move) return null;
       const v = [H.a, H.b].map((x) => priced ? Number((Math.sign(x) * Math.max(Math.pow(10, -d), Math.abs(x) * move)).toFixed(d)) : x);
-      return hedgeMake({ pair: H.pair, dur: H.len, unit: H.unit, problem: "", ids: [], wait: H.len * BB_WAIT[H.unit], most: 100, over: 30, enter: "any", need: 2, flat: true, sloped: true, typed: false }, market, v, d, plainHL);
+      return hedgeMake({ pair: H.pair, dur: H.len, unit: H.unit, problem: "", ids: [], wait: H.len * BB_WAIT[H.unit], most: 100, over: 30, enter: "any", need: 2, flat: true, sloped: true, typed: false, least: H.least, ...(H.mix ? { mix: H.mix } : {}) }, market, v, d, plainHL);
     }
-    // What the pair costs and pays on the market at the top, asked from Deriv before the start.
-    let bbAsk = { key: "", pays: [null, null], error: "", ids: new Map(), at: 0, h: null };
+    // The pairs of the hedge rules are checked one after another. Equal pairs are checked once.
+    function bbPairs(b, market) {
+      const out = {}, seen = {};
+      b.rules.forEach((r, i) => {
+        if (r.buy.c !== "both") return;
+        const key = JSON.stringify(r.hedge);
+        if (!seen[key]) { const base = bbHedge(r.hedge, market); if (!base) { out.missing = true; return; } seen[key] = { base: base, good: {}, out: {}, first: i }; }
+        out[i] = seen[key];
+      });
+      return out;
+    }
+    const bbPairList = () => [...new Set(Object.values(settings.pairs))];
+    function bbUsePair(i) { const p = settings.pairs[i]; settings.hedge = p.base; settings.hedges = p.good; settings.hedgeOut = p.out; }
+    // Called when one pair was checked on every market. Returns true when a next pair is being checked.
+    function bbPairChecked(C) {
+      const list = bbPairList(), at = list.findIndex((p) => p.good === C.good), n = Object.keys(C.good).length, out = Object.keys(C.out), name = "Rule " + (list[at].first + 1) + ", " + PAIRS[C.base.pair].name + ": ";
+      if (n) log(name + "ready on " + n + (n === 1 ? " market." : " markets.") + (out.length ? " Left out: " + out.map((c) => shortName(c) + " (" + C.out[c] + ")").join(", ") : ""));
+      else log(name + "it cannot be bought on your markets, so this rule will not trade. The reason: " + C.out[out[0]], "loss");
+      if (list[at + 1]) { startHedgeCheck(list[at + 1].base, list[at + 1].good, list[at + 1].out); return; }
+      if (list.every((p) => !Object.keys(p.good).length) && settings.own.rules.every((r) => ["both", "none"].includes(r.buy.c))) stopBot("No hedge of this bot can be bought. The reason: " + C.out[out[0]] + " Try another pair, duration or market.");
+      showBot();
+    }
+    // What each pair costs and pays on the market at the top, asked from Deriv before the start.
+    const bbAsks = new Map(), bbAskIds = new Map(), bbWants = {};
+    const bbAskKey = (H, stake) => JSON.stringify([$("market-select").value, H.pair, H.unit, H.len, H.a, H.b, H.mix, stake]);
     function bbQuote(b) {
-      const market = $("market-select").value, key = JSON.stringify([market, b.hedge, b.stake]);
-      if (key === bbAsk.key && (bbAsk.error || (bbAsk.pays[0] && bbAsk.pays[1]) || Date.now() - bbAsk.at < 10000)) return;
-      if (key !== bbAsk.want) { bbAsk.want = key; bbAsk.since = Date.now(); }
-      if (Date.now() - bbAsk.since < 700 || !tradingReady() || !activeAccount || Date.now() < holdUntil || !(b.stake >= 0.35)) return;       // wait until the typing stops
-      const h = bbHedge(b, market);
-      if (!h) return;
-      bbAsk = { key: key, want: key, since: bbAsk.since, pays: [null, null], error: "", ids: new Map(), at: Date.now(), h: h };
-      h.legs.forEach((leg, i) => { const id = nextReq++; bbAsk.ids.set(id, i); sendTrade(Object.assign({ proposal: 1, req_id: id, amount: b.stake, basis: "stake", currency: activeAccount.currency, underlying_symbol: market }, leg)); });
+      if (!tradingReady() || !activeAccount || Date.now() < holdUntil || !(b.stake >= 0.35)) return;
+      b.rules.forEach((r, i) => {
+        if (r.buy.c !== "both") return;
+        const market = $("market-select").value, key = bbAskKey(r.hedge, b.stake), old = bbAsks.get(key), want = bbWants[i];
+        if (!want || want.key !== key) { bbWants[i] = { key: key, since: Date.now() }; return; }
+        if ((old && (old.error || old.pays.every(Boolean) || Date.now() - old.at < 10000)) || Date.now() - want.since < 700) return;       // wait until the typing stops
+        const h = bbHedge(r.hedge, market);
+        if (!h) return;
+        if (bbAsks.size > 40) bbAsks.clear();
+        const A = { pays: h.legs.map(() => null), error: "", at: Date.now(), h: h, key: key };
+        bbAsks.set(key, A);
+        h.legs.forEach((leg, side) => { const id = nextReq++; bbAskIds.set(id, [A, side]); sendTrade(Object.assign({ proposal: 1, req_id: id, amount: b.stake, basis: "stake", currency: activeAccount.currency, underlying_symbol: market }, leg)); });
+      });
     }
     function bbOnQuote(msg) {
-      if (!bbAsk.ids.has(msg.req_id)) return false;
-      const side = bbAsk.ids.get(msg.req_id);
-      bbAsk.ids.delete(msg.req_id);
-      if (msg.error && passing(msg.error)) { bbAsk.key = ""; waitForDeriv(msg.error); return true; }
-      if (msg.error) bbAsk.error = msg.error.message; else bbAsk.pays[side] = Number(msg.proposal.payout) / (Number(msg.proposal.ask_price) || 1);
+      if (!bbAskIds.has(msg.req_id)) return false;
+      const [A, side] = bbAskIds.get(msg.req_id);
+      bbAskIds.delete(msg.req_id);
+      if (msg.error && passing(msg.error)) { bbAsks.delete(A.key); waitForDeriv(msg.error); return true; }
+      if (msg.error) A.error = msg.error.message; else A.pays[side] = Number(msg.proposal.payout) / (Number(msg.proposal.ask_price) || 1);
       showBuilder();
       return true;
     }
-    function bbPayText(b) {
-      const priced = ["price", "band"].includes(PAIRS[b.hedge.pair].kind), key = JSON.stringify([$("market-select").value, b.hedge, b.stake]), A = bbAsk;
-      if (A.key !== key || (!A.error && !(A.pays[0] && A.pays[1]))) return "Asking Deriv what this pair pays...";
+    function bbPayText(H, stake) {
+      const priced = ["price", "band"].includes(PAIRS[H.pair].kind), A = bbAsks.get(bbAskKey(H, stake));
+      if (!A || (!A.error && !A.pays.every(Boolean))) return "Asking Deriv what this pair pays...";
       if (A.error) return "Deriv: " + A.error + (priced ? " When the bot starts, it tries nearer and farther distances." : "");
-      const net = (x) => (x < 0 ? "-" : "+") + Math.abs(x).toFixed(2), ends = hedgeEnds(A.h), [a, c] = A.pays, out = [];
-      if (ends.win) out.push("both win " + net(b.stake * (a + c - 2)));
-      out.push("only " + A.h.names[0] + " wins " + net(b.stake * (a - 2)), "only " + A.h.names[1] + " wins " + net(b.stake * (c - 2)));
-      if (ends.lose) out.push("both lose " + net(-2 * b.stake));
-      return "Costs " + money(2 * b.stake) + " on " + shortName($("market-select").value) + ": " + out.join(", ") + "." + (hedgeBest(A.h, A.pays) <= 0 ? " This pair loses however it ends, so it will not be bought." : "");
+      const net = (x) => (x < 0 ? "-" : "+") + Math.abs(x).toFixed(2), ends = hedgeEnds(A.h), [a, c] = A.pays, best = hedgeBest(A.h, A.pays), size = A.h.legs.length, out = [], share = best / size * 100;
+      if (A.h.mix) {                   // what every last digit gives
+        const by = new Map();
+        hedgeDigits(A.h, A.pays).forEach((x, d) => { const text = net(stake * x); by.set(text, [...(by.get(text) || []), d]); });
+        [...by].sort((x, y) => Number(y[0]) - Number(x[0])).forEach(([text, digits]) => out.push("digit " + digits.join(", ") + " gives " + text));
+      } else {
+      if (ends.win) out.push("both win " + net(stake * (a + c - 2)));
+      out.push("only " + A.h.names[0] + " wins " + net(stake * (a - 2)), "only " + A.h.names[1] + " wins " + net(stake * (c - 2)));
+      if (ends.lose) out.push("both lose " + net(-2 * stake));
+      }
+      return "Costs " + money(size * stake) + " on " + shortName($("market-select").value) + ": " + out.join(", ") + "." + (best <= 0 ? " This pair loses however it ends, so it will not be bought." : share < H.least ? " Its best result is " + share.toFixed(1) + "% of the cost, below your smallest, so it will not be bought here." : "");
     }
 
     // ---------- Trading ----------
     const bbBuyName = (buy) => BB_BUYS.find((x) => x[0] === buy.c)[1] + (bbNeedsDigit(buy.c) ? " " + buy.d : "");
     const bbContract = (buy) => Object.assign({ contract_type: BB_TYPES[buy.c], duration: buy.len, duration_unit: buy.unit }, bbNeedsDigit(buy.c) ? { barrier: String(buy.d) } : {});
+    // After a loss the recovery rules look for their own signal. Every recovery trade needs a new one.
+    function bbRecSignal(code, list) {
+      const own = settings.own, found = bbSignal({ rules: own.rec }, code, list, "rec");
+      return found && Object.assign(found, { buy: own.rec[found.side].buy });
+    }
+    function bbRecPlan() {
+      const buy = recRun.buy, contract = bbContract(buy);
+      return { name: bbBuyName(buy), contract: contract, buy: buy, key: ["own", debtMarket, contract.contract_type, contract.barrier, buy.len, buy.unit].join("/") };
+    }
+    // The payout of a contract when Deriv does not answer in time: from how often it wins.
+    function bbUsual(buy) {
+      const wins = { even: 5, odd: 5, over: 9 - buy.d, under: buy.d, match: 1, differ: 9, rise: 5, fall: 5 }[buy.c] / 10;
+      return Math.max(0.01, 0.95 / wins - 1);
+    }
+    let bbLost = 0;                  // the stake that lost last
+    function bbRecStake(ratio) {
+      const own = settings.own;
+      return own.recstake === "win" ? recoveryStake(debt, debtBase, settings.pct, ratio) : own.recstake === "times" ? round2(Math.max(settings.stake, bbLost * own.rmult)) : settings.stake;
+    }
     const bbRuleOf = (which) => settings.own.rules[which.side];
     const bbFull = () => isOwn() && settings.own.stop > 0 && totalRuns + botTrades.size >= settings.own.stop;
 
@@ -5198,27 +5531,30 @@
       const off = (v, min, max, step) => typeof v !== "number" || !Number.isFinite(v) || v < min || v > max || !whole(v, step);
       if (!b.name.trim()) return bad("#bb-name", "Give your bot a name.");
       if (b.markets && !openMarkets().some((m) => b.markets.includes(m))) return bad("#bb-dd", "Choose at least one market.");
-      for (let i = 0; i < b.rules.length; i++) {
-        const r = b.rules[i], at = (c, f) => '[data-r="' + i + '"][data-c="' + c + '"][data-f="' + f + '"]', name = "Rule " + (i + 1);
-        if (!r.when.length) return bad('.bb-add[data-r="' + i + '"]', name + " has no block. Add one, or delete the rule.");
+      if (bbRecovers(b) && !b.rec.some((r) => r.buy.c !== "none")) return bad("#bb-recmore", "Add a recovery rule that buys, or choose another recovery method.");
+      for (const [r, id] of bbAllRules(b)) {
+        const at = (c, f) => '[data-r="' + id + '"][data-c="' + c + '"][data-f="' + f + '"]', name = bbNameOf(id);
+        if (!r.when.length) return bad('.bb-add[data-r="' + id + '"]', name + " has no block. Add one, or delete the rule.");
         for (let c = 0; c < r.when.length; c++) for (const x of bbFields(r.when[c].k)) if (!x.options && x.f !== "list" && off(r.when[c][x.f], x.min, x.max, x.step)) return bad(at(c, x.f), name + ", " + BLOCKS[r.when[c].k].name + ": " + x.label.toLowerCase() + " must be from " + x.min + " to " + x.max + ".");
         for (let c = 0; c < r.when.length; c++) {
           const w = r.when[c], few = (n, side, d, f) => n > bbMembers(side, d).length ? bad(at(c, f), name + ", " + BLOCKS[w.k].name + ": only " + bbMembers(side, d).length + (bbMembers(side, d).length === 1 ? " digit fits" : " digits fit") + " that, so ask for fewer.") : null;
-          const wrong = w.k === "gain" ? few(w.n1, w.side, w.d, "n1") || few(w.n2, w.side2, w.d2, "n2") : w.k === "hot" ? few(w.n1, w.side, w.d, "n1") : w.k === "set" && !w.list.length ? bad('[data-r="' + i + '"][data-c="' + c + '"][data-do="digit"]', name + ", " + BLOCKS[w.k].name + ": tap at least one digit.") : null;
+          const wrong = w.k === "gain" ? few(w.n1, w.side, w.d, "n1") || few(w.n2, w.side2, w.d2, "n2") : w.k === "hot" ? few(w.n1, w.side, w.d, "n1") || (w.n1 > w.top ? bad(at(c, "n1"), name + ", Hot digits: only " + w.top + " digits can be hot, so ask for " + w.top + " or fewer.") : null) : w.k === "set" && !w.list.length ? bad('[data-r="' + id + '"][data-c="' + c + '"][data-do="digit"]', name + ", " + BLOCKS[w.k].name + ": tap at least one digit.") : null;
           if (wrong) return wrong;
         }
         if (r.buy.c === "none") continue;
         if (r.buy.c === "both") {
-          const H = b.hedge, P = PAIRS[H.pair], [low, high] = P.units[H.unit], here = (f) => '[data-r="' + i + '"][data-c="both"][data-f="' + f + '"]';
+          const H = r.hedge, P = PAIRS[H.pair], [low, high] = P.units[H.unit], here = (f) => '[data-r="' + id + '"][data-c="both"][data-f="' + f + '"]';
           if (off(H.len, low, high, 1)) return bad(here("len"), name + ": the duration must be from " + low + " to " + high + " " + BB_UNITS[H.unit][0] + ".");
           if (P.kind === "price" || P.kind === "band") for (const [k, side] of [["a", 0], ["b", 1]]) { const [min, max] = bbPairLimits(H.pair, side); if (off(H[k], min, max, "any") || Math.abs(H[k]) < 0.05) return bad(here(k), name + ": the distance must be from " + min + " to " + max + ", and not 0."); }
+          if (H.mix && new Set(H.mix.map((x) => x.c + (bbNeedsDigit(x.c) ? x.d : ""))).size < H.mix.length) return bad('[data-r="' + id + '"][data-c="mix"]', name + ": two contracts of the hedge are the same. Change one.");
+          if (off(H.least, 0, 500, "any")) return bad(here("least"), name + ": the smallest best result must be from 0 to 500%.");
           continue;
         }
         const U = BB_UNITS[r.buy.unit];
         if (off(r.buy.len, U[1], U[2], 1)) return bad(at("buy", "len"), name + ": the duration must be from " + U[1] + " to " + U[2] + " " + U[0] + ".");
       }
       if (b.rules.every((r) => r.buy.c === "none")) return bad("#bb-more", "Every rule says do not trade. Add a rule that buys.");
-      const used = { restm: b.restn > 0, mult: b.method === "martingale", pct: b.method === "barrier", vloss: b.hook, vreal: b.hook, rest: b.speed === "slow", open: b.speed === "super" };
+      const used = { restm: b.restn > 0, mult: b.method === "martingale", pct: b.method === "barrier" || (bbRecovers(b) && b.recstake === "win"), rmult: bbRecovers(b) && b.recstake === "times", vloss: b.hook, vreal: b.hook, rest: b.speed === "slow", open: b.speed === "super" };
       for (const k of Object.keys(BB_NUMBERS)) {
         const [label, min, max, , step] = BB_NUMBERS[k];
         if (used[k] === false) continue;
@@ -5226,7 +5562,7 @@
       }
       if (b.hold && !b.per) return bad('[data-b="per"]', "Set the number of runs, at least 1.");
       if (b.stake > b.sl) return bad('[data-b="stake"]', "Your first stake is bigger than your stop loss.");
-      if (bbHedges(b) && b.stake * 2 > b.sl) return bad('[data-b="stake"]', "One hedge costs 2 stakes, which is more than your stop loss.");
+      if (b.stake * bbCostly(b) > b.sl) return bad('[data-b="stake"]', "One hedge costs " + bbCostly(b) + " stakes, which is more than your stop loss.");
       if (b.hours && b.from === b.to) return bad('[data-b="to"]', "The two times are the same. Choose a later or earlier end.");
       return null;
     }
@@ -5236,7 +5572,7 @@
       return {
         bot: "own", own: own, name: b.name, types: [], sides: null, ticks: 1, lead: 4, window: 100, oup: readOup(), mtf: readMtf(), over: Number(b.over), under: Number(b.under),
         markets: openMarkets().filter((m) => !b.markets || b.markets.includes(m)), per: b.per, hold: b.hold, stake: round2(b.stake), tp: b.tp, sl: b.sl,
-        method: b.method, mult: b.method === "martingale" ? b.mult : 1, rec: Number(b.split), pct: b.pct, recOver: Number(b.over), recUnder: Number(b.under), recSide: b.rside, recWhen: barrier ? b.rwhen : "now",
+        method: bbRecovers(b) ? "barrier" : b.method, recBlocks: bbRecovers(b), mult: b.method === "martingale" ? b.mult : 1, rec: Number(b.split), pct: b.pct, recOver: Number(b.over), recUnder: Number(b.under), recSide: b.rside, recWhen: bbRecovers(b) ? "signal" : barrier ? b.rwhen : "now",
         hook: b.hook, vloss: b.vloss, vreal: b.vreal, start: b.hook ? b.start : "real", speed: b.speed, rest: b.rest, maxOpen: b.open, alt: b.alt, auto: b.auto
       };
     }
@@ -5249,13 +5585,16 @@
       if (problem) { bbSaid = problem.text; showBuilder(); bbPoint(problem.at); return; }
       bbSaid = "";
       bbRun++;
-      bbRow = bbRestTill = 0;
+      bbRow = bbRestTill = bbLost = 0;
       bbShut = bbRestLater = false;
       bbLatch = null;
       const mode = botMode, s = bbSettings(b);
       if (bbHedges(b)) {
-        s.hedge = bbHedge(b, s.markets.includes($("market-select").value) ? $("market-select").value : s.markets.find((m) => pricesOf(m).length > 20) || s.markets[0]);
-        if (!s.hedge) { bbSaid = "Prices are still loading. Press Start again in a moment."; showBuilder(); return; }
+        s.pairs = bbPairs(s.own, s.markets.includes($("market-select").value) ? $("market-select").value : s.markets.find((m) => pricesOf(m).length > 20) || s.markets[0]);
+        if (s.pairs.missing) { bbSaid = "Prices are still loading. Press Start again in a moment."; showBuilder(); return; }
+        const first = Object.values(s.pairs)[0];
+        s.hedge = first.base;
+        s.hedges = first.good;
       }
       botMode = "auto";                     // a built bot looks for its own signals
       if (launch(s)) { bbMode = mode; pickPhoneTab("Run"); } else botMode = mode;
@@ -5283,7 +5622,7 @@
     // ---------- Drawing the page ----------
     const bbSelect = (attrs, label, options, value) => "<select " + attrs + ' aria-label="' + label + '">' + options.map(([v, text]) => '<option value="' + v + '"' + (String(v) === String(value) ? " selected" : "") + ">" + text + "</option>").join("") + "</select>";
     const bbNumber = (attrs, label, min, max, step, value) => "<input " + attrs + ' type="number" aria-label="' + label + '" min="' + min + '" max="' + max + '" step="' + step + '" inputmode="' + (step === 1 ? "numeric" : "decimal") + '" value="' + (value === null || value === undefined ? "" : value) + '">';
-    const bbDigitBox = (attrs, c, d) => { const [low, high] = bbDigits(c), out = []; for (let i = low; i <= high; i++) out.push([i, i]); return bbSelect(attrs + ' data-digit="1"', "Digit", out, d); };
+    const bbDigitBox = (attrs, c, d) => { const [low, high] = bbDigits(c), out = []; for (let i = low; i <= high; i++) out.push([i, i]); return bbSelect(attrs + ' data-bbd="1"', "Digit", out, d); };
 
     function bbListHtml(w, x, r, c) {
       const at = 'data-r="' + r + '" data-c="' + c + '"', small = (what, text, label, off) => '<button type="button" class="bb-small" data-do="' + what + '" ' + at + ' aria-label="' + label + '"' + (off ? " disabled" : "") + ">" + text + "</button>";
@@ -5291,12 +5630,19 @@
       return '<span class="bb-seq">' + w.list.map((v, i) => bbSelect(at + ' data-f="list" data-i="' + i + '"', "Digit " + (i + 1), BB_ITEMS, v)).join("") + small("less", "&minus;", "One digit less", w.list.length < 2) + small("more", "+", "One more digit", w.list.length > 9) + "</span>";
     }
 
-    // The pair of a hedge. One bot has one pair, so every hedge rule shows the same boxes.
-    function bbPairHtml(b, r) {
-      const H = b.hedge, P = PAIRS[H.pair], at = (f) => 'data-r="' + r + '" data-c="both" data-f="' + f + '"', [low, high] = P.units[H.unit];
-      const side = (i) => { const k = i ? "b" : "a", [min, max] = bbPairLimits(H.pair, i), list = []; for (let x = min; x <= max; x++) list.push([x, x]); return "<span>" + P.sides[i] + "</span>" + (P.kind === "digit" || P.kind === "tick" ? bbSelect(at(k) + ' data-digit="1"', P.sides[i], list, H[k]) : bbNumber(at(k), P.sides[i] + " distance", min, max, "any", H[k])); };
-      return bbSelect(at("pair"), "Pair", Object.keys(PAIRS).map((k) => [k, PAIRS[k].name]), H.pair) + (P.kind ? side(0) + side(1) : "") + "<span>for</span>" + (low === high ? "<span>" + low + "</span>" : bbNumber(at("len"), "Duration", low, high, 1, H.len)) + (Object.keys(P.units).length > 1 ? bbSelect(at("unit"), "Time unit", Object.keys(P.units).map((u) => [u, BB_UNITS[u][0]]), H.unit) : "<span>" + BB_UNITS[H.unit][0] + "</span>") +
-        '<p class="small bb-pays" data-pays></p>' + (P.kind === "price" || P.kind === "band" ? '<p class="small muted">Distances are counted in usual moves of each market in that time. 1 is the usual move' + (P.kind === "price" ? ", and a minus is below the price." : ".") + "</p>" : "") + (b.rules.filter((x) => x.buy.c === "both").length > 1 ? '<p class="small muted">All hedges of one bot use the same pair.</p>' : "");
+    // A hedge is made of blocks of its own: the pair, its barriers, the time, and the smallest result you accept.
+    function bbPairHtml(rule, r) {
+      const H = rule.hedge, P = PAIRS[H.pair], at = (f) => 'data-r="' + r + '" data-c="both" data-f="' + f + '"', [low, high] = P.units[H.unit], priced = P.kind === "price" || P.kind === "band";
+      const side = (i) => { const k = i ? "b" : "a", [min, max] = bbPairLimits(H.pair, i), list = []; for (let x = min; x <= max; x++) list.push([x, x]); return "<span>" + P.sides[i] + "</span>" + (priced ? bbNumber(at(k), P.sides[i] + " distance", min, max, "any", H[k]) : bbSelect(at(k) + ' data-bbd="1"', P.sides[i], list, H[k])); };
+      const block = (name, say, note) => '<li class="bb-block k-hedge"><div class="bb-tag"><b>' + name + '</b></div><div class="bb-say">' + say + "</div>" + (note || "") + "</li>";
+      const mix = (x, i) => '<div class="bb-say bb-mix">' + (BB_MIX[H.pair] ? "<span>" + (BB_MIX[H.pair] === "match" ? "Matches" : "Differs") + "</span>" : bbSelect('data-r="' + r + '" data-c="mix" data-i="' + i + '" data-f="c"', "Contract " + (i + 1), BB_MIXES, x.c)) + (bbNeedsDigit(x.c) ? bbDigitBox('data-r="' + r + '" data-c="mix" data-i="' + i + '" data-f="d"', x.c, x.d) : "") + "</div>";
+      const small = (what, text, label, off) => '<button type="button" class="bb-small" data-do="' + what + '" data-r="' + r + '" aria-label="' + label + '"' + (off ? " disabled" : "") + ">" + text + "</button>";
+      return '<ol class="bb-hedge">' + block("Hedge pair", "<span>Buy together</span>" + bbSelect(at("pair"), "Pair", Object.keys(PAIRS).map((k) => [k, PAIRS[k].name]), H.pair)) +
+        (H.mix ? block("Contracts", H.mix.map(mix).join("") + small("mixless", "&minus;", "One contract less", H.mix.length < 3) + small("mixmore", "+", "One more contract", H.mix.length > 3)) :
+        P.kind ? block("Barriers", side(0) + side(1), priced ? '<p class="small muted">Counted in usual moves of each market in that time. 1 is the usual move' + (P.kind === "price" ? ", and a minus is below the price." : ".") + "</p>" : "") : "") +
+        block("Duration", "<span>Close all after</span>" + (low === high ? "<span>" + low + "</span>" : bbNumber(at("len"), "Duration", low, high, 1, H.len)) + (Object.keys(P.units).length > 1 ? bbSelect(at("unit"), "Time unit", Object.keys(P.units).map((u) => [u, BB_UNITS[u][0]]), H.unit) : "<span>" + BB_UNITS[H.unit][0] + "</span>")) +
+        block("Smallest best result", "<span>Only markets where the best result is at least</span>" + bbNumber(at("least"), "Smallest best result", 0, 500, "any", H.least) + "<span>% of what the hedge costs (0 is any)</span>") +
+        block("What it pays", "", '<p class="small bb-pays" data-pays="' + r + '"></p>') + "</ol>";
     }
 
     function bbBlockHtml(w, r, c) {
@@ -5306,13 +5652,14 @@
         '</div><p class="bb-live" data-live="' + r + "/" + c + '"></p></li>';
     }
 
-    function bbRuleHtml(rule, r, count, b) {
+    function bbRuleHtml(rule, r, count) {
       const at = (f) => 'data-r="' + r + '" data-c="buy" data-f="' + f + '"', buy = rule.buy, rf = buy.c === "rise" || buy.c === "fall", U = BB_UNITS[buy.unit];
-      return '<section class="bb-rule" data-rule="' + r + '"><h3><span>Rule ' + (r + 1) + '</span><b class="bb-lamp" data-lamp="' + r + '"></b><span class="bb-tools">' + (count < BB_MOST.rules ? '<button type="button" data-do="twin" data-r="' + r + '">Copy</button>' : "") + (count > 1 ? '<button type="button" data-do="drop" data-r="' + r + '">Delete</button>' : "") + "</span></h3>" +
+      const rec = r >= BB_REC, most = rec ? BB_MOST.rec : BB_MOST.rules;
+      return '<section class="bb-rule' + (rec ? " rec" : "") + '" data-rule="' + r + '"><h3><span>' + bbNameOf(r) + '</span><b class="bb-lamp" data-lamp="' + r + '"></b><span class="bb-tools">' + (count < most ? '<button type="button" data-do="twin" data-r="' + r + '">Copy</button>' : "") + (count > 1 ? '<button type="button" data-do="drop" data-r="' + r + '">Delete</button>' : "") + "</span></h3>" + '<p class="bb-often" data-often="' + r + '"></p>' +
         '<div class="bb-if"><b>IF</b>' + (rule.when.length > 1 ? bbSelect('data-r="' + r + '" data-f="all"', "How the blocks are joined", [["all", "all of these are true"], ["any", "any one of these is true"]], rule.all ? "all" : "any") : "<span>this is true</span>") + "</div>" +
         "<ol>" + rule.when.map((w, c) => bbBlockHtml(w, r, c)).join("") + "</ol>" +
-        (rule.when.length < BB_MOST.blocks ? '<select class="bb-add" data-r="' + r + '" aria-label="Add a block to rule ' + (r + 1) + '"><option value="">+ Add a block</option>' + [["Digits", ["share", "gain", "hot", "top", "seq", "set", "gone"]], ["Entry methods", ["row", "turn", "entry"]], ["Lines and candles", ["touch", "pattern"]], ["Momentum", ["score", "rsi", "macd", "sto", "adx", "st", "cci", "roc", "ao"]], ["Averages and bands", ["bb", "ma"]]].map(([name, keys]) => '<optgroup label="' + name + '">' + keys.map((k) => '<option value="' + k + '">' + BLOCKS[k].name + "</option>").join("") + "</optgroup>").join("") + "</select>" : "") +
-        '<div class="bb-then' + (buy.c === "none" ? " no" : "") + '"><b>' + (buy.c === "none" ? "THEN" : "THEN buy") + "</b>" + bbSelect(at("c"), "Contract", BB_BUYS, buy.c) + (buy.c === "both" ? bbPairHtml(b, r) : buy.c === "none" ? "<span>on that market, whatever the other rules say</span>" : (bbNeedsDigit(buy.c) ? bbDigitBox(at("d"), buy.c, buy.d) : "") + "<span>for</span>" + bbNumber(at("len"), "Duration", U[1], U[2], 1, buy.len) + (rf ? bbSelect(at("unit"), "Time unit", Object.keys(BB_UNITS).map((u) => [u, BB_UNITS[u][0]]), buy.unit) : "<span>ticks</span>")) + "</div></section>";
+        (rule.when.length < BB_MOST.blocks ? '<select class="bb-add" data-r="' + r + '" aria-label="Add a block to rule ' + (r + 1) + '"><option value="">+ Add a block</option>' + [["Digits", ["share", "gain", "hot", "top", "seq", "set", "gone"]], ["Entry methods", ["row", "turn", "entry"]], ["Lines and candles", ["touch", "pattern"]], ["Good for hedging", ["move"]], ["Momentum", ["score", "rsi", "macd", "sto", "adx", "st", "cci", "roc", "ao"]], ["Averages and bands", ["bb", "ma"]]].map(([name, keys]) => '<optgroup label="' + name + '">' + keys.map((k) => '<option value="' + k + '">' + BLOCKS[k].name + "</option>").join("") + "</optgroup>").join("") + "</select>" : "") +
+        '<div class="bb-then' + (buy.c === "none" ? " no" : "") + '"><b>' + (buy.c === "none" ? "THEN" : "THEN buy") + "</b>" + bbSelect(at("c"), "Contract", rec ? BB_BUYS.filter((x) => x[0] !== "both") : BB_BUYS, buy.c) + (buy.c === "both" ? bbPairHtml(rule, r) : buy.c === "none" ? "<span>on that market, whatever the other rules say</span>" : (bbNeedsDigit(buy.c) ? bbDigitBox(at("d"), buy.c, buy.d) : "") + "<span>for</span>" + bbNumber(at("len"), "Duration", U[1], U[2], 1, buy.len) + (rf ? bbSelect(at("unit"), "Time unit", Object.keys(BB_UNITS).map((u) => [u, BB_UNITS[u][0]]), buy.unit) : "<span>ticks</span>")) + "</div></section>";
     }
 
     function drawBuilder() {
@@ -5320,13 +5667,21 @@
       $("bb-empty").hidden = !!b;
       $("bb-body").hidden = $("bb-start").hidden = !b;
       $("bb-pick").innerHTML = "";
-      bbList.forEach((x) => $("bb-pick").add(new Option(x.name || "No name", x.id, false, x.id === bbId)));
-      $("bb-pick").hidden = $("bb-copy").hidden = $("bb-delete").hidden = !b;
+      [["My bots", bbMine()], ["Bots of this site", bbList.filter((x) => x.site)]].forEach(([name, list], i, both) => {
+        const box = both[1][1].length ? document.createElement("optgroup") : $("bb-pick");
+        list.forEach((x) => box.append(new Option((x.lock ? "\uD83D\uDD12 " : "") + (x.name || "No name"), x.id, false, x.id === bbId)));
+        if (box !== $("bb-pick") && list.length) { box.label = name; $("bb-pick").append(box); }
+      });
+      $("bb-pick").hidden = !b;
+      drawManage();
       bbDrawn = "";
       if (!b) return;
       if (document.activeElement !== $("bb-name")) $("bb-name").value = b.name;
-      $("bb-list").innerHTML = b.rules.map((r, i) => bbRuleHtml(r, i, b.rules.length, b)).join("");
+      $("bb-list").innerHTML = b.rules.map((r, i) => bbRuleHtml(r, i, b.rules.length)).join("");
       $("bb-more").hidden = b.rules.length >= BB_MOST.rules;
+      $("bb-recbox").hidden = !bbRecovers(b);
+      $("bb-rec").innerHTML = b.rec.map((r, i) => bbRuleHtml(r, BB_REC + i, b.rec.length)).join("");
+      $("bb-recmore").hidden = b.rec.length >= BB_MOST.rec;
       document.querySelectorAll("#bb-page [data-b]").forEach((el) => { if (el.type === "checkbox") el.checked = !!b[el.dataset.b]; else if (document.activeElement !== el) el.value = b[el.dataset.b] === null ? "" : b[el.dataset.b]; });
       bbFit();
     }
@@ -5335,10 +5690,10 @@
     function bbFit() {
       const b = bbNow();
       if (!b) return;
-      const show = { martingale: b.method === "martingale", barrier: b.method === "barrier", hook: b.hook, slow: b.speed === "slow", super: b.speed === "super", hold: b.hold, time: b.rules.some((r) => r.buy.c === "both" ? b.hedge.unit !== "t" : r.buy.unit !== "t"), rest: b.restn > 0, hours: b.hours };
+      const show = { blocks: bbRecovers(b), recwin: b.recstake === "win", rectimes: b.recstake === "times", martingale: b.method === "martingale", barrier: b.method === "barrier", hook: b.hook, slow: b.speed === "slow", super: b.speed === "super", hold: b.hold, time: bbAllRules(b).some(([r]) => r.buy.c === "both" ? r.hedge.unit !== "t" : r.buy.unit !== "t"), rest: b.restn > 0, hours: b.hours };
       document.querySelectorAll("#bb-page [data-if]").forEach((el) => { el.hidden = !show[el.dataset.if]; });
       $("bb-per-label").textContent = b.hold ? "Number of runs" : "Trades on each signal";
-      $("bb-per-note").textContent = b.hold ? "When a signal comes, " + (b.per === 1 ? "1 run is" : "all " + (b.per || "") + " runs are") + " made one after another, win or lose. Take profit, rests, trading hours and the other limits wait until the last run is done. Only your stop loss or the Stop button ends them early." : b.per === 0 ? "Goes on until the first loss." : "Stops early at the first loss.";
+      $("bb-per-note").textContent = b.hold ? "When a signal comes, " + (b.per === 1 ? "1 run is" : "all " + (b.per || "") + " runs are") + (b.per === 1 ? " made" : " made one after another") + ", win or lose. Take profit, rests, trading hours and the other limits wait until the last run is done. Only your stop loss or the Stop button ends them early." : b.per === 0 ? "Goes on until the first loss." : "Stops early at the first loss.";
       const all = openMarkets(), use = all.filter((m) => !b.markets || b.markets.includes(m)), html = all.map((m) => '<button type="button" data-bbm="' + m + '" aria-pressed="' + use.includes(m) + '">' + shortName(m) + "</button>").join("");
       if ($("bb-markets").dataset.html !== html) { $("bb-markets").dataset.html = html; $("bb-markets").innerHTML = html; }
       $("bb-marks").textContent = !use.length ? "Choose markets" : use.length === all.length ? "All " + all.length + " markets" : use.length > 3 ? use.length + " of " + all.length + " markets" : use.map(shortName).join(", ");
@@ -5346,19 +5701,51 @@
       $("bb-risk").textContent = b.method === "martingale" && b.mult > 1 && b.stake > 0 ? bbRisk(b) : "";
     }
     function bbRisk(b) {
-      let stake = round2(b.stake * (bbHedges(b) ? 2 : 1)), sum = 0, n = 0;
+      let stake = round2(b.stake * bbCostly(b)), sum = 0, n = 0;
       while (n < 50 && round2(sum + stake) <= b.sl) { sum = round2(sum + stake); stake = round2(stake * b.mult); n++; }
       return "Your stop loss covers " + n + (n === 1 ? " loss" : " losses") + " in a row. The next one would cost " + money(stake) + ".";
     }
 
     // The parts that change by themselves: the state, the buttons and what each block reads now.
+    // Replays the last prices of this market, a few at a time, and counts how often each rule was true.
+    const BB_LOOK = 300;
+    let bbCount = null;              // {sign, rules, at, true: [...]}
+    function bbOften(b, code, list) {
+      const sign = code + JSON.stringify(bbAllRules(b)), put = (id, text) => { const el = document.querySelector('[data-often="' + id + '"]'); if (el && el.textContent !== text) el.textContent = text; };
+      if (botRunning) return;
+      if (!bbCount || bbCount.sign !== sign || (bbCount.done && Date.now() - bbCount.done > 60000)) {
+        const again = bbCount && bbCount.sign === sign, prices = list.slice();
+        bbCount = { sign: sign, prices: prices, code: code, step: 0, done: 0, rules: bbAllRules(b).map(([rule, id]) => ({ rule: { all: rule.all, when: rule.when.map(bbLoose) }, id: id, n: 0, of: 0, none: rule.buy.c === "none", can: rule.when.length > 0 && !rule.when.some((w) => ["touch", "pattern"].includes(w.k) || (w.g !== undefined && w.g !== "0")) })) };
+        if (!again) bbCount.rules.forEach((x) => put(x.id, x.can ? "Counting how often it was true..." : ""));
+      }
+      const C = bbCount, until = performance.now() + 12;
+      if (C.done) return;
+      while (C.step < BB_LOOK && performance.now() < until) {
+        const end = C.prices.length - C.step++, part = end > 40 ? C.prices.slice(0, end) : null;
+        if (part) C.rules.forEach((x) => { if (!x.can) return; const got = x.rule.when.map((w) => bbTest(w, C.code, part)); if (got.some((y) => y.wait)) return; x.of++; if (x.rule.all ? got.every((y) => y.ok) : got.some((y) => y.ok)) x.n++; });
+      }
+      if (C.step < BB_LOOK) return;
+      C.done = Date.now();
+      C.prices = null;
+      C.rules.forEach((x) => put(x.id, !x.can ? "" : x.of < 30 ? "Not enough prices yet to count how often it is true." : "True on " + x.n + " of the last " + x.of + " ticks here." + (!x.n ? " It is rare: it may wait long, or its blocks may not fit together." : x.n / x.of > 0.9 ? (x.none ? " It keeps the bot out almost always." : " It is almost always true, so it hardly chooses.") : "")));
+    }
+
     function showBuilder() {
       if (page !== "builder" || !loggedIn) return;
       const b = bbNow(), own = isOwn(), locked = bbLocked(), busy = !own && (botRunning || botTrades.size > 0), set = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; };
-      $("bb-fields").disabled = locked;
-      ["bb-pick", "bb-new", "bb-copy", "bb-delete", "bb-name"].forEach((id) => { $(id).disabled = locked; });
+      if (!locked && bbOutside) { bbOutside = false; bbLoad(); drawBuilder(); return; }
+      if (!locked && bbNews && !(document.activeElement && document.activeElement.closest("#bb-fields"))) { bbArrive(); return; }
+      const fixed = bbFixed();
+      $("bb-fields").disabled = fixed;
+      if (bbManaged !== locked + "/" + fixed) { bbManaged = locked + "/" + fixed; drawManage(); }
+      $("bb-lock").hidden = !(b && b.lock);
+      if (bbToldAt && Date.now() - bbToldAt > 15000) { bbToldAt = 0; $("bb-told").textContent = ""; }
+      ["bb-pick", "bb-new"].forEach((id) => { $(id).disabled = locked; });
+      $("bb-name").disabled = fixed;
       $("bb-start").hidden = !b || (own && botRunning);
       $("bb-start").disabled = botRunning || botTrades.size > 0;
+      $("bb-reset").hidden = !b || botRunning;
+      $("bb-reset").disabled = botTrades.size > 0 || !(totalRuns || tradeBook.some((x) => x.state !== "open") || $("bot-problem").textContent || bbSaid);
       $("bb-pause").hidden = $("bb-stop").hidden = !(own && botRunning);
       set("bb-pause", $("pause-btn").textContent);
       set("bb-state", busy ? (botRunning ? "Another bot is running" : "Finishing the open trade") : own ? $("bot-state").textContent : b ? "Not running" : "No bot yet");
@@ -5366,11 +5753,13 @@
       set("bb-mode", own ? $("bot-real").textContent : "Off");
       set("bb-problem", bbSaid || (own || !settings ? $("bot-problem").textContent : ""));
       if (!b) return;
-      if (bbHedges(b)) { if (!botRunning) bbQuote(b); const text = bbPayText(b); if (!botRunning) document.querySelectorAll("[data-pays]").forEach((el) => { if (el.textContent !== text) el.textContent = text; }); }
-      const code = $("market-select").value, list = listFor(code), sign = code + "|" + (list.length ? list[list.length - 1].t : 0) + "|" + JSON.stringify(b.rules);
-      if (sign === bbDrawn && !document.querySelector('#bb-list .bb-live[data-on="wait"]')) return;
+      const list0 = listFor($("market-select").value);
+      if (bbHedges(b)) { if (!botRunning) { bbQuote(b); document.querySelectorAll("[data-pays]").forEach((el) => { const rule = b.rules[Number(el.dataset.pays)], text = rule && rule.hedge ? bbPayText(rule.hedge, b.stake) : ""; if (el.textContent !== text) el.textContent = text; }); } }
+      if (list0.length) bbOften(b, $("market-select").value, list0);
+      const code = $("market-select").value, list = list0, sign = code + "|" + (list.length ? list[list.length - 1].t : 0) + "|" + JSON.stringify([b.rules, bbRecovers(b) && b.rec]);
+      if (sign === bbDrawn && !document.querySelector('#bb-rules .bb-live[data-on="wait"]')) return;
       bbDrawn = sign;
-      b.rules.forEach((rule, r) => {
+      bbAllRules(b).forEach(([rule, r]) => {
         const got = rule.when.map((w) => bbTest(bbLoose(w), code, list)), good = got.length > 0 && (rule.all ? got.every((x) => x.ok) : got.some((x) => x.ok));
         got.forEach((x, c) => {
           const el = document.querySelector('[data-live="' + r + "/" + c + '"]');
@@ -5390,17 +5779,29 @@
     // ---------- Taps and typing ----------
     function bbEdit(el) {
       const b = bbNow();
-      if (!b || bbLocked()) return;
-      const D = el.dataset, r = b.rules[Number(D.r)], number = el.type === "number", value = number ? (el.value.trim() === "" ? null : Number(el.value)) : D.digit ? Number(el.value) : el.value;
+      if (!b || bbFixed()) return;
+      const D = el.dataset, r = bbRuleAt(b, Number(D.r)), number = el.type === "number", value = number ? (el.value.trim() === "" ? null : Number(el.value)) : D.bbd ? Number(el.value) : el.value;
       let draw = false;
-      if (D.b) { b[D.b] = el.type === "checkbox" ? el.checked : value; bbFit(); }
+      if (D.b) {
+        b[D.b] = el.type === "checkbox" ? el.checked : value;
+        if (D.b === "method" && bbRecovers(b)) { if (!b.rec.length) b.rec.push(bbRule([bbBlock("share", { side: "over", d: 2, v: 70, n: 100 })], { c: "over", d: 2 })); draw = true; }
+        else if (D.b === "method") draw = true;
+        bbFit();
+      }
       else if (!r) return;
       else if (D.f === "all" && D.c === undefined) r.all = value === "all";
       else if (D.c === "both") {
-        if (D.f === "pair") b.hedge = bbPair(value); else b.hedge[D.f] = value;
-        if (D.f === "unit") b.hedge.len = PAIRS[b.hedge.pair].from[value] || PAIRS[b.hedge.pair].units[value][0];
+        if (D.f === "pair") r.hedge = Object.assign(bbPair(value), { least: r.hedge.least }); else r.hedge[D.f] = value;
+        if (D.f === "unit") r.hedge.len = PAIRS[r.hedge.pair].from[value] || PAIRS[r.hedge.pair].units[value][0];
         draw = !number;
         bbFit();
+      }
+      else if (D.c === "mix") {
+        const x = r.hedge && r.hedge.mix && r.hedge.mix[Number(D.i)];
+        if (!x) return;
+        x[D.f] = value;
+        if (D.f === "c" && bbNeedsDigit(value)) { const [low, high] = bbDigits(value); x.d = Math.min(high, Math.max(low, x.d)); }
+        draw = D.f === "c";
       }
       else {
         const part = D.c === "buy" ? r.buy : r.when[Number(D.c)];
@@ -5412,10 +5813,11 @@
           if (D.c === "buy" && value !== "rise" && value !== "fall" && part.unit !== "t") { part.unit = "t"; part.len = 1; }
           draw = true;
         }
+        if (D.c === "buy" && D.f === "c") { if (value === "both") r.hedge = r.hedge || bbPair("ou"); else delete r.hedge; }
         if (D.c === "buy" && D.f === "unit") { part.len = BB_UNITS[value][3]; draw = true; }
       }
       bbChanged(draw);
-      if (draw) { const again = document.querySelector('#bb-list [data-r="' + D.r + '"][data-c="' + D.c + '"][data-f="' + D.f + '"]' + (D.i ? '[data-i="' + D.i + '"]' : "")); if (again) again.focus({ preventScroll: true }); }
+      if (draw) { const again = document.querySelector('#bb-rules [data-r="' + D.r + '"][data-c="' + D.c + '"][data-f="' + D.f + '"]' + (D.i ? '[data-i="' + D.i + '"]' : "")); if (again) again.focus({ preventScroll: true }); }
     }
 
     function setUpBuilder() {
@@ -5426,42 +5828,53 @@
       $("bb-new").onchange = () => { const k = $("bb-new").value; $("bb-new").value = ""; make(k); };
       $("bb-examples").onclick = (e) => make(e.target.dataset.ex);
       $("bb-pick").onchange = () => { if (bbLocked()) return; bbId = $("bb-pick").value; $("bot-problem").textContent = ""; bbChanged(true); };
-      $("bb-copy").onclick = () => { const b = bbNow(); if (b) bbAdd(JSON.parse(JSON.stringify(b))); };
-      $("bb-delete").onclick = () => {
-        const b = bbNow();
-        if (!b || bbLocked() || !confirm('Delete "' + b.name + '"? This cannot be undone.')) return;
-        const at = bbList.indexOf(b);
-        bbList.splice(at, 1);
-        bbId = bbList.length ? bbList[Math.min(at, bbList.length - 1)].id : "";
-        bbChanged(true);
-      };
-      $("bb-name").oninput = () => { const b = bbNow(); if (!b || bbLocked()) return; b.name = $("bb-name").value.slice(0, 40); const o = [...$("bb-pick").options].find((x) => x.value === b.id); if (o) o.text = b.name || "No name"; bbChanged(false); };
+      const press = (id, go) => { $(id).onclick = go; };
+      press("bb-manage", () => { const open = $("bb-tools").hidden; $("bb-tools").hidden = !open; $("bb-manage").setAttribute("aria-expanded", open); if (open) { drawManage(); if (document.body.classList.contains("phone")) $("bb-tools").scrollIntoView({ block: "nearest" }); } });
+      press("bm-copy", () => { const b = bbNow(); if (!b || bbLocked()) return; const c = bbCopyOf(b); delete c.lock; delete c.changed; if (c.site) c.taken = true; delete c.site; bbAdd(c); if (!bbSaid) bbTell('"' + c.name + '" was made.'); });
+      press("bm-delete", bbDelete);
+      press("bm-original", bbOriginal);
+      press("bm-lock", () => { const b = bbNow(); if (!b || bbLocked()) return; if (b.lock) delete b.lock; else b.lock = true; bbChanged(true); });
+      press("bm-lockall", () => bbLockAll(true));
+      press("bm-unlockall", () => bbLockAll(false));
+      press("bm-save", bbMakeBackup);
+      press("bm-open", () => $("bm-file").click());
+      $("bm-file").onchange = () => { const file = $("bm-file").files[0]; bbOpenBackup(file); $("bm-file").value = ""; };
+      press("bm-site", bbMakeSite);
+      $("bm-pub").onchange = () => { const b = bbNow(); if (!b || bbLocked()) return; if ($("bm-pub").checked) delete b.pub; else b.pub = false; bbChanged(false); };
+      press("bb-reset", () => { bbSaid = ""; resetBot(); showBuilder(); });
+      addEventListener("storage", (e) => { if (e.key === "built-bots") bbOutside = true; });       // changed in another tab
+      $("bb-name").oninput = () => { const b = bbNow(); if (!b || bbFixed()) return; b.name = $("bb-name").value.slice(0, 40); const o = [...$("bb-pick").options].find((x) => x.value === b.id); if (o) o.text = b.name || "No name"; $("bm-now").textContent = b.name; bbChanged(false); };
       // Numbers count while you type. Lists count when you choose.
       $("bb-page").addEventListener("input", (e) => { if (e.target.type === "number" && (e.target.dataset.f || e.target.dataset.b)) bbEdit(e.target); });
       $("bb-page").addEventListener("change", (e) => {
         const el = e.target;
         if (el.classList.contains("bb-add")) {
           const b = bbNow(), k = el.value, r = Number(el.dataset.r);
-          if (b && k && !bbLocked() && b.rules[r].when.length < BB_MOST.blocks) { b.rules[r].when.push(bbBlock(k)); bbChanged(true); const row = document.querySelectorAll('[data-rule="' + r + '"] .bb-block'), first = row[row.length - 1].querySelector("select, input"); first.focus({ preventScroll: true }); row[row.length - 1].scrollIntoView({ block: "nearest" }); }
+          if (b && k && !bbFixed() && bbRuleAt(b, r).when.length < BB_MOST.blocks) { bbRuleAt(b, r).when.push(bbBlock(k)); bbChanged(true); const row = document.querySelectorAll('[data-rule="' + r + '"] .bb-block'), first = row[row.length - 1].querySelector("select, input"); first.focus({ preventScroll: true }); row[row.length - 1].scrollIntoView({ block: "nearest" }); }
           return;
         }
         if (el.type !== "number" && (el.dataset.f || el.dataset.b)) bbEdit(el);
       });
-      $("bb-list").onclick = (e) => {
+      $("bb-list").onclick = $("bb-rec").onclick = (e) => {
         const el = e.target.closest("[data-do]"), b = bbNow();
-        if (!el || !b || bbLocked()) return;
-        const r = Number(el.dataset.r), what = el.dataset.do, block = b.rules[r] && b.rules[r].when[Number(el.dataset.c)];
+        if (!el || !b || bbFixed()) return;
+        const r = Number(el.dataset.r), what = el.dataset.do, rule = bbRuleAt(b, r), all = bbListOf(b, r), at = r % BB_REC, block = rule && rule.when[Number(el.dataset.c)], mix = rule && rule.hedge && rule.hedge.mix;
+        if (!rule) return;
+        if (what === "mixless" && mix.length > 2) mix.pop();
+        if (what === "mixmore" && mix.length < 4) { const x = Object.assign({}, mix[mix.length - 1]), [low, high] = bbDigits(x.c); while (mix.some((y) => y.c === x.c && y.d === x.d) && bbNeedsDigit(x.c)) x.d = x.d >= high ? low : x.d + 1; mix.push(x); }
         if (what === "more" && block.list.length < 10) block.list.push(block.list[block.list.length - 1]);
         if (what === "less" && block.list.length > 1) block.list.pop();
         if (what === "digit") block.list = block.list.includes(el.dataset.v) ? block.list.filter((d) => d !== el.dataset.v) : [...block.list, el.dataset.v].sort();
-        if (what === "cut") b.rules[r].when.splice(Number(el.dataset.c), 1);
-        if (what === "drop" && b.rules.length > 1) b.rules.splice(r, 1);
-        if (what === "twin" && b.rules.length < BB_MOST.rules) b.rules.splice(r + 1, 0, JSON.parse(JSON.stringify(b.rules[r])));
+        if (what === "cut") rule.when.splice(Number(el.dataset.c), 1);
+        if (what === "drop" && all.length > 1) all.splice(at, 1);
+        if (what === "twin" && all.length < (r >= BB_REC ? BB_MOST.rec : BB_MOST.rules)) all.splice(at + 1, 0, JSON.parse(JSON.stringify(rule)));
         bbChanged(true);
-        if (["more", "less", "digit"].includes(what)) { const same = document.querySelector('#bb-list [data-do="' + what + '"][data-r="' + r + '"][data-c="' + el.dataset.c + '"]' + (el.dataset.v ? '[data-v="' + el.dataset.v + '"]' : "")); if (same) same.focus({ preventScroll: true }); }
+        if (["more", "less", "digit"].includes(what)) { const same = document.querySelector('#bb-rules [data-do="' + what + '"][data-r="' + r + '"][data-c="' + el.dataset.c + '"]' + (el.dataset.v ? '[data-v="' + el.dataset.v + '"]' : "")); if (same) same.focus({ preventScroll: true }); }
       };
-      $("bb-more").onclick = () => { const b = bbNow(); if (!b || bbLocked() || b.rules.length >= BB_MOST.rules) return; b.rules.push(bbRule([bbBlock("share")])); bbChanged(true); $("bb-list").lastElementChild.scrollIntoView({ block: "nearest" }); };
-      const marks = (list) => { const b = bbNow(); if (!b || bbLocked()) return; b.markets = list.length === openMarkets().length ? null : list; bbChanged(false); bbFit(); };
+      $("bb-more").onclick = () => { const b = bbNow(); if (!b || bbFixed() || b.rules.length >= BB_MOST.rules) return; b.rules.push(bbRule([bbBlock("share")])); bbChanged(true); $("bb-list").lastElementChild.scrollIntoView({ block: "nearest" }); };
+      $("bb-recmore").onclick = () => { const b = bbNow(); if (!b || bbFixed() || b.rec.length >= BB_MOST.rec) return; b.rec.push(bbRule([bbBlock("share")])); bbChanged(true); $("bb-rec").lastElementChild.scrollIntoView({ block: "nearest" }); };
+      $("bb-seerec").onclick = () => { pickPhoneTab("Rules"); $("bb-recbox").scrollIntoView({ block: "start" }); };
+      const marks = (list) => { const b = bbNow(); if (!b || bbFixed()) return; b.markets = list.length === openMarkets().length ? null : list; bbChanged(false); bbFit(); };
       $("bb-markets").onclick = (e) => { const el = e.target.closest("[data-bbm]"), b = bbNow(); if (!el || !b) return; const code = el.dataset.bbm, use = openMarkets().filter((m) => !b.markets || b.markets.includes(m)); marks(use.includes(code) ? use.filter((m) => m !== code) : [...use, code]); };
       $("bb-all").onclick = () => marks(openMarkets());
       $("bb-none").onclick = () => marks([]);
@@ -5470,6 +5883,7 @@
       $("bb-pause").onclick = pauseBot;
       $("bb-stop").onclick = () => stopBot();
       drawBuilder();
+      bbFetchSite();
       setInterval(showBuilder, 500);
     }
 
@@ -5572,7 +5986,7 @@
     function showPrice(text, digit) {
       if (drawLater("price", () => showPrice(text, digit))) return;
       document.querySelectorAll("[data-price]").forEach((el) => { el.textContent = text; });
-      document.querySelectorAll("[data-digit]").forEach((el) => { el.textContent = digit === null ? "-" : digit; });
+      document.querySelectorAll("b[data-digit]").forEach((el) => { el.textContent = digit === null ? "-" : digit; });
       $("last-digit").textContent = digit === null ? "-" : digit;
       turnDials(digit);
       if (digit !== null) throwCoins(digit);
@@ -8220,7 +8634,8 @@
       if (document.activeElement !== $("c-stake")) $("c-stake").value = $("b-stake").value;
       $("c-type-field").hidden = !typed || !manual || own;
       $("c-type").value = $("b-mtype").value;
-      $("c-start").hidden = botRunning;
+      $("c-start").hidden = $("c-reset").hidden = botRunning;
+      $("c-reset").disabled = $("reset-btn").disabled;
       $("c-start").disabled = $("start-btn").disabled;
       $("c-stop").hidden = $("c-pause").hidden = !botRunning;
       $("c-pause").textContent = $("pause-btn").textContent;
@@ -8275,6 +8690,7 @@
       $("c-mode").onclick = (e) => { if (e.target.dataset.mode) { pickMode(e.target.dataset.mode); saveForm(); } };
       $("c-stake").onchange = () => { $("b-stake").value = $("c-stake").value; $("bot-problem").textContent = ""; showForm(); saveForm(); foldForm(!$("bot-fields").hidden); };
       $("c-speed").onchange = () => changeSpeed($("c-speed").value);
+      $("c-reset").onclick = () => { resetBot(); showPanel(); };
       $("c-start").onclick = () => { if (handView()) startHand(); else startBot(); showPanel(); };
       $("c-pause").onclick = pauseBot;
       $("c-stop").onclick = stopBot;
