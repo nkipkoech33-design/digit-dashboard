@@ -1284,7 +1284,7 @@
               <div id="bb-list"></div>
               <button type="button" id="bb-more" class="btn btn-line">+ Add a rule</button>
               <div id="bb-recbox" hidden><h2>Recovery rules</h2><p class="small muted">Used only after a loss, until it is recovered. They have the same blocks as your normal rules.</p><div id="bb-rec"></div><button type="button" id="bb-recmore" class="btn btn-line">+ Add a recovery rule</button></div>
-              <details class="bb-help"><summary>How rules work</summary><p>The bot checks every market you chose, on every price. The first rule that is true buys its contract. While a signal is being traded, no new signal is taken.</p><p>A <b>Do not trade</b> rule comes before all others. While it is true, the bot opens no new trade on that market and ends a set early. Runs that have started are still finished, and so are recovery trades.</p><p>A digit <b>gains</b> when it is picked and its percentage goes up, such as 10%, 11%, 12%. It <b>falls</b> when an old pick leaves the window. The <b>hottest</b> digits are those picked most, with extra points for a percentage that rose over the last fifth of the window.</p><p>The <b>momentum score</b> counts RSI, MACD, Stochastic, Awesome Oscillator, rate of change and CCI, each above or below its middle. MACD is compared with its signal line.</p><p><b>Digit ranking</b> reads four places in one block: the most, second most, second least and least appearing digit. Every place that you use must be true. Choose "not used" for a place you do not need. Digits with the same percentage share a place.</p><p>A candle <b>opens without a wick</b> when the price never went to the other side of its open. A normal candle is the average height of the last candles, wicks included.</p><p>A candle pattern, a candle without a wick, a cross or a Supertrend turn gives one signal for each candle. The other blocks can give a new signal as soon as the last one is finished.</p><p>Rules follow the past prices exactly. They do not make the next price easier to guess, so test every bot on Demo first.</p></details>
+              <details class="bb-help"><summary>How rules work</summary><p>The bot checks every market you chose, on every price. The first rule that is true buys its contract. While a signal is being traded, no new signal is taken.</p><p>A <b>Do not trade</b> rule comes before all others. While it is true, the bot opens no new trade on that market and ends a set early. Runs that have started are still finished, and so are recovery trades.</p><p>A digit <b>gains</b> when it is picked and its percentage goes up, such as 10%, 11%, 12%. It <b>falls</b> when an old pick leaves the window. The <b>hottest</b> digits are those picked most, with extra points for a percentage that rose over the last fifth of the window.</p><p>The <b>momentum score</b> counts RSI, MACD, Stochastic, Awesome Oscillator, rate of change and CCI, each above or below its middle. MACD is compared with its signal line.</p><p><b>Digit ranking</b> reads four places in one block: the most, second most, second least and least appearing digit. Every place that you use must be true. Choose "not used" for a place you do not need. Digits with the same percentage share a place.</p><p>A candle <b>opens without a wick</b> when the price never went to the other side of its open. A normal candle is the average height of the last candles, wicks included. Choose "new candle that is starting" to get the signal in its first ticks, with no move needed.</p><p>To join a line touch with a new candle, set the touch to the last 10 ticks or so. The two hardly ever happen on the same tick.</p><p>A candle pattern, a candle without a wick, a cross or a Supertrend turn gives one signal for each candle. The other blocks can give a new signal as soon as the last one is finished.</p><p>Rules follow the past prices exactly. They do not make the next price easier to guess, so test every bot on Demo first.</p></details>
             </div>
             <div class="panel" id="bb-money">
               <section class="bb-card c1"><h3>Markets</h3><details id="bb-dd" class="bb-dd"><summary aria-label="Markets"><b id="bb-marks"></b></summary><div class="bb-tools"><button type="button" id="bb-all">All</button><button type="button" id="bb-none">None</button></div><div id="bb-markets" role="group" aria-label="Markets"></div></details></section>
@@ -1476,7 +1476,7 @@
         <p>No strategy or bot on this site guarantees a profit. Only trade with money you can afford to lose.</p>
         <p>Dollar Heist is an independent site built on the Deriv API. It is not owned or run by Deriv. It may earn a commission on trades made here, which can lower your payout.</p>
         <p>Lightweight Charts™. Copyright © 2026 TradingView, Inc.</p></details>
-      <span>Version 46. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
+      <span>Version 47. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
     </div>
   </footer>
 
@@ -4779,9 +4779,9 @@
       set: { name: "Digit list", say: [bbPick("is", "How many", [["any", "Any"], ["all", "All"], ["none", "None"]], "any"), "of these digits", { f: "list", label: "Digits", set: true, start: ["4", "5"] }, "came in the last", bbNum("n", "Ticks", 1, 100, 1), "ticks"] },
       move: { name: "Market movement", say: ["In the last", bbNum("n", "Ticks", 5, 150, 20), "ticks the price moved", bbPick("op", "More or less", [["above", "more"], ["below", "less"]], "above"), "than", bbNum("v", "Times", 0.1, 10, 1.3, "any"), "times its usual move"] },
       gone: { name: "Missing", say: [Object.assign({}, BB_SIDE, { start: "digit" }), "has not come for", bbNum("n", "Ticks", 1, 500, 20), "or more ticks"] },
-      touch: { name: "Line touch", say: ["Price touches", bbPick("line", "Line", [["any", "any line"], ["support", "support"], ["resistance", "resistance"], ["up", "a rising trend line"], ["down", "a falling trend line"]], "any"), "touched", bbNum("n", "Earlier touches", 2, 10, 2), "or more times before"] },
+      touch: { name: "Line touch", say: ["Price touches", bbPick("line", "Line", [["any", "any line"], ["support", "support"], ["resistance", "resistance"], ["up", "a rising trend line"], ["down", "a falling trend line"]], "any"), "touched", bbNum("n", "Earlier touches", 2, 10, 2), "or more times before. It touched within the last", bbNum("w", "Ticks since the touch", 1, 60, 1), "ticks (1 is only the tick that touches)"] },
       pattern: { name: "Candle pattern", say: [bbPick("is", "Pattern", [["pin0", "Bullish pin bar"], ["pin1", "Bearish pin bar"], ["engulf0", "Bullish engulfing"], ["engulf1", "Bearish engulfing"], ["dbl0", "Double bottom"], ["dbl1", "Double top"]], "engulf0"), "just closed on", bbPick("g", "Candles", BB_CANDLES, "60")] },
-      nowick: { name: "Candle opens without a wick", say: ["The", bbPick("when", "Which candle", [["now", "candle forming now"], ["last", "candle that just closed"]], "now"), "on", bbPick("g", "Candles", BB_CANDLES, "60"), "is", bbPick("is", "Direction", [["up", "bullish (going up)"], ["down", "bearish (going down)"], ["any", "bullish or bearish"]], "up"), "with no wick where it opened. It has moved at least", bbNum("v", "Move", 0, 500, 50, "any"), "% of a normal candle. A wick up to", bbNum("m", "Wick allowed", 0, 50, 0, "any"), "% of the candle still counts as no wick"] },
+      nowick: { name: "Candle opens without a wick", say: [bbPick("when", "Which candle", [["start", "new candle that is starting"], ["now", "candle forming now"], ["last", "candle that just closed"]], "start"), bbPick("g", "Candles", BB_CANDLES, "60"), Object.assign(bbNum("k2", "First ticks", 1, 10, 2), { hid: (w) => w.when !== "start" }), bbPick("is", "Direction", [["up", "bullish (going up)"], ["down", "bearish (going down)"], ["any", "bullish or bearish"]], "any"), Object.assign(bbNum("v", "Move", 0, 500, 50, "any"), { hid: (w) => w.when === "start" }), Object.assign(bbNum("m", "Wick allowed", 0, 50, 0, "any"), { hid: (w) => w.when === "start" })] },
       bb: { name: "Bollinger Bands", say: ["Price is", bbPick("is", "Place", [["over", "above the upper band"], ["under", "below the lower band"], ["high", "above the middle"], ["low", "below the middle"]], "under"), "on", bbPick("g", "Candles", BB_FRAMES, "60"), "(period", bbNum("n", "Period", 2, 200, 20), ", width", bbNum("m", "Deviations", 0.5, 5, 2, 0.1), ")"] },
       macd: { name: "MACD", say: ["MACD", bbPick("is", "State", [["above", "is above its signal line"], ["below", "is below its signal line"], ["up", "crosses up"], ["down", "crosses down"]], "above"), "on", bbPick("g", "Candles", BB_FRAMES, "60")] },
       rsi: { name: "RSI", say: ["RSI", bbNum("n", "Period", 2, 100, 14), "is", bbPick("op", "Above or below", [["above", "above"], ["below", "below"]], "below"), bbNum("v", "Level", 1, 99, 30, "any"), "on", bbPick("g", "Candles", BB_FRAMES, "60")] },
@@ -4842,7 +4842,8 @@
       avoid: ["Gaining digits, with digits to avoid", () => bbBlank("Gaining digits", [bbRule([bbBlock("set", { list: ["4", "5"], n: 1 })], { c: "none" }), bbRule([bbBlock("gain")], { c: "even" }), bbRule([bbBlock("gain", { side: "odd", side2: "even" })], { c: "odd" })])],
       power: ["Momentum score", () => bbBlank("Momentum score", [bbRule([bbBlock("score"), bbBlock("adx")], { c: "rise", len: 1, unit: "m" }), bbRule([bbBlock("score", { is: "down" }), bbBlock("adx", { is: "down" })], { c: "fall", len: 1, unit: "m" })])],
       rank: ["Digit ranking, four places", () => bbBlank("Digit ranking", [bbRule([bbBlock("top")], { c: "even" }), bbRule([bbBlock("top", { s1: "odd", s2: "odd", s9: "even", s10: "even" })], { c: "odd" })])],
-      nowick: ["Candle without a wick", () => bbBlank("Candle without a wick", [bbRule([bbBlock("nowick")], { c: "rise", len: 1, unit: "m" }), bbRule([bbBlock("nowick", { is: "down" })], { c: "fall", len: 1, unit: "m" })])],
+      nowick: ["Candle without a wick", () => bbBlank("Candle without a wick", [bbRule([bbBlock("nowick", { when: "now", is: "up" })], { c: "rise", len: 1, unit: "m" }), bbRule([bbBlock("nowick", { when: "now", is: "down" })], { c: "fall", len: 1, unit: "m" })])],
+      fresh: ["New candle at a line", () => bbBlank("New candle at a line", [["support", "rise"], ["resistance", "fall"]].map(([line, c]) => bbRule([bbBlock("touch", { line: line, w: 10 }), bbBlock("nowick")], { c: c, len: 1, unit: "m" })))],
       hedge: ["Hedge on a line touch", () => bbBlank("Hedge on a line touch", [bbHedgeRule([bbBlock("touch")], "touch")])],
       calm: ["Hedges for calm and lively markets", () => bbBlank("Calm and lively hedges", [bbHedgeRule([bbBlock("move", { op: "below", v: 0.8 })], "stays"), bbHedgeRule([bbBlock("move", { op: "above", v: 1.3 })], "touch")])],
       rec: ["Even/Odd with its own recovery", () => bbBlank("Own recovery", ["even", "odd"].map((c) => bbRule([bbBlock("share", { side: c, v: 52, n: 100 })], { c: c })), { method: "blocks", pct: 100, rec: [bbRule([bbBlock("turn", { side: "under", d: 3, n: 2 })], { c: "over", d: 2 }), bbRule([bbBlock("turn", { side: "over", d: 6, n: 2 })], { c: "under", d: 7 })] })],
@@ -5267,9 +5268,9 @@
       if (w.k === "touch") {
         const T = touches[code];
         if (!T || !T.last || T.groups.length < 60) return bbWait("Reading lines");
-        const kinds = { support: "support", resistance: "resistance", up: "rising trend line", down: "falling trend line" }, fresh = T.seen && T.seen.p === last ? T.seen.list : [];
-        const hit = fresh.find((x) => x.tests >= n && (w.line === "any" || x.kind === kinds[w.line]));
-        return { ok: !!hit, now: hit ? "Touched " + hit.kind : "No touch now" };
+        const kinds = { support: "support", resistance: "resistance", up: "rising trend line", down: "falling trend line" }, fresh = T.last === last ? T.past.filter((x) => T.n - 1 - x.at < w.w) : [];
+        const hit = fresh.reverse().find((x) => x.tests >= n && (w.line === "any" || x.kind === kinds[w.line])), ago = hit ? T.n - 1 - hit.at : 0;
+        return { ok: !!hit, now: hit ? "Touched " + hit.kind + (ago ? ", " + ago + (ago === 1 ? " tick ago" : " ticks ago") : "") : w.w > 1 ? "No touch in the last " + w.w + " ticks" : "No touch now" };
       }
       if (w.k === "move") {             // this stretch of ticks against the stretches of the same length before it
         const span = (end) => { let hi = -Infinity, lo = Infinity; for (let i = end - n; i <= end; i++) { hi = Math.max(hi, list[i].q); lo = Math.min(lo, list[i].q); } return hi - lo; }, before = [];
@@ -5286,6 +5287,14 @@
       if (w.k === "nowick") {
         const C = bbBars(code, list, w.g);
         if (!C) return bbWait("Loading candles");
+        if (w.when === "start") {        // counts the ticks since the candle opened; the price does not have to move
+          const x = C[C.length - 1];
+          let k = 0;
+          while (k < len && k < 99 && list[len - 1 - k].t >= x.t) k++;
+          if (!k || last.t >= x.t + Number(w.g)) return bbWait("Loading candles");
+          const way = x.c > x.o && x.l >= x.o ? "up" : x.c < x.o && x.h <= x.o ? "down" : "";
+          return { ok: k <= w.k2 && (w.is === "any" || w.is === way), now: k > 10 ? "The candle has already started" : "Tick " + k + " of this candle, " + (way ? "going " + way : x.h === x.l ? "no move yet" : "with a wick") };
+        }
         const x = C[C.length - (w.when === "now" ? 1 : 2)], usual = averageRange(C.slice(0, -1)), up = x.c > x.o, tall = x.h - x.l;
         if (x.c === x.o || !tall || !usual) return { ok: false, now: "No direction yet" };
         const wick = (up ? x.o - x.l : x.h - x.o) / tall * 100, move = Math.abs(x.c - x.o) / usual * 100;
@@ -5569,10 +5578,10 @@
       for (const [r, id] of bbAllRules(b)) {
         const at = (c, f) => '[data-r="' + id + '"][data-c="' + c + '"][data-f="' + f + '"]', name = bbNameOf(id);
         if (!r.when.length) return bad('.bb-add[data-r="' + id + '"]', name + " has no block. Add one, or delete the rule.");
-        for (let c = 0; c < r.when.length; c++) for (const x of bbFields(r.when[c].k)) if (!x.options && x.f !== "list" && !(x.on && r.when[c][x.on] === "off") && off(r.when[c][x.f], x.min, x.max, x.step)) return bad(at(c, x.f), name + ", " + BLOCKS[r.when[c].k].name + ": " + x.label.toLowerCase() + " must be from " + x.min + " to " + x.max + ".");
+        for (let c = 0; c < r.when.length; c++) for (const x of bbFields(r.when[c].k)) if (!x.options && x.f !== "list" && !(x.on && r.when[c][x.on] === "off") && !(x.hid && x.hid(r.when[c])) && off(r.when[c][x.f], x.min, x.max, x.step)) return bad(at(c, x.f), name + ", " + BLOCKS[r.when[c].k].name + ": " + x.label.toLowerCase() + " must be from " + x.min + " to " + x.max + ".");
         for (let c = 0; c < r.when.length; c++) {
           const w = r.when[c], few = (n, side, d, f) => n > bbMembers(side, d).length ? bad(at(c, f), name + ", " + BLOCKS[w.k].name + ": only " + bbMembers(side, d).length + (bbMembers(side, d).length === 1 ? " digit fits" : " digits fit") + " that, so ask for fewer.") : null;
-          const wrong = w.k === "gain" ? few(w.n1, w.side, w.d, "n1") || few(w.n2, w.side2, w.d2, "n2") : w.k === "hot" ? few(w.n1, w.side, w.d, "n1") || (w.n1 > w.top ? bad(at(c, "n1"), name + ", Hot digits: only " + w.top + " digits can be hot, so ask for " + w.top + " or fewer.") : null) : w.k === "top" && BB_PLACES.every(([p]) => w["s" + p] === "off") ? bad(at(c, "s1"), name + ", Digit ranking: use at least one of the four places.") : w.k === "set" && !w.list.length ? bad('[data-r="' + id + '"][data-c="' + c + '"][data-do="digit"]', name + ", " + BLOCKS[w.k].name + ": tap at least one digit.") : null;
+          const wrong = w.k === "gain" ? few(w.n1, w.side, w.d, "n1") || few(w.n2, w.side2, w.d2, "n2") : w.k === "hot" ? few(w.n1, w.side, w.d, "n1") || (w.n1 > w.top ? bad(at(c, "n1"), name + ", Hot digits: only " + w.top + " digits can be hot, so ask for " + w.top + " or fewer.") : null) : w.k === "nowick" && w.when === "start" && w.is !== "any" && w.k2 < 2 ? bad(at(c, "k2"), name + ", Candle opens without a wick: the first tick has no direction yet. Use 2 or more ticks, or choose any direction.") : w.k === "top" && BB_PLACES.every(([p]) => w["s" + p] === "off") ? bad(at(c, "s1"), name + ", Digit ranking: use at least one of the four places.") : w.k === "set" && !w.list.length ? bad('[data-r="' + id + '"][data-c="' + c + '"][data-do="digit"]', name + ", " + BLOCKS[w.k].name + ": tap at least one digit.") : null;
           if (wrong) return wrong;
         }
         if (r.buy.c === "none") continue;
@@ -5687,9 +5696,15 @@
           (used ? bbSelect(at("o" + p), name + ", at least or at most", [["min", "at least"], ["max", "at most"]], w["o" + p]) + bbNumber(at("v" + p), name + " percent", 0, 100, "any", w["v" + p]) + "<span>%</span>" : "") + '</div><p class="bb-live" data-place="' + r + "/" + c + "/" + p + '"></p></div>';
       }).join("");
     }
+    // A starting candle has its own sentence, without a move or a wick to fill in.
+    function bbWickHtml(w, at) {
+      const [when, g, k2, is, v, m] = bbFields("nowick"), pick = (x, options) => bbSelect(at(x.f), x.label, options || x.options, w[x.f]), num = (x) => bbNumber(at(x.f), x.label, x.min, x.max, x.step, w[x.f]), say = (text) => "<span>" + text + "</span>";
+      return '<div class="bb-say">' + say("The") + pick(when) + say("on") + pick(g) + (w.when === "start" ? say("in its first") + num(k2) + say("ticks, going") + pick(is, [["any", "any way, or not moved yet"], ["up", "up from its open"], ["down", "down from its open"]])
+        : say("is") + pick(is) + say("with no wick where it opened. It has moved at least") + num(v) + say("% of a normal candle. A wick up to") + num(m) + say("% of the candle still counts as no wick"));
+    }
     function bbBlockHtml(w, r, c) {
       const at = (f) => 'data-r="' + r + '" data-c="' + c + '" data-f="' + f + '"', B = BLOCKS[w.k];
-      return '<li class="bb-block k-' + w.k + '"><div class="bb-tag"><b>' + B.name + '</b><button type="button" class="bb-x" data-do="cut" data-r="' + r + '" data-c="' + c + '" aria-label="Remove this ' + B.name + ' block">&times;</button></div>' + (w.k === "top" ? bbRankHtml(w, at, r, c) + '<div class="bb-say">' : '<div class="bb-say">' +
+      return '<li class="bb-block k-' + w.k + '"><div class="bb-tag"><b>' + B.name + '</b><button type="button" class="bb-x" data-do="cut" data-r="' + r + '" data-c="' + c + '" aria-label="Remove this ' + B.name + ' block">&times;</button></div>' + (w.k === "top" ? bbRankHtml(w, at, r, c) + '<div class="bb-say">' : w.k === "nowick" ? bbWickHtml(w, at) : '<div class="bb-say">' +
         B.say.map((x) => typeof x === "string" ? "<span>" + x + "</span>" : x.f === "list" ? bbListHtml(w, x, r, c) : x.options ? bbSelect(at(x.f), x.label, x.options, w[x.f]) + (x.digit && bbNeedsDigit(w[x.f]) ? bbDigitBox(at(x.digit), w[x.f], w[x.digit]) : "") : bbNumber(at(x.f), x.label, x.min, x.max, x.step, w[x.f])).join("")) +
         '</div><p class="bb-live" data-live="' + r + "/" + c + '"></p></li>';
     }
@@ -5851,6 +5866,10 @@
         if (!part) return;
         const field = D.c === "buy" ? null : bbFields(part.k).find((x) => x.f === D.f), key = D.c === "buy" ? "d" : field && field.digit;
         if (D.f === "list") part.list[Number(D.i)] = value; else part[D.f] = value;
+        if (part.k === "nowick" && D.f === "when") {      // a starting candle has hardly moved, so it takes any direction first
+          if (value === "start") part.is = "any";
+          draw = true;
+        }
         if (key && D.f !== key && (D.c !== "buy" || D.f === "c")) {
           if (bbNeedsDigit(value)) { const [low, high] = bbDigits(value); part[key] = Math.min(high, Math.max(low, part[key])); }
           if (D.c === "buy" && value !== "rise" && value !== "fall" && part.unit !== "t") { part.unit = "t"; part.len = 1; }
@@ -6928,7 +6947,7 @@
     // A touch: price was clearly away from the line and now reaches it. The line needs price to leave again before a next touch.
     const TOUCH_GROUP = 5;
     const touches = {};              // market -> its groups, lines and last touch
-    const newTouch = () => ({ groups: [], cur: null, n: 0, lines: [], range: 0, hit: null, last: null });
+    const newTouch = () => ({ groups: [], cur: null, n: 0, lines: [], range: 0, hit: null, last: null, past: [] });
 
     const touchWanted = () => loggedIn && (bbWantsTouch() || (botRunning && settings ? settings.bot === "hedge" && settings.hedge.enter === "touch" : $("b-bot").value === "hedge" && $("b-henter").value === "touch"));
     const touchKind = (l, side) => l.slope === undefined ? (side > 0 ? "support" : "resistance") : l.up ? "rising trend line" : "falling trend line";
@@ -6977,12 +6996,12 @@
         if (touch.last) findTouchLines(touch);
       }
       const want = touchRule(), hits = [];
-      touch.seen = { p: p, list: [] };
       touch.lines.forEach((l) => {
         const away = p.q - lineAt(l, touch.n);
         if (l.ready && away * l.side <= touch.range * 0.1) {
           l.ready = false;
-          touch.seen.list.push({ kind: touchKind(l, l.side), tests: l.tests });
+          touch.past.push({ at: touch.n, kind: touchKind(l, l.side), tests: l.tests });
+          if (touch.past.length > 60) touch.past.shift();
           if (l.tests >= want.need && (l.slope === undefined ? want.flat : want.sloped)) hits.push(l);
         } else if (Math.abs(away) >= touch.range) { l.ready = true; l.side = Math.sign(away); }
       });
