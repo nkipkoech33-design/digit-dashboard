@@ -1520,7 +1520,7 @@
         <p>No strategy or bot on this site guarantees a profit. Only trade with money you can afford to lose.</p>
         <p>Dollar Heist is an independent site built on the Deriv API. It is not owned or run by Deriv. It may earn a commission on trades made here, which can lower your payout.</p>
         <p>Lightweight Charts™. Copyright © 2026 TradingView, Inc.</p></details>
-      <span>Version 56. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
+      <span>Version 57. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
     </div>
   </footer>
 
@@ -1541,8 +1541,8 @@
     const CLIENT_ID = "354XCSMl4V2V1mwZOfXOZ";
     // Must match the redirect URL saved in your Deriv dashboard EXACTLY.
     const REDIRECT_URI = "https://www.tajirimtarajiwa.site";
-    // true = only demo accounts can be used. Change to false only after testing.
-    const REAL_FOR_ALL = false;                   // change to true to open real accounts for everyone
+    // true = everyone can use their own real account. false = only the accounts in the list below.
+    const REAL_FOR_ALL = true;
     const REAL_LIST = ["48f663395e842671c652e3c7dccd5cbc8087b404b0ea258b85b04f3651c1ae23"];                         // real accounts that may trade here, kept as fingerprints so that no account number is on the page
     const REFERRAL = "4HKBGMXRRMJ3";              // partner code from https://t.deriv.link?t=...
     // ===================================================================
@@ -1689,8 +1689,9 @@
         const verifier = base64UrlEncode(random);
         const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
         const state = base64UrlEncode(crypto.getRandomValues(new Uint8Array(16)));
-        sessionStorage.setItem("deriv_code_verifier", verifier);
-        sessionStorage.setItem("deriv_oauth_state", state);
+        try { sessionStorage.setItem("deriv_code_verifier", verifier); sessionStorage.setItem("deriv_oauth_state", state); } catch (e) { /* the copy below is used */ }
+        // Some phones come back from Deriv in another tab, which has its own memory. This copy lasts 15 minutes and is used once.
+        try { localStorage.setItem("deriv_login", JSON.stringify({ state: state, verifier: verifier, at: Date.now() })); } catch (e) { /* the copy above is used */ }
 
         const query = new URLSearchParams({
           response_type: "code",
@@ -1709,17 +1710,24 @@
     }
 
     async function finishDerivLogin(params) {
-      const savedState = sessionStorage.getItem("deriv_oauth_state");
-      const verifier = sessionStorage.getItem("deriv_code_verifier");
+      let savedState = sessionStorage.getItem("deriv_oauth_state"), verifier = sessionStorage.getItem("deriv_code_verifier"), kept = null;
       sessionStorage.removeItem("deriv_oauth_state");
       sessionStorage.removeItem("deriv_code_verifier");
+      try { kept = JSON.parse(localStorage.getItem("deriv_login") || "null"); } catch (e) { /* none */ }
+      if (kept && kept.state === params.get("state") && Date.now() - kept.at < 900000) { savedState = kept.state; verifier = kept.verifier; }
+      try { if (!kept || kept.state === params.get("state") || Date.now() - kept.at >= 900000) localStorage.removeItem("deriv_login"); } catch (e) { /* it expires by itself */ }
       history.replaceState(null, "", location.pathname);
 
       if (params.get("error")) {
+        if (params.get("error") === "access_denied") throw new Error("The login was cancelled on Deriv. Press Log in to try again.");
         throw new Error("Deriv said: " + (params.get("error_description") || params.get("error")));
       }
       if (!savedState || !verifier || params.get("state") !== savedState) {
-        throw new Error("The login details did not match. Please press Log in again.");
+        // The same address opened twice: the login that already worked is still good.
+        accessToken = sessionStorage.getItem("deriv_access_token") || "";
+        if (accessToken && Date.now() < Number(sessionStorage.getItem("deriv_token_expiry"))) return;
+        accessToken = "";
+        throw new Error("This browser lost the login details on the way back from Deriv. Open the site in Chrome or Safari, not inside Telegram or another app, and press Log in again.");
       }
       setStatus("Finishing login...");
       const data = await callBackend("token", {
@@ -1773,11 +1781,11 @@
     async function openTerminal() {
       setStatus("Loading your accounts...");
       const data = await callBackend("accounts", { token: accessToken });
-      const all = (data.data || []).filter((a) => a.status !== "inactive");
+      const every = [].concat(data.data || []), all = every.filter((a) => a.status !== "inactive");
       loginAccounts = all;
       await listAccounts();
       if (!accounts.length) {
-        throw new Error(lockedReal.length ? "No active demo account was found on this Deriv login." : "No active account was found on this Deriv login.");
+        throw new Error(lockedReal.length ? "No active demo account was found on this Deriv login." : every.length ? "The accounts of this Deriv login are not active. Ask Deriv to activate them, then log in again." : "Deriv shows no Options account for this login. Open one on Deriv, then log in again.");
       }
       loggedIn = true;
       setStatus("");
@@ -4586,7 +4594,7 @@
       }
       if (botRunning || botTrades.size || pendingBuy) { accountNote("Stop the bot and wait for its trade to finish, then switch."); return; }
       const next = accounts.find((a) => kindOf(a) === kind);
-      if (!next) { accountNote("This Deriv login has no " + kind + " account. Open one on Deriv, then log in again."); return; }
+      if (!next) { accountNote("Deriv shows no active " + kind + " Options account for this login. Open or activate one on Deriv, then log in here again.", 12000); return; }
       $("account-select").value = next.account_id;
       switchAccount();
     }
