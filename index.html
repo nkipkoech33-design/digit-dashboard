@@ -161,6 +161,9 @@
     .chart-tools #full-btn { margin-left: auto; }
     #ind-menu { position: relative; } #ind-menu summary { list-style: none; } #ind-menu summary::-webkit-details-marker { display: none; }
     #ind-list { position: absolute; z-index: 4; top: calc(100% + 6px); left: 0; width: max-content; background: var(--panel); border: 1px solid var(--muted); border-radius: 10px; padding: 0.4rem 1rem; }
+    #community-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; } #community-btn { display: inline-flex; align-items: center; padding-inline: 0.55rem; } #community-btn[hidden] { display: none; } .phone.in-app #community-btn { display: none; } body:not(.phone) #community-nav { display: none; } body:not(.in-app) #community-btn { margin-left: auto; } body:not(.in-app) #community-btn:not([hidden]) + #menu { margin-left: 0; }
+    @media (max-width: 1430px) { .lap .topbar nav button { padding-inline: 0.47rem !important; } } @media (max-width: 1345px) { .lap .topbar nav button { padding-inline: 0.33rem !important; font-size: 0.875rem !important; } } @media (max-width: 1265px) { .lap .topbar nav { max-width: calc(100vw - 725px); overflow-x: auto; scrollbar-width: none; } }
+    #community { margin: auto; border: 0; border-radius: 12px; background: var(--panel); color: var(--text); padding: 1.25rem; width: min(420px, 92vw); } #community::backdrop { background: #0009; } #community h2 { margin: 0 0 0.4rem; } #community p { margin: 0 0 0.9rem; } #community a.btn { text-decoration: none; display: block; text-align: center; margin-bottom: 0.6rem; } #community a[hidden] { display: none; } #community .community-safe { border-left: 5px solid var(--gold); padding-left: 0.75rem; margin-top: 1rem; }
     .expect-row { display: none; } [data-page="charts"] .expect-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; margin-block: 0.35rem; } #expect-text { margin: 0; flex: 1 1 320px; min-width: 0; min-height: 2.9em; line-height: 1.45; font-size: 0.95rem; } #expect-text.up b { color: var(--win, #0A7D52); } #expect-text.down b { color: var(--loss); }
     @media (max-width: 600px) { #expect-kinds { width: 100%; } #expect-kinds button { flex: 1 1 auto; padding-inline: 0.3rem; font-size: 0.875rem; } #expect-text { flex-basis: 100%; font-size: 0.875rem; } }
     #chart-legend { min-height: 1.5em; font-weight: 600; white-space: pre-wrap; }
@@ -963,12 +966,14 @@
     <div class="wrap head-row">
       <a class="logo" href="/">DOLLAR HEIST</a>
       <div class="acct" id="acct" hidden><div class="seg" id="kind-switch" role="group" aria-label="Demo or real account"><button type="button" data-kind="demo">Demo</button><button type="button" data-kind="real">Real</button></div><select id="account-select" hidden aria-label="Deriv account" onchange="switchAccount()"></select><div id="live-balance" class="figure" aria-label="Balance">Loading...</div></div>
+      <button type="button" class="btn community-go" id="community-btn" title="Community" aria-label="Community" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v8H8l-3 3v-3H3zM18 9h3v8h-2v3l-3-3h-6v-1"/></svg></button>
       <details id="menu"><summary class="btn" aria-label="Settings"><span>Settings</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></summary><div class="menu-box">
         <button type="button" class="btn btn-line" id="theme-btn" onclick="toggleTheme()">Dark mode</button>
         <label class="check"><input type="checkbox" id="p-sound"> Sounds for wins and losses</label>
         <label>Volume<input type="range" id="p-volume" min="5" max="100"></label>
         <div class="menu-two"><button type="button" class="btn btn-line" id="p-win">Hear a win</button><button type="button" class="btn btn-line" id="p-loss">Hear a loss</button></div>
         <label class="check"><input type="checkbox" id="p-deco"> Decorations and animation</label>
+        <label class="check" id="p-community-row" hidden><input type="checkbox" id="p-community"> Community button</label>
         <button type="button" class="btn btn-gold" id="install-btn" hidden>Install as an app</button>
         <p class="small" id="install-note">To install: on Android or a computer, use Install in the Chrome menu. On iPhone, use Share, then Add to Home Screen.</p>
       </div></details>
@@ -986,6 +991,7 @@
         <div class="hero-buttons"><button onclick="startDerivLogin()" class="btn btn-gold btn-big">Log in with Deriv</button><button onclick="startDerivLogin(true)" class="btn btn-line btn-big">Create a Deriv account</button></div>
         <p class="small muted" style="margin-top:0.7rem">No Deriv account yet? Create one on Deriv's own page and you will come back here. It uses our partner link, so we may earn a commission.</p>
         <p id="auth-status" role="status"></p>
+        <p><button type="button" class="btn btn-line community-go" hidden>Join the community on Telegram</button></p>
       </div>
       <div>
         <div class="dial" data-dial></div>
@@ -1014,6 +1020,7 @@
         <button data-go="analysis">Analysis</button>
         <button data-go="history">History</button>
         <button data-go="guide">Guide</button>
+        <button type="button" class="community-go" id="community-nav" hidden>Community</button>
       </div>
     </nav>
     <div class="wrap" id="market-slot"><div class="chart-markets" id="chart-markets" role="group" aria-label="Choose a market"></div></div>
@@ -1483,13 +1490,19 @@
     </main>
   </div>
 
+  <dialog id="community" aria-labelledby="community-title"><h2 id="community-title">Community</h2>
+    <p>Talk with other traders and get updates about the site. It opens in Telegram.</p>
+    <a class="btn btn-gold" id="community-group" target="_blank" rel="noopener noreferrer" hidden>Join the traders group</a>
+    <a class="btn btn-line" id="community-channel" target="_blank" rel="noopener noreferrer" hidden>Follow the updates channel</a>
+    <p class="community-safe"><b>Stay safe.</b> Never share your password, codes or tokens. Admins never message you first or ask for money. Nobody can promise you a profit.</p>
+    <form method="dialog"><button class="btn btn-line">Close</button></form></dialog>
   <footer>
     <div class="wrap foot">
       <details><summary><strong>Trading is risky.</strong> You can lose all the money you stake. 18 or older only. <u>More</u></summary>
         <p>No strategy or bot on this site guarantees a profit. Only trade with money you can afford to lose.</p>
         <p>Dollar Heist is an independent site built on the Deriv API. It is not owned or run by Deriv. It may earn a commission on trades made here, which can lower your payout.</p>
         <p>Lightweight Charts™. Copyright © 2026 TradingView, Inc.</p></details>
-      <span>Version 54. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
+      <span>Version 55. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
     </div>
   </footer>
 
@@ -6868,7 +6881,7 @@
       try { theme = localStorage.getItem("theme"); } catch (e) { /* use the device setting */ }
       applyTheme(theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
       buildDials();
-      document.querySelectorAll("nav button").forEach((b) => { b.onclick = () => goTo(b.dataset.go); });
+      document.querySelectorAll("nav button[data-go]").forEach((b) => { b.onclick = () => goTo(b.dataset.go); });
       ["price-chart"].forEach((id) => {
         $(id).onpointermove = (e) => { hoverX = e.clientX - $(id).getBoundingClientRect().left; drawPage(); };
         $(id).onpointerleave = () => { hoverX = null; drawPage(); };
@@ -10049,6 +10062,27 @@
       drawOpenTrades();
       tradeStatus("");
     }
+
+    // ===================== COMMUNITY =====================
+    // The file community.json next to this page turns the button on or off for everyone, and holds the links. Without the file, these are used.
+    const community = { show: true, group: "https://t.me/+bxxE7UP2mlU0ODM8", channel: "" };
+    (function setUpCommunity() {
+      const link = (x) => typeof x === "string" && /^https:\/\/t\.me\/[+\w/-]+$/.test(x.trim()) ? x.trim() : "", box = $("community");
+      let mine = true;
+      try { mine = localStorage.getItem("community") !== "off"; } catch (e) { /* shown */ }
+      const draw = () => {
+        const links = { group: link(community.group), channel: link(community.channel) }, open = community.show !== false && !!(links.group || links.channel);
+        Object.keys(links).forEach((k) => { const a = $("community-" + k); a.hidden = !links[k]; if (links[k]) a.href = links[k]; else a.removeAttribute("href"); });
+        document.querySelectorAll(".community-go").forEach((b) => { b.hidden = !open || !mine; });
+        $("p-community-row").hidden = !open;
+        $("p-community").checked = mine;
+        if (!open && box.open) box.close();
+      };
+      document.querySelectorAll(".community-go").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); box.showModal(); }; });
+      box.onclick = (e) => { if (e.target === box) box.close(); };
+      $("p-community").onchange = (e) => { mine = e.target.checked; try { localStorage.setItem("community", mine ? "on" : "off"); } catch (err) { /* until the page closes */ } draw(); };
+      fetch("/community.json", { cache: "no-store" }).then((a) => a.ok ? a.json() : null).then((x) => { if (x && typeof x === "object") Object.assign(community, { show: x.show !== false, group: x.group, channel: x.channel }); }).catch(() => { /* no file, or a mistake in it: the links above */ }).then(draw);
+    })();
 
     // ---------- Check the market list with Deriv ----------
     function onSymbols(list) {
