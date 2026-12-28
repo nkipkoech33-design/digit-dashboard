@@ -15,14 +15,14 @@
       --even: #6A45DD; --odd: #D9660B; --win: #087A4F; --loss: #C22745; --info: #1F5FC9;
       --gold: #FFC43D; --on-gold: #171C46;
       --violet: #6A45DD; --teal: #0B7A6B; --pink: #C2286A; --blue: #1F62D0;
-      --up: #0E8F5F; --down: #D63352; --c-pink: #C2286A; --c-teal: #0B7A6B; --c-blue: #1F62D0;
+      --up: #0E8F5F; --down: #D63352; --c-pink: #C2286A; --c-teal: #0B7A6B; --c-blue: #1F62D0; --k-sup: #0E9F4F; --k-res: #E8143F; --k-trend: #1650CC; --k-chan: #04809F; --k-rev: #7A0CF5; --k-con: #96570F; --k-ran: #E822CC; --k-bsup: #074A23; --k-bres: #680427; --k-btrend: #0A1F5C;
       --ink: var(--violet); --dial-a: #E6DFFC; --dial-b: #FFE3CC; --hub: #171C46;
     }
     [data-theme="dark"] {
       --bg: #12163A; --panel: #1E2452; --sunk: #171C46; --line: #353D77; --text: #F2F4FF; --muted: #AEB6E2;
       --even: #8F74F5; --odd: #D9772B; --win: #4CD69B; --loss: #FF8A9E; --info: #86B5FF;
       --ink-violet: #B5A2FF; --ink-teal: #4FD3C1; --ink-pink: #FF8DBB; --ink-blue: #86B5FF; --ink-orange: #FFB27A;
-      --up: #35C486; --down: #FF6F87; --c-pink: #FF8DBB; --c-teal: #4FD3C1; --c-blue: #86B5FF;
+      --up: #35C486; --down: #FF6F87; --c-pink: #FF8DBB; --c-teal: #4FD3C1; --c-blue: #86B5FF; --k-sup: #35D07F; --k-res: #FF3F66; --k-trend: #3F86F5; --k-chan: #1FE0F5; --k-rev: #AE45FF; --k-con: #D58445; --k-ran: #FF7BE9; --k-bsup: #DDFBEA; --k-bres: #FFA9B8; --k-btrend: #A9B4FF;
       --dial-a: #3A3080; --dial-b: #6B3D22; --hub: #0D1030;
     }
     body[data-page="dashboard"] { --ink: var(--ink-violet, #6A45DD); }
@@ -169,7 +169,7 @@
     #community-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; } #community-btn { display: inline-flex; align-items: center; padding-inline: 0.55rem; } #community-btn[hidden] { display: none; } .phone.in-app #community-btn { display: none; } body:not(.phone) #community-nav { display: none; } body:not(.in-app) #community-btn { margin-left: auto; } body:not(.in-app) #community-btn:not([hidden]) + #menu { margin-left: 0; }
     @media (max-width: 1465px) { .lap .topbar nav button { padding-inline: 0.47rem !important; } } @media (max-width: 1345px) { .lap .topbar nav button { padding-inline: 0.33rem !important; font-size: 0.875rem !important; } } @media (max-width: 1265px) { .lap .topbar nav { max-width: calc(100vw - 725px); overflow-x: auto; scrollbar-width: none; } }
     #community { margin: auto; border: 0; border-radius: 12px; background: var(--panel); color: var(--text); padding: 1.25rem; width: min(420px, 92vw); } #community::backdrop { background: #0009; } #community h2 { margin: 0 0 0.4rem; } #community p { margin: 0 0 0.9rem; } #community a.btn { text-decoration: none; display: block; text-align: center; margin-bottom: 0.6rem; } #community a[hidden] { display: none; } #community .community-safe { border-left: 5px solid var(--gold); padding-left: 0.75rem; margin-top: 1rem; }
-    .expect-row { display: none; } [data-page="charts"] .expect-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; margin-block: 0.35rem; } #expect-text { margin: 0; flex: 1 1 320px; min-width: 0; min-height: 2.9em; line-height: 1.45; font-size: 0.95rem; } #expect-text.up b { color: var(--win, #0A7D52); } #expect-text.down b { color: var(--loss); }
+    .expect-row { display: none; } [data-page="charts"] .expect-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; margin-block: 0.35rem; } #expect-text { margin: 0; flex: 1 1 320px; min-width: 0; min-height: 2.9em; line-height: 1.45; font-size: 0.95rem; } #expect-text:is(.up, .down, .flat) b { color: var(--kind); }
     @media (max-width: 600px) { #expect-kinds { width: 100%; } #expect-kinds button { flex: 1 1 auto; padding-inline: 0.3rem; font-size: 0.875rem; } #expect-text { flex-basis: 100%; font-size: 0.875rem; } }
     #chart-legend { min-height: 1.5em; font-weight: 600; white-space: pre-wrap; }
     .chart-box { display: flex; flex-direction: column; }
@@ -583,7 +583,7 @@
     .buy { touch-action: manipulation; user-select: none; -webkit-user-select: none; } .buy > * { pointer-events: none; } .fixed-dur { margin: 0.3rem 0; padding: 0.5rem 0.7rem; border-left: 4px solid var(--gold, #FFC43D); font-weight: 700; } #hedge-dur[hidden], #hedge-fixed[hidden], #hedge-unit[hidden], #f-dn[hidden], #speed-box[hidden] { display: none !important; }
     .best-row { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.4rem; flex: none; } .best-row[hidden], #best-toast[hidden] { display: none !important; }
     .best-item { flex: 1 1 0; min-width: 0; display: flex; align-items: baseline; gap: 0.35rem; padding: 0.2rem 0.5rem; border-left: 4px solid var(--muted); border-radius: 5px; background: var(--sunk); font-size: 0.8rem; white-space: nowrap; overflow: hidden; }
-    .best-item small { color: var(--muted); overflow: hidden; text-overflow: ellipsis; font-size: 0.76rem; } .best-item b { font-size: 0.9rem; } .best-item.is-up { border-color: var(--up); } .best-item.is-down { border-color: var(--down); } .best-item.is-trend { border-color: var(--c-blue); } .best-item.none b { font-weight: 500; color: var(--muted); font-size: 0.8rem; }
+    .best-item small { color: var(--muted); overflow: hidden; text-overflow: ellipsis; font-size: 0.76rem; } .best-item b { font-size: 0.9rem; } .best-item.is-up { border-color: var(--k-bsup); } .best-item.is-down { border-color: var(--k-bres); } .best-item.is-trend { border-color: var(--k-btrend); } .best-item.none b { font-weight: 500; color: var(--muted); font-size: 0.8rem; }
     .best-item.hot { background: var(--gold); color: var(--on-gold); } .best-item.hot small { color: var(--on-gold); }
     #best-bell { flex: none; font-size: 0.8rem; margin: 0; min-height: 0; padding: 0; } #best-bell input { width: 18px; height: 18px; min-height: 0; } #best-btn[aria-pressed=true] { background: var(--text); color: var(--panel); }
     #best-toast { position: fixed; left: 50%; top: 6.6rem; transform: translateX(-50%); z-index: 60; width: min(30rem, calc(100vw - 2rem)); padding: 0.8rem 1rem; border: 0; border-radius: 10px; background: var(--gold); color: var(--on-gold); font: inherit; font-weight: 700; text-align: left; box-shadow: 0 6px 24px #0005; cursor: pointer; }
@@ -665,7 +665,8 @@
     .phone .bb-go { position: fixed; z-index: 8; left: 0; right: 0; bottom: 0; background: var(--panel); border-top: 1px solid var(--line); padding: 0.45rem 0.75rem calc(0.45rem + env(safe-area-inset-bottom)); } .phone .bb-go .btn { flex: 1; min-height: 46px; } .phone .bb-go:not(:has(.btn:not([hidden]))) { display: none; } .phone[data-page="builder"] { padding-bottom: 68px; }
     .phone :is(#bb-list, #bb-rec) :is(select, input), .phone .bb-card :is(input[type="number"], select) { min-height: 44px !important; } .phone .bb-x { width: 44px; height: 38px; } .phone .bb-tools button { min-height: 38px; }
     #chart-box #tools-btn { display: inline-flex; align-items: center; gap: 0.4rem; } #tools-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-    #chart-box:not(.tools-open) :is(#chart-types, #type-select, #ind-menu, #best-btn, #pat-btn, #best-row, #expect-row, .draw-bar, #chart-legend) { display: none !important; }
+    #chart-box:not(.tools-open) :is(#chart-types, #type-select, #ind-menu, #best-btn, #pat-btn, #best-row, #expect-row, #color-key, .draw-bar, #chart-legend) { display: none !important; }
+    .color-key { list-style: none; display: flex; flex-wrap: wrap; gap: 0.15rem 0.8rem; margin: 0 0 0.35rem; padding: 0; font-size: 0.8rem; flex: none; } .color-key li { display: inline-flex; align-items: center; gap: 0.3rem; white-space: nowrap; } .color-key i { width: 16px; height: 5px; border-radius: 2px; }
     #chart-box:not(.tools-open) .legend-row:not(:has(#chart-score:not(:empty))) { display: none !important; } #chart-box:not(.tools-open) .chart-tools { margin-bottom: 0.3rem; } body:not(.phone) #chart-box:not(.tools-open) :is(.chart-tools .btn, .chart-tools select) { min-height: 34px; padding-block: 0.1rem; }
     .lap #chart-box:not(.tools-open):not(:fullscreen):not(.fill) { padding: 0.45rem 0.6rem 0.3rem; } .lap #chart-box:not(.tools-open) .chart-mid { gap: 0; }  #tools-btn[aria-expanded="true"] { background: var(--text); color: var(--panel); }
     .phone #chart-box:not(.tools-open) :is(#ind-menu, #best-btn, #pat-btn, #best-row, .draw-bar, #chart-legend) { display: none !important; } .phone #chart-box .legend-row { min-height: 0; } .phone #chart-box:not(.tools-open) .legend-row:not(:has(#chart-score:not(:empty))):not(:has(#chart-closes:not(:empty))) { display: none; }
@@ -1355,6 +1356,7 @@
           </div>
           <div class="legend-row"><p class="small" id="chart-legend"></p><b class="small" id="chart-score" role="status"></b><b class="small" id="chart-closes"></b></div>
           <div class="expect-row" id="expect-row"><div class="seg" id="expect-kinds" role="group" aria-label="Patterns to show"><button type="button" data-kind="all">All</button><button type="button" data-kind="rev">Reversal</button><button type="button" data-kind="con">Continuation</button><button type="button" data-kind="ran">Ranging</button></div><p id="expect-text" title="What the pattern means in trading books. Prices are random, so it can fail."><b></b> <span></span></p></div>
+          <ul class="color-key" id="color-key" aria-label="Colors on the chart"><li><i style="background:var(--k-rev)"></i>Reversal</li><li><i style="background:var(--k-con)"></i>Continuation</li><li><i style="background:var(--k-ran)"></i>Ranging</li><li><i style="background:var(--k-trend)"></i>Trend line</li><li><i style="background:var(--k-chan)"></i>Channel</li><li><i style="background:var(--k-sup)"></i>Support</li><li><i style="background:var(--k-res)"></i>Resistance</li><li><i style="background:var(--k-btrend)"></i>Best trend line</li><li><i style="background:var(--k-bsup)"></i>Best support</li><li><i style="background:var(--k-bres)"></i>Best resistance</li><li><i style="background:var(--gold)"></i>Range alert</li></ul>
           <div class="best-row" id="best-row" title="Counted from past candles of 1, 5 and 15 minutes. A line that held before can still break.">
             <div class="best-item" id="best-support"><span></span><b></b><small></small></div><div class="best-item" id="best-resistance"><span></span><b></b><small></small></div><div class="best-item" id="best-trend"><span></span><b></b><small></small></div>
             <label class="check" id="best-bell"><input type="checkbox" id="best-alert"> Alert me</label>
@@ -1459,10 +1461,11 @@
             <dt>Percentage bot</dt><dd>For Even/Odd, Over/Under and Rise/Fall. It counts how often each side came in the last ticks. When one reaches your percentage it buys that side (follow) or the other side (reverse). The same side must fall below your percentage before it counts again on that market. Over/Under uses the barriers in step 3. The Results tab scores follow and reverse on the same signals. In our test on 200 million random ticks, no percentage changed what came next, so begin with Practice only and let the score decide.</dd>
             <dt>Lines bot</dt><dd>For Rise/Fall. When a 1, 5 or 15 minute candle closes, it looks for a bounce (the candle reached a line and closed back), a break (it closed past the line) or a retest (price came back to a broken line and turned away). Then it counts five reasons: third or sixth touch, or a retest; a pattern on that candle; the same line on another candle time; the trend in the same direction; a level and a trend line crossing there. It trades only when enough reasons agree, those with the most first. Press Why? on a trade to see its reasons. The Results tab scores each reason. On random prices no reason gave an advantage, so let the score decide before you raise the stake.</dd>
             <dt>Patterns</dt><dd>The chart draws chart patterns on finished candles, so choose 1 minute or longer. <b>Reversal</b>: double and triple tops and bottoms, head and shoulders, wedges. <b>Continuation</b>: flags, pennants, rising and falling triangles. <b>Ranging</b>: ranges and symmetrical triangles. Green is up, red is down. A pattern counts when a candle closes outside it. A dashed pattern is still forming.</dd>
+            <dt>Colors on the chart</dt><dd>Press Tools to see the color of each line. Reversal, continuation and ranging patterns, trend lines, channels, support and resistance each have their own. The best lines have the same family of color, but much darker (or lighter in the dark look).</dd>
             <dt>Tools</dt><dd>The chart starts clean. Press Tools for candles, line, area, indicators, drawing tools, best lines and patterns. Press it again to hide them.</dd>
             <dt>What to expect</dt><dd>Press Tools, then choose All, Reversal, Continuation or Ranging. "Expect" says what the newest pattern means: the arrow points to its target, and Wrong is the price that ends the idea. Earlier patterns show if they reached their target or failed. "Reached 9 of 20 (luck: 48%)" counts them on this chart; luck is how often a random price would get there. When both are about the same, the pattern gave no advantage.</dd>
             <dt>Bear and Bull Market Index</dt><dd>These two markets go back to their first price every day at midnight GMT. Bots open no new trades there from 5 minutes before until 5 minutes after it, and patterns and lines start fresh each day.</dd>
-            <dt>Range alerts</dt><dd>The bell at the top looks in every market for a special range: at least 6 candles of 5 minutes, nearly the same size and side by side, that go from side to side on 1 minute, with the price in the middle. Open it to see the market, and the barriers and payout that Deriv gives for Stays Between, 6 minutes. It never buys. Each alert is followed for 6 minutes and counted in the score.</dd>
+            <dt>Range alerts</dt><dd>The bell at the top looks in every market for a special range: 3 or more candles of 5 minutes without momentum: very small bodies, nearly the same size, going sideways, and moving from side to side on 1 minute, with the price in the middle. Open it to see the market, and the barriers and payout that Deriv gives for Stays Between, 6 minutes. It never buys. Each alert is followed for 6 minutes and counted in the score.</dd>
             <dt>Best lines</dt><dd>On the chart, the support, resistance and trend line that price respected most, from 1, 5 and 15 minute candles. "Tested 6, held 5" means price came to the line 6 separate times and turned away 5 times. Only a candle that closes past a line breaks it. Alert me gives a sound and a message when price is close. Deriv's synthetic prices are random: in our test on random prices, the best line held its next test no more often than any other price. Use it to see where price has been, not as a promise.</dd>
             <dt>Direction bot</dt><dd>For Rise/Fall. Every tap opens its own trade at once, so 5 quick taps open 5 trades. Trades that lose together raise the stake once. In step 8 you can instead let one tap make several trades, one after another. After a loss, martingale raises the stake. Then it pauses and asks for the next direction. A raised stake is carried into the next run.</dd>
             <dt>Multi-timeframe bot</dt><dd>Trades a side when all six windows are above your percentages while 30 and 50 rise. Rise and Fall use 3-minute and 5-minute candles.</dd>
@@ -1524,7 +1527,7 @@
         <p>No strategy or bot on this site guarantees a profit. Only trade with money you can afford to lose.</p>
         <p>Dollar Heist is an independent site built on the Deriv API. It is not owned or run by Deriv. It may earn a commission on trades made here, which can lower your payout.</p>
         <p>Lightweight Charts™. Copyright © 2026 TradingView, Inc.</p></details>
-      <span>Version 58. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
+      <span>Version 59. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
     </div>
   </footer>
 
@@ -7660,7 +7663,7 @@
         ["support", "resistance", "trend"].forEach((kind) => {
           const l = best.lines[kind];
           if (!l) return;
-          const color = cssColor(kind === "trend" ? "--c-blue" : kind === "support" ? "--up" : "--down"), a = bars.find((b) => b.t >= (kind === "trend" ? l.t1 : l.from)), b = bars[bars.length - 1];
+          const color = cssColor(kind === "trend" ? "--k-btrend" : kind === "support" ? "--k-bsup" : "--k-bres"), a = bars.find((b) => b.t >= (kind === "trend" ? l.t1 : l.from)), b = bars[bars.length - 1];
           if (!a || a === b) return;
           const x1 = x(a), x2 = x(b), y1 = S.priceToCoordinate(lineAt(l, a.t)), y2 = S.priceToCoordinate(lineAt(l, b.t));
           if ([x1, x2, y1, y2].includes(null) || x1 === x2) return;
@@ -7668,7 +7671,7 @@
           g.strokeStyle = g.fillStyle = color;
           g.lineWidth = 3;
           g.beginPath(); g.moveTo(x1, y1); g.lineTo(W, yEnd); g.stroke();
-          const text = (kind === "trend" ? "Trend line, touched " + l.tests : bestName(kind) + ", held " + l.held + " of " + l.tests), wide = g.measureText(text).width + 10, left = Math.max(4, Math.min(W - wide - 4, Math.max(x1 + 6, 54)));
+          const text = (kind === "trend" ? "Best trend line, touched " + l.tests : bestName(kind) + ", held " + l.held + " of " + l.tests), wide = g.measureText(text).width + 10, left = Math.max(4, Math.min(W - wide - 4, Math.max(x1 + 6, 54)));
           let y = y1 + slope * (left + wide / 2 - x1) - 20;
           if (kind === "support") y += 24;                              // its name goes below the line
           while (used.some((u) => Math.abs(u - y) < 18)) y += kind === "support" ? 18 : -18;
@@ -7796,7 +7799,7 @@
           if (!from) return;
           const x1 = x(from.e), y1 = y(lineAt(l, from.t)), y2 = y(lineAt(l, touch.n - 1));
           if ([x1, y1, y2].includes(null) || x1 >= end) return;
-          const slope = (y2 - y1) / (end - x1), up = lineAt(l, touch.n - 1) <= touch.last.q, color = cssColor(l.slope !== undefined ? "--c-blue" : up ? "--up" : "--down"), text = (bbWantsTouch() ? "Bot: " : "Hedge: ") + touchKind(l, up ? 1 : -1) + ", touched " + l.tests, wide = g.measureText(text).width + 10;
+          const slope = (y2 - y1) / (end - x1), up = lineAt(l, touch.n - 1) <= touch.last.q, color = cssColor(l.slope !== undefined ? "--k-trend" : up ? "--k-sup" : "--k-res"), text = (bbWantsTouch() ? "Bot: " : "Hedge: ") + touchKind(l, up ? 1 : -1) + ", touched " + l.tests, wide = g.measureText(text).width + 10;
           g.strokeStyle = g.fillStyle = color;
           g.lineWidth = 2;
           g.setLineDash([7, 4]);
@@ -8107,7 +8110,7 @@
     function showExpect() {
       const box = $("expect-text"), f = (v) => v.toFixed(seriesDecimals);
       if (!box) return;
-      let head = "", text = "", side = "";
+      let head = "", text = "", side = "", kindColor = "var(--text)";
       if (!patternsOn) { head = "Patterns are off"; text = "Press Patterns to see what to expect."; }
       else if (!view.frame) { head = "No pattern on ticks"; text = "Choose 1 minute or longer."; }
       else if (barsFor !== chartKey() || bars.length < 42) { head = "Reading the chart"; }
@@ -8116,7 +8119,8 @@
         if (!p) { head = "Expect: nothing clear now"; text = expectShow.length === 3 ? "No pattern is working on this candle time." : "No " + EXPECT_KINDS.filter((x) => expectShow.includes(x[0])).map((x) => x[1].toLowerCase()).join(" or ") + " pattern now."; }
         else {
           const same = patternScore(R.done.filter((q) => q.key === p.key && (shapeKind(p.key) === "ran" || q.side === p.side))), kind = patternScore(R.done.filter((q) => shapeKind(q.key) === shapeKind(p.key))), use = same.n >= 5 ? [same, "This pattern"] : kind.n ? [kind, kindWord(p) + " patterns"] : null, both = p.forming && shapeKind(p.key) === "ran";
-          side = both ? "" : p.side ? "down" : "up";
+          side = both ? "flat" : p.side ? "down" : "up";
+          kindColor = "var(--k-" + shapeKind(p.key) + ")";
           head = both ? "Expect: ranging, the price moves sideways in a " + patternName(p).toLowerCase() : (p.forming ? "Forming: " : "Expect: ") + (shapeKind(p.key) === "ran" ? "breakout" : kindWord(p).toLowerCase()) + (p.side ? " \u25BC" : " \u25B2") + ", " + patternName(p).toLowerCase();
           text = both ? "Then \u25B2 if a candle closes above " + f(p.roof) + ", \u25BC if below " + f(p.floor) + "." : p.forming ? "Only if a candle closes " + (p.side ? "below " + f(p.floor) : "above " + f(p.roof)) + "." : "Target " + f(p.goal) + ", wrong " + (p.side ? "above " : "below ") + f(p.wrong) + ".";
           text += use ? " " + use[1] + " reached the target " + use[0].hit + " of " + use[0].n + " times here (luck: " + use[0].luck + "%)." : " None to count here yet.";
@@ -8125,6 +8129,7 @@
       if (box.dataset.say === head + text) return;
       box.dataset.say = head + text;
       box.className = side;
+      box.style.setProperty("--kind", kindColor);
       box.querySelector("b").textContent = head;
       box.querySelector("span").textContent = text;
     }
@@ -8161,7 +8166,7 @@
           return true;
         };
         const draw = (p, strong) => {
-          const color = cssColor(p.side ? "--down" : "--up"), x1 = x(p.t1), x2 = x(p.t), top = y(p.high), low = y(p.low);
+          const color = cssColor("--k-" + shapeKind(p.key)), x1 = x(p.t1), x2 = x(p.t), top = y(p.high), low = y(p.low);
           if ([x1, x2, top, low].includes(null) || x2 < 0 || x1 > W) return;
           g.strokeStyle = color;
           g.lineWidth = strong || p.main ? 3 : p.forming ? 2 : 1.5;
@@ -8941,7 +8946,7 @@
         g.save();
         g.font = "600 11px Hanken Grotesk, sans-serif";
         if (view.levels.zones) chartLevels.zones.forEach((z) => {
-          const middle = (z.low + z.high) / 2, color = cssColor(middle <= now ? "--up" : "--down"), a = S.priceToCoordinate(z.high), b = S.priceToCoordinate(z.low), x = time.timeToCoordinate(localTime(z.from));
+          const middle = (z.low + z.high) / 2, color = cssColor(middle <= now ? "--k-sup" : "--k-res"), a = S.priceToCoordinate(z.high), b = S.priceToCoordinate(z.low), x = time.timeToCoordinate(localTime(z.from));
           if (a === null || b === null) return;
           const left = x === null ? 0 : Math.max(0, x);
           if (view.levels.style === "region") { g.globalAlpha = 0.2; g.fillStyle = color; const tall = Math.max(6, b - a); g.fillRect(left, (a + b - tall) / 2, W - left, tall); }
@@ -8956,7 +8961,7 @@
           const x1 = time.timeToCoordinate(localTime(c.t1)), x2 = time.timeToCoordinate(localTime(c.t2)), y = (p) => S.priceToCoordinate(p), a1 = y(c.p1), a2 = y(c.p2), b1 = y(c.p1 + c.shift), b2 = y(c.p2 + c.shift);
           if (![x1, x2, a1, a2, b1, b2].includes(null) && x1 !== x2) {
             const end = (p, q) => p + (q - p) / (x2 - x1) * (W - x1), A = end(a1, a2), Z = end(b1, b2);
-            g.fillStyle = g.strokeStyle = cssColor("--c-blue");
+            g.fillStyle = g.strokeStyle = cssColor("--k-chan");
             g.globalAlpha = 0.1;
             g.beginPath(); g.moveTo(x1, a1); g.lineTo(W, A); g.lineTo(W, Z); g.lineTo(x1, b1); g.closePath(); g.fill();
             g.globalAlpha = 0.95;
@@ -8974,9 +8979,10 @@
           if (x1 === null || x2 === null || y1 === null || y2 === null || x1 === x2) return;
           const slope = (y2 - y1) / (x2 - x1);
           g.globalAlpha = 0.95;
-          g.strokeStyle = cssColor(t.up ? "--up" : "--down");
+          g.strokeStyle = g.fillStyle = cssColor("--k-trend");
           g.lineWidth = 2.5;
           g.beginPath(); g.moveTo(x1, y1); g.lineTo(W, y1 + slope * (W - x1)); g.stroke();
+          g.fillText((t.up ? "Rising" : "Falling") + " trend line", Math.max(6, x1 + 6), Math.max(12, y1 + slope * (Math.max(6, x1 + 6) - x1) - 8));
         });
         g.restore();
       }) }) }]
@@ -10119,16 +10125,19 @@
       for (let i = 1; i < part.length; i++) sum += Math.pow(part[i].c - part[i - 1].c, 2);
       return Math.sqrt(sum / Math.max(1, part.length - 1) * RANGE_LONG / RANGE_FRAME);
     }
-    // The special range: 5-minute candles of nearly the same size, side by side, that make a proper range on 1 minute.
-    // Even: no candle is more than RANGE_EVEN times bigger or smaller than the middle one. Flat: all of them together are not much taller than one.
-    const RANGE_EVEN = 1.5, RANGE_FLAT = 1.8, RANGE_LEAST = 6, RANGE_MOST = 24, RANGE_TURNS = 3;
+    // The special range: 5-minute candles without momentum. Very small bodies, nearly the same size, going sideways. 3 candles are enough.
+    // All limits are measured with the middle candle size: the bodies, the height of all candles together, and the way from start to end.
+    const RANGE_EVEN = 1.5, RANGE_FLAT = 1.8, RANGE_LEAST = 3, RANGE_MOST = 24, RANGE_TURNS = 3, RANGE_BODY = 0.45, RANGE_BODIES = 0.3, RANGE_WAY = 0.4, RANGE_CALM = 1.1;
     function evenCandles(C) {
+      const usual = C.slice(-50).map((c) => c.h - c.l).sort((a, b) => a - b)[Math.min(50, C.length) >> 1];
       let best = null;
       for (let k = RANGE_LEAST; k <= Math.min(RANGE_MOST, C.length); k++) {
         const part = C.slice(-k), size = part.map((c) => c.h - c.l), mid = size.slice().sort((a, b) => a - b)[k >> 1], low = Math.min(...part.map((c) => c.l)), high = Math.max(...part.map((c) => c.h));
         if (!(mid > 0) || high - low > mid * RANGE_FLAT * 1.5) break;
-        if (high - low > mid * RANGE_FLAT || size.some((s) => s > mid * RANGE_EVEN || s < mid / RANGE_EVEN)) continue;
-        best = { k: k, low: low, high: high, from: part[0].t, size: mid, least: Math.min(...size), most: Math.max(...size) };
+        const body = part.map((c) => Math.abs(c.c - c.o) / mid), bodies = body.reduce((a, b) => a + b, 0) / k;
+        if (high - low > mid * RANGE_FLAT || mid > usual * RANGE_CALM || size.some((s) => s > mid * RANGE_EVEN || s < mid / RANGE_EVEN)) continue;
+        if (bodies > RANGE_BODIES || body.some((b) => b > RANGE_BODY) || Math.abs(part[k - 1].c - part[0].o) > mid * RANGE_WAY) continue;
+        best = { k: k, low: low, high: high, from: part[0].t, size: mid, least: Math.min(...size), most: Math.max(...size), body: bodies };
       }
       return best;
     }
@@ -10161,7 +10170,7 @@
         }
         const R = K.R;
         if (!R || live.h > R.high || live.l < R.low || Math.abs((p.q - R.low) / (R.high - R.low) - 0.5) > RANGE_MIDDLE) return;
-        out.push({ code: code, low: R.low, high: R.high, from: R.from, q: p.q, usual: K.usual, k: R.k, turns: R.turns, least: R.least, most: R.most, best: R.k / ((R.high - R.low) / R.size) });
+        out.push({ code: code, low: R.low, high: R.high, from: R.from, q: p.q, usual: K.usual, k: R.k, turns: R.turns, least: R.least, most: R.most, body: R.body, best: R.k / ((R.high - R.low) / R.size) });
       });
       return out.sort((a, b) => b.best - a.best);
     }
@@ -10206,7 +10215,7 @@
       if (msg.error || !(pay > 1.005) || !p) { rangeSkip[c.code] = Date.now() + 600000; return true; }
       if (!rangeSet.on || Math.abs((p.q - c.low) / (c.high - c.low) - 0.5) > RANGE_MIDDLE + 0.1) return true;       // the price left the middle meanwhile
       rangeSkip[c.code] = Date.now() + RANGE_REST * 1000;
-      rangeLive = { code: c.code, low: c.low, high: c.high, from: c.from, t: p.t, q: p.q, up: b.up, down: b.down, given: b.given, pay: pay, state: "open", entry: null, seen: p.t, broke: false, k: c.k, turns: c.turns, least: c.least, most: c.most };
+      rangeLive = { code: c.code, low: c.low, high: c.high, from: c.from, t: p.t, q: p.q, up: b.up, down: b.down, given: b.given, pay: pay, state: "open", entry: null, seen: p.t, broke: false, k: c.k, turns: c.turns, least: c.least, most: c.most, body: c.body };
       rangePast.unshift(rangeLive);
       rangePast = rangePast.slice(0, 6);
       rangeNew = 1;
@@ -10252,10 +10261,10 @@
       if (!box.open) return;
       if (L) {
         const d = decimalsOf(L.code), f = (v) => v.toFixed(d), base = L.entry === null ? L.q : L.entry, list = (scanBook[L.code] || { list: [] }).list, p = list[list.length - 1], left = L.start ? L.start + RANGE_LONG - (p ? p.t : L.t) : RANGE_LONG;
-        set("range-live", '<h3>' + MARKETS[L.code] + '</h3><p class="range-state ' + L.state + '">' + (open ? (L.broke ? "The range broke. Do not enter now." : L.k + " candles of 5 minutes, nearly the same size") : { won: "Stayed inside for 6 minutes", lost: "Touched a barrier", missed: "Not counted: some prices were missed" }[L.state]) + "</p>"
-          + '<dl><div><dt>Candle size</dt><dd>' + f(L.least) + " to " + f(L.most) + '</dd></div><div><dt>On 1 minute</dt><dd>' + L.turns + ' times side to side</dd></div><div><dt>Range</dt><dd>' + f(L.low) + " to " + f(L.high) + '</dd></div><div><dt>Price ' + (open ? "now" : "then") + '</dt><dd>' + f(open && p ? p.q : L.q) + '</dd></div><div><dt>High barrier</dt><dd>+' + f(L.up) + " <small>(" + f(base + L.up) + ')</small></dd></div><div><dt>Low barrier</dt><dd>-' + f(L.down) + " <small>(" + f(base - L.down) + ')</small></dd></div><div><dt>$1 pays</dt><dd>$' + L.pay.toFixed(2) + '</dd></div><div><dt>Must win</dt><dd>' + Math.ceil(100 / L.pay) + " of 100</dd></div></dl>"
+        set("range-live", '<h3>' + MARKETS[L.code] + '</h3><p class="range-state ' + L.state + '">' + (open ? (L.broke ? "The range broke. Do not enter now." : L.k + " small candles of 5 minutes, going sideways") : { won: "Stayed inside for 6 minutes", lost: "Touched a barrier", missed: "Not counted: some prices were missed" }[L.state]) + "</p>"
+          + '<dl><div><dt>Candle size</dt><dd>' + f(L.least) + " to " + f(L.most) + '</dd></div><div><dt>Bodies</dt><dd>' + Math.round(L.body * 100) + '% of a candle</dd></div><div><dt>On 1 minute</dt><dd>' + L.turns + ' times side to side</dd></div><div><dt>Range</dt><dd>' + f(L.low) + " to " + f(L.high) + '</dd></div><div><dt>Price ' + (open ? "now" : "then") + '</dt><dd>' + f(open && p ? p.q : L.q) + '</dd></div><div><dt>High barrier</dt><dd>+' + f(L.up) + " <small>(" + f(base + L.up) + ')</small></dd></div><div><dt>Low barrier</dt><dd>-' + f(L.down) + " <small>(" + f(base - L.down) + ')</small></dd></div><div><dt>$1 pays</dt><dd>$' + L.pay.toFixed(2) + '</dd></div><div><dt>Must win</dt><dd>' + Math.ceil(100 / L.pay) + " of 100</dd></div></dl>"
           + '<p class="small">' + (L.given ? "Barriers and payout from Deriv" : "Payout from Deriv. It sent no barriers, so these are the usual size") + ", for Stays Between, 6 minutes. They are " + (base + L.up <= L.high && base - L.down >= L.low ? "inside" : base + L.up >= L.high && base - L.down <= L.low ? "outside" : "partly outside") + " the range." + (open ? " Alert " + rangeTime((p ? p.t : L.t) - L.t) + " old, followed for " + Math.floor(Math.max(0, left) / 60) + ":" + String(Math.max(0, left) % 60).padStart(2, "0") + " more." : "") + "</p>");
-      } else set("range-live", "<p><b>" + (rangeSet.on ? "No good range yet." : "Range alerts are off.") + "</b> " + (!rangeSet.on ? "" : rangeReady ? "Watching " + rangeReady + " markets for 5 minute candles of nearly the same size." : "Loading the candles...") + "</p>");
+      } else set("range-live", "<p><b>" + (rangeSet.on ? "No good range yet." : "Range alerts are off.") + "</b> " + (!rangeSet.on ? "" : rangeReady ? "Watching " + rangeReady + " markets for small 5 minute candles going sideways." : "Loading the candles...") + "</p>");
       $("range-charts").hidden = !L;
       const S = rangeScore, sum = S.back - S.n;
       set("range-score", S.n ? "<b>Score of the alerts:</b> stayed inside " + S.won + " of " + S.n + " (" + Math.round(S.won / S.n * 100) + "%). The payouts needed " + Math.round(S.need / S.n * 100) + "%. With $1 each time: " + (sum < 0 ? "-$" : "+$") + Math.abs(sum).toFixed(2) + "." : "<b>Score of the alerts:</b> none finished yet. Each alert is followed for 6 minutes without buying.");
@@ -10288,7 +10297,7 @@
     // ---------- Notifications of the computer or the phone ----------
     async function rangeNotify() {
       if (!rangeSet.push || !("Notification" in window) || Notification.permission !== "granted" || (!document.hidden && document.hasFocus())) return;
-      const L = rangeLive, title = MARKETS[L.code] + " is ranging", more = { body: L.k + " even candles of 5 minutes. Stays Between, 6 minutes: $1 pays $" + L.pay.toFixed(2) + ".", icon: "/icon-192.png", tag: "range-alert", renotify: true };
+      const L = rangeLive, title = MARKETS[L.code] + " is ranging", more = { body: L.k + " small candles of 5 minutes, going sideways. Stays Between, 6 minutes: $1 pays $" + L.pay.toFixed(2) + ".", icon: "/icon-192.png", tag: "range-alert", renotify: true };
       try {
         const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration("/");
         if (reg) { await reg.showNotification(title, more); return; }
