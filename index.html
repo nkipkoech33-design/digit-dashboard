@@ -161,8 +161,13 @@
     .chart-tools #full-btn { margin-left: auto; }
     #ind-menu { position: relative; } #ind-menu summary { list-style: none; } #ind-menu summary::-webkit-details-marker { display: none; }
     #ind-list { position: absolute; z-index: 4; top: calc(100% + 6px); left: 0; width: max-content; background: var(--panel); border: 1px solid var(--muted); border-radius: 10px; padding: 0.4rem 1rem; }
+    #range-btn { position: relative; display: none; align-items: center; padding-inline: 0.55rem; } .in-app #range-btn { display: inline-flex; } #range-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; } #range-btn.off svg { opacity: 0.5; } .phone.in-app #range-btn { padding: 0.4rem 0.2rem; min-width: 36px; }
+    #range-count { position: absolute; top: 1px; right: 1px; min-width: 18px; height: 18px; border-radius: 9px; background: #D3173F; color: #fff; font-size: 0.75rem; line-height: 18px; text-align: center; } #range-count[hidden] { display: none; }
+    #range-btn.ring svg { animation: bell 0.5s ease-in-out 6; transform-origin: 50% 10%; color: var(--gold); } @keyframes bell { 25% { transform: rotate(16deg); } 75% { transform: rotate(-16deg); } } @media (prefers-reduced-motion: reduce) { #range-btn.ring svg { animation: none; } }
+    #range-box { margin: auto; border: 0; border-radius: 12px; background: var(--panel); color: var(--text); padding: 1.1rem 1.25rem; width: min(430px, 94vw); max-height: 92dvh; overflow-y: auto; } #range-box::backdrop { background: #0009; } #range-box h2 { margin: 0 0 0.5rem; } #range-live h3 { margin: 0; font-size: 1.25rem; } #range-live p { margin: 0.2rem 0 0.6rem; } #range-live dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem 0.9rem; margin: 0 0 0.6rem; } #range-live dt { font-size: 0.875rem; color: var(--muted); } #range-live dd { margin: 0; font-weight: 700; } #range-live dd small { font-weight: 400; } .range-state { font-weight: 700; } .range-state.won { color: var(--win, #0A7D52); } .range-state.lost { color: var(--loss); } #range-chart { width: 100%; } #range-chart[hidden] { display: none; } #range-score { margin: 0.8rem 0 0.4rem; } #range-past { list-style: none; margin: 0 0 0.6rem; padding: 0; font-size: 0.9rem; } #range-past li { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding: 0.2rem 0; } #range-say:empty { display: none; } #range-box .check { margin: 0; min-height: 34px; padding-block: 0.1rem; } #range-box form { position: sticky; bottom: -1.1rem; background: var(--panel); padding: 0.4rem 0; margin-bottom: -0.6rem; } #range-box .community-safe { border-left: 5px solid var(--gold); padding-left: 0.75rem; margin: 0.7rem 0; font-size: 0.9rem; }
+    @media (max-width: 1500px) { .lap #menu summary span { display: none; } .lap #menu summary svg { display: block; } .lap #menu summary { padding-inline: 0.55rem; } }
     #community-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; } #community-btn { display: inline-flex; align-items: center; padding-inline: 0.55rem; } #community-btn[hidden] { display: none; } .phone.in-app #community-btn { display: none; } body:not(.phone) #community-nav { display: none; } body:not(.in-app) #community-btn { margin-left: auto; } body:not(.in-app) #community-btn:not([hidden]) + #menu { margin-left: 0; }
-    @media (max-width: 1430px) { .lap .topbar nav button { padding-inline: 0.47rem !important; } } @media (max-width: 1345px) { .lap .topbar nav button { padding-inline: 0.33rem !important; font-size: 0.875rem !important; } } @media (max-width: 1265px) { .lap .topbar nav { max-width: calc(100vw - 725px); overflow-x: auto; scrollbar-width: none; } }
+    @media (max-width: 1465px) { .lap .topbar nav button { padding-inline: 0.47rem !important; } } @media (max-width: 1345px) { .lap .topbar nav button { padding-inline: 0.33rem !important; font-size: 0.875rem !important; } } @media (max-width: 1265px) { .lap .topbar nav { max-width: calc(100vw - 725px); overflow-x: auto; scrollbar-width: none; } }
     #community { margin: auto; border: 0; border-radius: 12px; background: var(--panel); color: var(--text); padding: 1.25rem; width: min(420px, 92vw); } #community::backdrop { background: #0009; } #community h2 { margin: 0 0 0.4rem; } #community p { margin: 0 0 0.9rem; } #community a.btn { text-decoration: none; display: block; text-align: center; margin-bottom: 0.6rem; } #community a[hidden] { display: none; } #community .community-safe { border-left: 5px solid var(--gold); padding-left: 0.75rem; margin-top: 1rem; }
     .expect-row { display: none; } [data-page="charts"] .expect-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; margin-block: 0.35rem; } #expect-text { margin: 0; flex: 1 1 320px; min-width: 0; min-height: 2.9em; line-height: 1.45; font-size: 0.95rem; } #expect-text.up b { color: var(--win, #0A7D52); } #expect-text.down b { color: var(--loss); }
     @media (max-width: 600px) { #expect-kinds { width: 100%; } #expect-kinds button { flex: 1 1 auto; padding-inline: 0.3rem; font-size: 0.875rem; } #expect-text { flex-basis: 100%; font-size: 0.875rem; } }
@@ -966,6 +971,7 @@
     <div class="wrap head-row">
       <a class="logo" href="/">DOLLAR HEIST</a>
       <div class="acct" id="acct" hidden><div class="seg" id="kind-switch" role="group" aria-label="Demo or real account"><button type="button" data-kind="demo">Demo</button><button type="button" data-kind="real">Real</button></div><select id="account-select" hidden aria-label="Deriv account" onchange="switchAccount()"></select><div id="live-balance" class="figure" aria-label="Balance">Loading...</div></div>
+      <button type="button" class="btn" id="range-btn" title="Range alerts" aria-label="Range alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V10a6 6 0 0 1 12 0v7l2 2H4zM10 21.5h4"/></svg><b id="range-count" hidden>1</b></button>
       <button type="button" class="btn community-go" id="community-btn" title="Community" aria-label="Community" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v8H8l-3 3v-3H3zM18 9h3v8h-2v3l-3-3h-6v-1"/></svg></button>
       <details id="menu"><summary class="btn" aria-label="Settings"><span>Settings</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></summary><div class="menu-box">
         <button type="button" class="btn btn-line" id="theme-btn" onclick="toggleTheme()">Dark mode</button>
@@ -1452,6 +1458,7 @@
             <dt>Patterns</dt><dd>The chart draws chart patterns on finished candles, so choose 1 minute or longer. <b>Reversal</b>: double and triple tops and bottoms, head and shoulders, wedges. <b>Continuation</b>: flags, pennants, rising and falling triangles. <b>Ranging</b>: ranges and symmetrical triangles. Green is up, red is down. A pattern counts when a candle closes outside it. A dashed pattern is still forming.</dd>
             <dt>What to expect</dt><dd>Above the chart, choose All, Reversal, Continuation or Ranging. "Expect" says what the newest pattern means: the arrow points to its target, and Wrong is the price that ends the idea. Earlier patterns show if they reached their target or failed. "Reached 9 of 20 (luck: 48%)" counts them on this chart; luck is how often a random price would get there. When both are about the same, the pattern gave no advantage.</dd>
             <dt>Bear and Bull Market Index</dt><dd>These two markets go back to their first price every day at midnight GMT. Bots open no new trades there from 5 minutes before until 5 minutes after it, and patterns and lines start fresh each day.</dd>
+            <dt>Range alerts</dt><dd>The bell at the top looks for a range on 5 minute candles in every market, with the price in its middle. Open it to see the market, and the barriers and payout that Deriv gives for Stays Between, 6 minutes. It never buys. Each alert is followed for 6 minutes and counted in the score.</dd>
             <dt>Best lines</dt><dd>On the chart, the support, resistance and trend line that price respected most, from 1, 5 and 15 minute candles. "Tested 6, held 5" means price came to the line 6 separate times and turned away 5 times. Only a candle that closes past a line breaks it. Alert me gives a sound and a message when price is close. Deriv's synthetic prices are random: in our test on random prices, the best line held its next test no more often than any other price. Use it to see where price has been, not as a promise.</dd>
             <dt>Direction bot</dt><dd>For Rise/Fall. Every tap opens its own trade at once, so 5 quick taps open 5 trades. Trades that lose together raise the stake once. In step 8 you can instead let one tap make several trades, one after another. After a loss, martingale raises the stake. Then it pauses and asks for the next direction. A raised stake is carried into the next run.</dd>
             <dt>Multi-timeframe bot</dt><dd>Trades a side when all six windows are above your percentages while 30 and 50 rise. Rise and Fall use 3-minute and 5-minute candles.</dd>
@@ -1490,6 +1497,17 @@
     </main>
   </div>
 
+  <dialog id="range-box" aria-labelledby="range-title"><h2 id="range-title">Range alerts</h2>
+    <div id="range-live"></div>
+    <button type="button" class="btn btn-gold" id="range-chart" hidden>Open this chart</button>
+    <p id="range-score" class="small"></p>
+    <ol id="range-past"></ol>
+    <label class="check"><input type="checkbox" id="range-on"> Look for ranges</label>
+    <label class="check"><input type="checkbox" id="range-sound"> Sound</label>
+    <label class="check"><input type="checkbox" id="range-push"> Notify this phone or computer</label>
+    <p id="range-say" class="small" role="status"></p>
+    <p class="community-safe">A range can break at any moment. On random prices, a trade inside a range won no more often than at any other time.</p>
+    <form method="dialog"><button class="btn btn-line">Close</button></form></dialog>
   <dialog id="community" aria-labelledby="community-title"><h2 id="community-title">Community</h2>
     <p>Talk with other traders and get updates about the site. It opens in Telegram.</p>
     <a class="btn btn-gold" id="community-group" target="_blank" rel="noopener noreferrer" hidden>Join the traders group</a>
@@ -1502,7 +1520,7 @@
         <p>No strategy or bot on this site guarantees a profit. Only trade with money you can afford to lose.</p>
         <p>Dollar Heist is an independent site built on the Deriv API. It is not owned or run by Deriv. It may earn a commission on trades made here, which can lower your payout.</p>
         <p>Lightweight Charts™. Copyright © 2026 TradingView, Inc.</p></details>
-      <span>Version 55. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
+      <span>Version 56. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
     </div>
   </footer>
 
@@ -2204,7 +2222,7 @@
 
     function onTradeMessage(msg) {
       if (msg.msg_type === "ping" || msg.ping) { pongs = true; return; }
-      if (onQuick(msg) || onCheck(msg) || onFlowMessage(msg)) return;
+      if (onQuick(msg) || onRange(msg) || onCheck(msg) || onFlowMessage(msg)) return;
       if (msg.echo_req && msg.echo_req.style === "candles") { if (feedSource === "account" && !onBestCandles(msg)) onCandles(msg); return; }
       if (msg.echo_req && msg.echo_req.ticks_history) { if (!msg.error && feedSource === "account") onHistory(msg); return; }
       if (onBotMessage(msg) || onManualMessage(msg)) return;
@@ -2734,6 +2752,7 @@
           if (botTrades.size || flowTrades.size) ordersFirst(() => settleQuick(code), p.at);
           if (scansAll()) ordersFirst(() => onBotTick(code, book.list), p.at);
           if (flowFrame) ordersFirst(() => flowTell("tick", code), p.at);
+          soon(() => rangeWatch(code, p), 0);
         }
       };
       ws.onclose = () => {
@@ -4264,8 +4283,8 @@
     }
 
     // Two soft notes: the bot is waiting for you.
-    function askSound() {
-      if (!prefs.sound || !audio) return;
+    function askSound(always) {
+      if ((!prefs.sound && !always) || !audio) return;
       const now = audio.currentTime + 0.01, level = Math.max(0.0001, (prefs.volume === undefined ? 60 : prefs.volume) / 100 * 0.25);
       [660, 880].forEach((f, i) => {
         const o = audio.createOscillator(), g = audio.createGain(), t = now + i * 0.22;
@@ -5758,7 +5777,7 @@
       if (!C || C.length < 60) return null;
       const closed = (g === "0" ? C : C.slice(0, -1)).slice(-300), n = closed.length - 1, key = code + "/" + g, was = shapesKept.get(key);
       if (was && was.t === closed[n].t && was.t0 === closed[0].t) return was.found;
-      const all = findShapes(closed, n - SHAPE_NEAR), found = { out: all.done.filter((p) => p.i === n), open: all.open, now: g === "0" ? n : n + 1 };
+      const all = findShapes(closed, n - SHAPE_NEAR), found = { out: all.done.filter((p) => p.i === n), open: all.open, now: g === "0" ? n : n + 1, C: closed };
       shapesKept.set(key, { t: closed[n].t, t0: closed[0].t, found: found });
       return found;
     }
@@ -8179,6 +8198,7 @@
           if (s.pattern) draw(s.pattern, true);
         });
         if (patternsOn) chartPatterns().forEach((p) => draw(p, !!p.main));
+        rangeLines(g, x, y, W, label);
         g.restore();
       }) }) }]
     };
@@ -10054,6 +10074,7 @@
     function clearTrades() {
       if (pendingBuy) manualUnknown();
       quickClear();
+      rangeStop();
       openTrades.clear();
       offers = null;
       realConfirmed = "";
@@ -10063,9 +10084,214 @@
       tradeStatus("");
     }
 
+    // ===================== RANGE ALERTS =====================
+    // Looks for a range on 5-minute candles in every market, with the price in its middle, for a Stays Between trade of 6 minutes.
+    // The barriers and the payout come from Deriv. Nothing is bought. Each alert is followed on the live prices and scored.
+    const RANGE_FRAME = 300, RANGE_LONG = 360, RANGE_REST = 1800, RANGE_MIDDLE = 0.15;
+    const rangeSet = { on: true, sound: true, push: false }, rangeScore = { n: 0, won: 0, need: 0, back: 0 };
+    let rangePast = [], rangeLive = null, rangeAsk = null, rangeNew = 0, rangeAt = 0, rangeReady = 0;
+    const rangeSkip = {}, rangeTries = {};
+    try {
+      const s = JSON.parse(localStorage.getItem("range-alerts") || "{}");
+      Object.keys(rangeSet).forEach((k) => { if (typeof (s.set || {})[k] === "boolean") rangeSet[k] = s.set[k]; });
+      Object.keys(rangeScore).forEach((k) => { if (Number.isFinite((s.score || {})[k])) rangeScore[k] = s.score[k]; });
+      if (Array.isArray(s.past)) rangePast = s.past.filter((x) => x && MARKETS[x.code] && Number(x.t) && Number.isFinite(x.pay)).slice(0, 6).map((x) => { if (x.state === "open") x.state = "missed"; return x; });
+    } catch (e) { /* a fresh start */ }
+    function rangeSave() { try { localStorage.setItem("range-alerts", JSON.stringify({ set: rangeSet, score: rangeScore, past: rangePast })); } catch (e) { /* kept while the page is open */ } }
+
+    // How far the price usually goes in 6 minutes.
+    function rangeUsual(C) {
+      const part = C.slice(-61);
+      let sum = 0;
+      for (let i = 1; i < part.length; i++) sum += Math.pow(part[i].c - part[i - 1].c, 2);
+      return Math.sqrt(sum / Math.max(1, part.length - 1) * RANGE_LONG / RANGE_FRAME);
+    }
+    // Every open range with the price in its middle, the one with the most room first.
+    function rangeFind(now) {
+      const out = [];
+      rangeReady = 0;
+      openMarkets().forEach((code) => {
+        const book = scanBook[code], list = book && book.ready ? book.list : [], p = list[list.length - 1];
+        if (!p) return;
+        const S = bbShapes(code, list, String(RANGE_FRAME));
+        if (!S) return;
+        rangeReady++;
+        if (now < (rangeSkip[code] || 0) || resetPause(code, p.t, RANGE_LONG)) return;
+        const usual = rangeUsual(S.C) || 1e-9;
+        S.open.filter((x) => x.key === "box").forEach((x) => {
+          const [low, high] = x.at(S.now), part = (p.q - low) / (high - low);
+          if (!(high > low) || Math.abs(part - 0.5) > RANGE_MIDDLE) return;
+          out.push({ code: code, low: low, high: high, from: S.C[x.from].t, q: p.q, room: Math.min(high - p.q, p.q - low) / usual, usual: usual });
+        });
+      });
+      return out.sort((a, b) => b.room - a.room);
+    }
+    // The barriers that Deriv offers for Stays Between, as distances from the price. null: not known yet. false: not offered.
+    function rangeBarriers(c) {
+      const offer = marketOffers[c.code];
+      if (!offer) {
+        if (Date.now() - (offerAsked[c.code] || 0) > 10000 && (rangeTries[c.code] || 0) < 3) { offerAsked[c.code] = Date.now(); rangeTries[c.code] = (rangeTries[c.code] || 0) + 1; sendTrade({ contracts_for: c.code, req_id: nextReq++ }); }
+        if ((rangeTries[c.code] || 0) < 3 || Date.now() - offerAsked[c.code] < 10000) return null;
+      }
+      const mine = (offer || []).filter((o) => o.contract_type === "RANGE");
+      if (offer && offer.length && !mine.length) return false;
+      const given = mine.filter((o) => Number(o.high_barrier) && Number(o.low_barrier)).sort((a, b) => (b.expiry_type === "intraday") - (a.expiry_type === "intraday"))[0];
+      const far = (v) => /^[+-]/.test(String(v)) ? Math.abs(Number(v)) : Math.abs(Number(v) - c.q);
+      return given ? { up: far(given.high_barrier), down: far(given.low_barrier), given: true } : { up: c.usual * 1.25, down: c.usual * 1.25, given: false };
+    }
+    function rangeWatch(code, p) {
+      if (rangeLive && rangeLive.code === code && rangeLive.state === "open") rangeFollow(p);
+      const now = Date.now();
+      if (!rangeSet.on || now - rangeAt < 3000) return;
+      rangeAt = now;
+      if (rangeAsk && now - rangeAsk.at > 8000) rangeAsk = null;
+      const found = rangeFind(now);
+      if ($("range-box").open) rangeDraw();
+      if (rangeAsk || (rangeLive && rangeLive.state === "open") || !tradingReady() || buyTimes.filter((t) => now - t < 60000).length > 60) return;
+      for (const c of found) {
+        const b = rangeBarriers(c), d = decimalsOf(c.code);
+        if (b === null) return;                                   // Deriv is asked for its barriers first
+        if (!b) { rangeSkip[c.code] = now + 3600000; continue; }
+        b.up = Number(b.up.toFixed(d)); b.down = Number(b.down.toFixed(d));
+        if (!b.up || !b.down || c.q + b.up > c.high || c.q - b.down < c.low) continue;      // the barriers must be inside the range
+        rangeAsk = { id: nextReq++, at: now, c: c, b: b };
+        sendTrade({ proposal: 1, req_id: rangeAsk.id, amount: 10, basis: "stake", currency: activeAccount.currency, underlying_symbol: c.code, contract_type: "RANGE", barrier: "+" + b.up.toFixed(d), barrier2: "-" + b.down.toFixed(d), duration: RANGE_LONG / 60, duration_unit: "m" });
+        return;
+      }
+    }
+    // Deriv's answer with the payout. Returns true when the message was for this tool.
+    function onRange(msg) {
+      if (!rangeAsk || msg.req_id !== rangeAsk.id) return false;
+      const { c, b } = rangeAsk, pay = msg.proposal ? Number(msg.proposal.payout) / 10 : 0, list = (scanBook[c.code] || { list: [] }).list, p = list[list.length - 1];
+      rangeAsk = null;
+      if (msg.error || !(pay > 1.005) || !p) { rangeSkip[c.code] = Date.now() + 600000; return true; }
+      if (!rangeSet.on || Math.abs((p.q - c.low) / (c.high - c.low) - 0.5) > RANGE_MIDDLE + 0.1) return true;       // the price left the middle meanwhile
+      rangeSkip[c.code] = Date.now() + RANGE_REST * 1000;
+      rangeLive = { code: c.code, low: c.low, high: c.high, from: c.from, t: p.t, q: p.q, up: b.up, down: b.down, given: b.given, pay: pay, state: "open", entry: null, seen: p.t, broke: false };
+      rangePast.unshift(rangeLive);
+      rangePast = rangePast.slice(0, 6);
+      rangeNew = 1;
+      rangeSave();
+      rangeDraw();
+      if (rangeSet.sound) askSound(true);
+      rangeNotify();
+      if (whyLayer.redraw) whyLayer.redraw();
+      return true;
+    }
+    // Would the trade have won? The entry is the first price after the alert. A touch of a barrier loses.
+    function rangeFollow(p) {
+      const L = rangeLive;
+      if (p.t <= L.seen) return;
+      const missed = p.t - L.seen > 12;
+      L.seen = p.t;
+      if (missed) { rangeEnd("missed"); return; }
+      if (p.q > L.high || p.q < L.low) L.broke = true;
+      if (L.entry === null) { L.entry = p.q; L.start = p.t; return; }
+      const e = 1e-9;
+      if (p.q >= L.entry + L.up - e || p.q <= L.entry - L.down + e) rangeEnd("lost");
+      else if (p.t >= L.start + RANGE_LONG) rangeEnd("won");
+    }
+    function rangeEnd(state) {
+      const L = rangeLive;
+      L.state = state;
+      if (state !== "missed") { rangeScore.n++; rangeScore.need += 1 / L.pay; if (state === "won") { rangeScore.won++; rangeScore.back += L.pay; } }
+      rangeNew = 0;                                    // too late to use it
+      rangeSave();
+      rangeDraw();
+      if (whyLayer.redraw) whyLayer.redraw();
+    }
+    function rangeStop() { rangeAsk = null; if (rangeLive && rangeLive.state === "open") rangeEnd("missed"); }
+
+    // ---------- The bell and its box ----------
+    const rangeTime = (s) => { const m = Math.max(0, Math.round(s / 60)); return m < 60 ? m + " min" : Math.floor(m / 60) + " h " + m % 60 + " min"; };
+    function rangeDraw() {
+      const box = $("range-box"), L = rangeLive, bell = $("range-btn"), open = L && L.state === "open", set = (id, html) => { if ($(id).dataset.html !== html) { $(id).dataset.html = html; $(id).innerHTML = html; } };
+      bell.classList.toggle("ring", rangeNew > 0);
+      bell.classList.toggle("off", !rangeSet.on);
+      bell.setAttribute("aria-label", "Range alerts" + (rangeNew ? ", 1 new" : rangeSet.on ? "" : ", switched off"));
+      $("range-count").hidden = !rangeNew;
+      if (!box.open) return;
+      if (L) {
+        const d = decimalsOf(L.code), f = (v) => v.toFixed(d), base = L.entry === null ? L.q : L.entry, list = (scanBook[L.code] || { list: [] }).list, p = list[list.length - 1], left = L.start ? L.start + RANGE_LONG - (p ? p.t : L.t) : RANGE_LONG;
+        set("range-live", '<h3>' + MARKETS[L.code] + '</h3><p class="range-state ' + L.state + '">' + (open ? (L.broke ? "The range broke. Do not enter now." : "Ranging for " + rangeTime(L.t - L.from) + " on 5 minutes") : { won: "Stayed inside for 6 minutes", lost: "Touched a barrier", missed: "Not counted: some prices were missed" }[L.state]) + "</p>"
+          + '<dl><div><dt>Range</dt><dd>' + f(L.low) + " to " + f(L.high) + '</dd></div><div><dt>Price ' + (open ? "now" : "then") + '</dt><dd>' + f(open && p ? p.q : L.q) + '</dd></div><div><dt>High barrier</dt><dd>+' + f(L.up) + " <small>(" + f(base + L.up) + ')</small></dd></div><div><dt>Low barrier</dt><dd>-' + f(L.down) + " <small>(" + f(base - L.down) + ')</small></dd></div><div><dt>$1 pays</dt><dd>$' + L.pay.toFixed(2) + '</dd></div><div><dt>Must win</dt><dd>' + Math.ceil(100 / L.pay) + " of 100</dd></div></dl>"
+          + '<p class="small">' + (L.given ? "Barriers and payout from Deriv" : "Payout from Deriv. It sent no barriers, so these are the usual size") + ", for Stays Between, 6 minutes." + (open ? " Alert " + rangeTime((p ? p.t : L.t) - L.t) + " old, followed for " + Math.floor(Math.max(0, left) / 60) + ":" + String(Math.max(0, left) % 60).padStart(2, "0") + " more." : "") + "</p>");
+      } else set("range-live", "<p><b>" + (rangeSet.on ? "No good range yet." : "Range alerts are off.") + "</b> " + (!rangeSet.on ? "" : rangeReady ? "Watching " + rangeReady + " markets on 5 minute candles." : "Loading the candles...") + "</p>");
+      $("range-chart").hidden = !L;
+      const S = rangeScore, sum = S.back - S.n;
+      set("range-score", S.n ? "<b>Score of the alerts:</b> stayed inside " + S.won + " of " + S.n + " (" + Math.round(S.won / S.n * 100) + "%). The payouts needed " + Math.round(S.need / S.n * 100) + "%. With $1 each time: " + (sum < 0 ? "-$" : "+$") + Math.abs(sum).toFixed(2) + "." : "<b>Score of the alerts:</b> none finished yet. Each alert is followed for 6 minutes without buying.");
+      set("range-past", rangePast.filter((x) => x !== L).map((x) => "<li><span>" + new Date(x.t * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " " + shortName(x.code) + "</span><b class=\"" + (x.state === "won" ? "pos" : x.state === "lost" ? "neg" : "") + "\">" + ({ won: "Stayed", lost: "Touched" }[x.state] || "Not counted") + "</b></li>").join(""));
+      ["on", "sound", "push"].forEach((k) => { $("range-" + k).checked = rangeSet[k]; });
+    }
+    function rangeOpen() { rangeNew = 0; if (!$("range-box").open) $("range-box").showModal(); rangeDraw(); }
+    function rangeChart() {
+      const code = rangeLive.code;
+      $("range-box").close();
+      showOnChart(code, RANGE_FRAME);
+      if (!patternsOn) $("pat-btn").click();
+      ["all", "ran"].forEach((k) => $("expect-kinds").querySelector('[data-kind="' + k + '"]').click());
+      if ($("market-select").value !== code) { $("best-toast").textContent = "The chart cannot change its market while a bot runs. Stop the bot first."; $("best-toast").hidden = false; clearTimeout(bestTimer); bestTimer = setTimeout(() => { $("best-toast").hidden = true; }, 6000); }
+    }
+    // The range in gold on its chart, with the two barriers while the alert is followed.
+    function rangeLines(g, x, y, W, label) {
+      const L = rangeLive;
+      if (!L || L.code !== $("market-select").value || !view.frame || !bars.length) return;
+      const gold = cssColor("--gold"), ink = cssColor("--on-gold"), x1 = x(Math.max(L.from, bars[0].t)), a = y(L.high), b = y(L.low);
+      if ([x1, a, b].includes(null)) return;
+      g.strokeStyle = gold; g.lineWidth = 3; g.setLineDash([]);
+      [a, b].forEach((v) => { g.beginPath(); g.moveTo(x1, v); g.lineTo(W, v); g.stroke(); });
+      label("Range alert", x1 + 50, a - 18, gold, ink);
+      if (L.state !== "open") return;
+      const base = L.entry === null ? L.q : L.entry, xs = x(Math.max(L.t, bars[0].t));
+      g.lineWidth = 2; g.setLineDash([5, 4]);
+      [[base + L.up, "High barrier"], [base - L.down, "Low barrier"]].forEach(([v, name], i) => { const at = y(v); if (at === null || xs === null) return; g.beginPath(); g.moveTo(Math.min(xs, W - 60), at); g.lineTo(W, at); g.stroke(); label(name, W - 45, i ? at + 2 : at - 17, gold, ink); });
+      g.setLineDash([]);
+    }
+
+    // ---------- Notifications of the computer or the phone ----------
+    async function rangeNotify() {
+      if (!rangeSet.push || !("Notification" in window) || Notification.permission !== "granted" || (!document.hidden && document.hasFocus())) return;
+      const L = rangeLive, title = MARKETS[L.code] + " is ranging", more = { body: "5 minute chart. Stays Between, 6 minutes: $1 pays $" + L.pay.toFixed(2) + ".", icon: "/icon-192.png", tag: "range-alert", renotify: true };
+      try {
+        const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration("/");
+        if (reg) { await reg.showNotification(title, more); return; }
+      } catch (e) { /* the simple way below */ }
+      try { const n = new Notification(title, more); n.onclick = () => { window.focus(); n.close(); rangeOpen(); }; } catch (e) { /* this phone needs the file sw.js */ }
+    }
+    async function rangePush(yes) {
+      const say = (text) => { $("range-say").textContent = text; };
+      say("");
+      rangeSet.push = false;
+      if (yes) {
+        if (!("Notification" in window)) say("This browser has no notifications. On iPhone, use Share, then Add to Home Screen, and open the site from there.");
+        else {
+          const answer = await Notification.requestPermission();
+          if (answer !== "granted") say("Notifications are blocked for this site. Allow them in the site settings of your browser, then switch this on again.");
+          else {
+            rangeSet.push = true;
+            try { await navigator.serviceWorker.register("/sw.js"); say("Ready. Keep the site open: a phone may stop it after the screen is off for a while."); } catch (e) { say("Works on a computer. For a phone, the file sw.js must be uploaded next to index.html."); }
+          }
+        }
+      }
+      rangeSave();
+      rangeDraw();
+    }
+    (function setUpRange() {
+      const box = $("range-box");
+      $("range-btn").onclick = rangeOpen;
+      $("range-chart").onclick = rangeChart;
+      box.onclick = (e) => { if (e.target === box) box.close(); };
+      $("range-on").onchange = (e) => { rangeSet.on = e.target.checked; if (!rangeSet.on) { rangeNew = 0; rangeStop(); } rangeSave(); rangeDraw(); };
+      $("range-sound").onchange = (e) => { rangeSet.sound = e.target.checked; if (rangeSet.sound) askSound(true); rangeSave(); };
+      $("range-push").onchange = (e) => { rangePush(e.target.checked); };
+      if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", (e) => { if (e.data === "range-alert" && loggedIn) rangeOpen(); });
+      if (rangeSet.push && "Notification" in window && Notification.permission !== "granted") rangeSet.push = false;
+      rangeDraw();
+    })();
+
     // ===================== COMMUNITY =====================
     // The file community.json next to this page turns the button on or off for everyone, and holds the links. Without the file, these are used.
-    const community = { show: true, group: "https://t.me/+bxxE7UP2mlU0ODM8", channel: "" };
+    const community = { show: true, group: "https://t.me/+DCFEdkgZlTBkNWU0", channel: "" };
     (function setUpCommunity() {
       const link = (x) => typeof x === "string" && /^https:\/\/t\.me\/[+\w/-]+$/.test(x.trim()) ? x.trim() : "", box = $("community");
       let mine = true;
