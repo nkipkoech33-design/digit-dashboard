@@ -616,7 +616,7 @@
     .lap #share-limits label { font-size: 0.72rem !important; } .lap #bot-fields .sides.two:has(#b-lbounce) { gap: 0 0.5rem; } .lap #bot-fields .sides.two:has(#b-lbounce) .check { font-size: 0.84rem; gap: 0.35rem; } .lap #bot-fields .sides .check input { width: 20px; height: 20px; min-height: 0; } .lap #tips-btn { min-height: 28px; padding-block: 0.1rem; margin-top: 0.4rem; }
     .phone .half + .half { border-top: 0; padding-top: 0; } #bot-fields #g-trade:not(:has(> .field:not([hidden]))) { display: none !important; } #bot-fields #g-share8 > .field { margin-top: 0.55rem; } .lap #bot-fields .sig-row { grid-template-columns: 5.2rem minmax(0, 1fr) 4rem; } .lap #bot-fields .sig-row label { font-size: 0.88rem; }
     [data-theme="dark"] #bot-fields .s9 .dd { border-color: var(--muted); } [data-theme="dark"] #bot-fields .group:not([hidden]) > h4 { border-color: var(--line); }
-    .poc-row { display: none; } .poc-row.on { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; margin-bottom: 0.35rem; flex: none; } .poc-row label { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; font-size: 0.875rem; } .poc-row select { width: auto; min-height: 34px; padding-block: 0.1rem; } .poc-row p { margin: 0; font-size: 0.875rem; }
+    .poc-row { display: none; } .poc-row.on { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; margin-bottom: 0.35rem; flex: none; } .poc-row label { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; font-size: 0.875rem; } .poc-row select { width: auto; min-height: 34px; padding-block: 0.1rem; } .poc-row p { margin: 0; font-size: 0.875rem; } #poc-times { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; flex-basis: 100%; } #poc-times label { gap: 0.3rem; min-height: 30px; } #poc-times input { width: 18px; height: 18px; margin: 0; accent-color: var(--k-poc); }
     .phone #chart-box.tools-open .chart-tools > :is(#best-btn, #pat-btn, #poc-btn) { order: 9; flex: 1 1 17%; min-width: 0; padding-inline: 0.2rem; } .phone #chart-box.tools-open .chart-tools #ind-menu { flex: 1 1 26%; }
     :is(#pat-btn, #poc-btn)[aria-pressed=true] { background: var(--text); color: var(--panel); } .phone .chart-tools { flex-wrap: wrap; } .phone .chart-tools :is(#best-btn, #pat-btn, #poc-btn) { order: 9; flex: 1 1 15%; padding-inline: 0.3rem; min-height: 36px; padding-block: 0.2rem; } .phone .chart-tools select { min-width: 4.6rem; }
     /* The welcome show covers everything until it is over */
@@ -1359,7 +1359,7 @@
           </div>
           <div class="legend-row"><p class="small" id="chart-legend"></p><b class="small" id="chart-score" role="status"></b><b class="small" id="chart-closes"></b></div>
           <div class="expect-row" id="expect-row"><div class="seg" id="expect-kinds" role="group" aria-label="Patterns to show"><button type="button" data-kind="all">All</button><button type="button" data-kind="rev">Reversal</button><button type="button" data-kind="con">Continuation</button><button type="button" data-kind="ran">Ranging</button></div><p id="expect-text" title="What the pattern means in trading books. Prices are random, so it can fail."><b></b> <span></span></p></div>
-          <div class="poc-row" id="poc-row"><label>Count<select id="poc-span"><option value="screen">Candles on screen</option><option value="50">Last 50 candles</option><option value="100">Last 100 candles</option><option value="day">Today</option></select></label><p id="poc-text"></p></div>
+          <div class="poc-row" id="poc-row"><label>Count<select id="poc-span"><option value="screen">Candles on screen</option><option value="50">Last 50 candles</option><option value="100">Last 100 candles</option><option value="day">Today</option></select></label><p id="poc-text"></p><div id="poc-times" role="group" aria-label="POC of other time frames, last 50 candles of each"><label><input type="checkbox" value="60"> 1 min <b data-g="60"></b></label><label><input type="checkbox" value="300"> 5 min <b data-g="300"></b></label><label><input type="checkbox" value="900"> 15 min <b data-g="900"></b></label><label><input type="checkbox" value="3600"> 1 hour <b data-g="3600"></b></label><label><input type="checkbox" value="14400"> 4 hours <b data-g="14400"></b></label></div></div>
           <ul class="color-key" id="color-key" aria-label="Colors on the chart"><li><i style="background:var(--k-rev)"></i>Reversal</li><li><i style="background:var(--k-con)"></i>Continuation</li><li><i style="background:var(--k-ran)"></i>Ranging</li><li><i style="background:var(--k-trend)"></i>Trend line</li><li><i style="background:var(--k-chan)"></i>Channel</li><li><i style="background:var(--k-sup)"></i>Support</li><li><i style="background:var(--k-res)"></i>Resistance</li><li><i style="background:var(--k-btrend)"></i>Best trend line</li><li><i style="background:var(--k-bsup)"></i>Best support</li><li><i style="background:var(--k-bres)"></i>Best resistance</li><li><i style="background:var(--k-poc)"></i>Point of control</li><li><i style="background:var(--gold)"></i>Range alert</li></ul>
           <div class="best-row" id="best-row" title="Counted from past candles of 1, 5 and 15 minutes. A line that held before can still break.">
             <div class="best-item" id="best-support"><span></span><b></b><small></small></div><div class="best-item" id="best-resistance"><span></span><b></b><small></small></div><div class="best-item" id="best-trend"><span></span><b></b><small></small></div>
@@ -1465,7 +1465,7 @@
             <dt>Percentage bot</dt><dd>For Even/Odd, Over/Under and Rise/Fall. It counts how often each side came in the last ticks. When one reaches your percentage it buys that side (follow) or the other side (reverse). The same side must fall below your percentage before it counts again on that market. Over/Under uses the barriers in step 3. The Results tab scores follow and reverse on the same signals. In our test on 200 million random ticks, no percentage changed what came next, so begin with Practice only and let the score decide.</dd>
             <dt>Lines bot</dt><dd>For Rise/Fall. When a 1, 5 or 15 minute candle closes, it looks for a bounce (the candle reached a line and closed back), a break (it closed past the line) or a retest (price came back to a broken line and turned away). Then it counts five reasons: third or sixth touch, or a retest; a pattern on that candle; the same line on another candle time; the trend in the same direction; a level and a trend line crossing there. It trades only when enough reasons agree, those with the most first. Press Why? on a trade to see its reasons. The Results tab scores each reason. On random prices no reason gave an advantage, so let the score decide before you raise the stake.</dd>
             <dt>Patterns</dt><dd>The chart draws chart patterns on finished candles, so choose 1 minute or longer. <b>Reversal</b>: double and triple tops and bottoms, head and shoulders, wedges. <b>Continuation</b>: flags, pennants, rising and falling triangles. <b>Ranging</b>: ranges and symmetrical triangles. Green is up, red is down. A pattern counts when a candle closes outside it. A dashed pattern is still forming.</dd>
-            <dt>Point of control (POC)</dt><dd>Press Tools, then POC. The bars on the right show how long the price stayed at each level. The longest is the POC, the solid line. The shaded value area holds 70% of the time. Synthetic markets have no volume, so time is counted, and nothing pulls the price back to the POC.</dd>
+            <dt>Point of control (POC)</dt><dd>Press Tools, then POC. The bars on the right show how long the price stayed at each level. The longest is the POC, the solid line. The shaded value area holds 70% of the time. Synthetic markets have no volume, so time is counted, and nothing pulls the price back to the POC. Tick other time frames to see their POC on any chart, each from its own last 50 candles. ▲ or ▼ at the edge means that one is above or below what you see.</dd>
             <dt>Colors on the chart</dt><dd>Press Tools to see the color of each line. Reversal, continuation and ranging patterns, trend lines, channels, support and resistance each have their own. The best lines have the same family of color, but much darker (or lighter in the dark look).</dd>
             <dt>Tools</dt><dd>The chart starts clean. Press Tools for candles, line, area, indicators, drawing tools, best lines and patterns. Press it again to hide them.</dd>
             <dt>What to expect</dt><dd>Press Tools, then choose All, Reversal, Continuation or Ranging. "Expect" says what the newest pattern means: the arrow points to its target, and Wrong is the price that ends the idea. Earlier patterns show if they reached their target or failed. "Reached 9 of 20 (luck: 48%)" counts them on this chart; luck is how often a random price would get there. When both are about the same, the pattern gave no advantage.</dd>
@@ -1532,7 +1532,7 @@
         <p>No strategy or bot on this site guarantees a profit. Only trade with money you can afford to lose.</p>
         <p>Dollar Heist is an independent site built on the Deriv API. It is not owned or run by Deriv. It may earn a commission on trades made here, which can lower your payout.</p>
         <p>Lightweight Charts™. Copyright © 2026 TradingView, Inc.</p></details>
-      <span>Version 60. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
+      <span>Version 61. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
     </div>
   </footer>
 
@@ -10345,8 +10345,11 @@
     // The price where the market spent the most time. Synthetic markets have no volume, so time is counted instead:
     // each candle has the same time, shared equally over the prices from its low to its high. On ticks, each tick counts once.
     const POC_ROWS = 60, POC_AREA = 0.7;
-    const poc = { on: false, span: "screen", now: null, tags: [] };
-    try { const x = JSON.parse(localStorage.getItem("poc") || "{}"); poc.on = x.on === true; if (["screen", "50", "100", "day"].includes(x.span)) poc.span = x.span; } catch (e) { /* off */ }
+    const poc = { on: false, span: "screen", now: null, tags: [], times: [60, 300, 900, 3600] };
+    // The POC of other time frames, each from its own last 50 candles, drawn on whatever chart is open.
+    const POC_TIMES = [[60, "1 min", [2, 4]], [300, "5 min", [6, 4]], [900, "15 min", [12, 5]], [3600, "1 hour", [20, 5]], [14400, "4 hours", []]], POC_LAST = 50, POC_ENOUGH = 10;
+    const pocKept = {};
+    try { const x = JSON.parse(localStorage.getItem("poc") || "{}"); poc.on = x.on === true; if (["screen", "50", "100", "day"].includes(x.span)) poc.span = x.span; if (Array.isArray(x.times)) poc.times = POC_TIMES.map((f) => f[0]).filter((g) => x.times.includes(g)); } catch (e) { /* off */ }
     function pocOf(C) {
       let low = Infinity, high = -Infinity;
       C.forEach((c) => { if (c.l < low) low = c.l; if (c.h > high) high = c.h; });
@@ -10375,23 +10378,50 @@
       if (poc.span === "day") { const d = new Date(all[all.length - 1].t * 1000).setHours(0, 0, 0, 0) / 1000; return all.filter((c) => c.t >= d); }
       return poc.span === "screen" ? shown.filter((c) => c.t >= first) : all.slice(-Number(poc.span));
     }
+    // One time frame: a price, null while its candles load, or false when there are too few of them.
+    function pocTime(g) {
+      const market = $("market-select").value, C = moreBars(market, g);
+      if (!C) return null;
+      const part = C.slice(-POC_LAST), last = part[part.length - 1];
+      if (part.length < POC_ENOUGH) return false;
+      const key = market + "/" + part[0].t + "/" + last.t + "/" + last.h + "/" + last.l;
+      if (!pocKept[g] || pocKept[g].key !== key) { const P = pocOf(part); pocKept[g] = { key: key, price: P ? P.price : false }; }
+      return pocKept[g].price;
+    }
+    function pocOthers() { return poc.on ? POC_TIMES.filter((f) => poc.times.includes(f[0])).map((f) => ({ g: f[0], name: f[1], dash: f[2], price: pocTime(f[0]) })) : []; }
     function pocSay() {
       const P = poc.now, box = $("poc-text"), f = (v) => v.toFixed(seriesDecimals);
       $("poc-row").classList.toggle("on", poc.on);
       const q = bars.length ? bars[bars.length - 1].c : 0, text = !poc.on ? "" : !P ? "Reading the chart..." : "POC " + f(P.price) + ". Value area " + f(P.val) + " to " + f(P.vah) + ". The price is " + (q > P.vah ? "above the value area" : q < P.val ? "below the value area" : Math.abs(q - P.price) <= P.step ? "at the POC" : "in the value area, " + (q > P.price ? "above" : "below") + " the POC") + ".";
       if (box.textContent !== text) box.textContent = text;
+      const others = pocOthers();
+      POC_TIMES.forEach(([g]) => { const x = others.find((o) => o.g === g), b = $("poc-times").querySelector('[data-g="' + g + '"]'), say = !x ? "" : x.price === null ? "..." : x.price === false ? "too few candles" : f(x.price); if (b.textContent !== say) b.textContent = say; });
+    }
+    // The lines of the other time frames. Close ones share a label. One that is outside the view is named at the edge.
+    function pocTimeLines(g, y, W, H) {
+      const f = (v) => v.toFixed(seriesDecimals), all = pocOthers().filter((o) => o.price !== null && o.price !== false && !(o.g === view.frame && poc.span === "50")).map((o) => Object.assign(o, { y: y(o.price) })).filter((o) => o.y !== null), up = all.filter((o) => o.y < 0), down = all.filter((o) => o.y > H), seen = all.filter((o) => o.y >= 0 && o.y <= H).sort((a, b) => a.y - b.y);
+      g.save();
+      g.strokeStyle = cssColor("--k-poc"); g.lineWidth = 1.8;
+      seen.forEach((o) => { g.setLineDash(o.dash); g.beginPath(); g.moveTo(0, o.y); g.lineTo(W, o.y); g.stroke(); });
+      g.restore();
+      const groups = [];
+      seen.forEach((o) => { const last = groups[groups.length - 1]; if (last && o.y - last[0].y < 17) last.push(o); else groups.push([o]); });
+      groups.forEach((x) => poc.tags.push(["POC " + x.map((o) => o.name).join(" + ") + (x.length === 1 ? " " + f(x[0].price) : ""), 6, Math.max(13, x[0].y - 4), true, true]));
+      up.sort((a, b) => a.y - b.y).forEach((o, i) => poc.tags.push(["\u25B2 POC " + o.name + " " + f(o.price), 6, 14 + i * 17, true, true]));
+      down.sort((a, b) => b.y - a.y).forEach((o, i) => poc.tags.push(["\u25BC POC " + o.name + " " + f(o.price), 52, H - 6 - i * 17, true, true]));      // right of the logo
     }
     const pocLayer = {
       attached: (p) => { pocLayer.chart = p.chart; pocLayer.series = p.series; pocLayer.redraw = p.requestUpdate; },
       detached: () => { pocLayer.series = pocLayer.redraw = null; },
       updateAllViews: () => {},
       paneViews: () => [{ zOrder: () => "bottom", renderer: () => ({ draw: (target) => target.useMediaCoordinateSpace((scope) => {
-        const g = scope.context, W = scope.mediaSize.width, S = pocLayer.series;
+        const g = scope.context, W = scope.mediaSize.width, H = scope.mediaSize.height, S = pocLayer.series;
         poc.tags = [];
         if (!poc.on || !S || bars.length < 3 || barsFor !== chartKey()) return;
         const time = pocLayer.chart.timeScale(), y = (p) => S.priceToCoordinate(p), seen = time.getVisibleRange(), shown = seen ? bars.filter((c) => { const t = localTime(c.t); return t >= seen.from && t <= seen.to; }) : bars;
         const P = poc.now = pocOf(pocBars(shown));
         pocSay();
+        pocTimeLines(g, y, W, H);
         if (!P) return;
         const color = cssColor("--k-poc"), wide = Math.min(170, W * 0.24), yp = y(P.price), yh = y(P.vah), yl = y(P.val);
         if ([yp, yh, yl].includes(null)) return;
@@ -10412,7 +10442,7 @@
         [yh, yl].forEach((v) => { g.beginPath(); g.moveTo(left, v); g.lineTo(W, v); g.stroke(); });
         g.setLineDash([]);
         const f = (v) => v.toFixed(seriesDecimals), side = W - wide - 8;
-        poc.tags = [["POC " + f(P.price), side, yp - 4, true]];
+        poc.tags.push(["POC " + f(P.price), side, yp - 4, true]);
         if (yp - yh > 30) poc.tags.push(["Value area high", side, yh - 4]);
         if (yl - yp > 14) poc.tags.push(["Value area low", side, yl + 12]);
         g.restore();
@@ -10420,8 +10450,8 @@
         const g = scope.context;
         g.save();
         g.font = "700 11px Hanken Grotesk, sans-serif"; g.textAlign = "right";
-        poc.tags.forEach(([text, x, y, box]) => {
-          const w = g.measureText(text).width + 8;
+        poc.tags.forEach(([text, at, y, box, left]) => {
+          const w = g.measureText(text).width + 8, x = left ? at + w - 4 : at;
           g.globalAlpha = box ? 1 : 0.8; g.fillStyle = cssColor(box ? "--k-poc" : "--panel"); g.fillRect(x - w + 4, y - 11, w, 15);
           g.globalAlpha = 1; g.fillStyle = cssColor(box ? "--on-poc" : "--text"); g.fillText(text, x, y);
         });
@@ -10429,8 +10459,9 @@
       }) }) }]
     };
     (function setUpPoc() {
-      const keep = () => { try { localStorage.setItem("poc", JSON.stringify({ on: poc.on, span: poc.span })); } catch (e) { /* not saved */ } }, show = () => { $("poc-btn").setAttribute("aria-pressed", poc.on); $("poc-span").value = poc.span; pocSay(); if (pocLayer.redraw) pocLayer.redraw(); };
+      const keep = () => { try { localStorage.setItem("poc", JSON.stringify({ on: poc.on, span: poc.span, times: poc.times })); } catch (e) { /* not saved */ } }, show = () => { $("poc-btn").setAttribute("aria-pressed", poc.on); $("poc-span").value = poc.span; pocSay(); if (pocLayer.redraw) pocLayer.redraw(); };
       $("poc-btn").onclick = () => { poc.on = !poc.on; keep(); show(); };
+      $("poc-times").querySelectorAll("input").forEach((i) => { i.checked = poc.times.includes(Number(i.value)); i.onchange = () => { poc.times = [...$("poc-times").querySelectorAll("input:checked")].map((x) => Number(x.value)); keep(); show(); }; });
       $("poc-span").onchange = (e) => { poc.span = e.target.value; keep(); show(); };
       show();
     })();
