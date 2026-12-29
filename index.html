@@ -15,14 +15,14 @@
       --even: #6A45DD; --odd: #D9660B; --win: #087A4F; --loss: #C22745; --info: #1F5FC9;
       --gold: #FFC43D; --on-gold: #171C46;
       --violet: #6A45DD; --teal: #0B7A6B; --pink: #C2286A; --blue: #1F62D0;
-      --up: #0E8F5F; --down: #D63352; --c-pink: #C2286A; --c-teal: #0B7A6B; --c-blue: #1F62D0; --k-sup: #0E9F4F; --k-res: #E8143F; --k-trend: #1650CC; --k-chan: #04809F; --k-rev: #7A0CF5; --k-con: #96570F; --k-ran: #E822CC; --k-bsup: #074A23; --k-bres: #680427; --k-btrend: #0A1F5C; --k-ob: #1F62D0; --k-gap: #0B7A6B; --k-liq: #A84700; --k-day: #6A45DD; --k-tok: #C2286A; --k-lon: #1F62D0; --k-ny: #A84700; --k-poc: #F26A00; --on-poc: #171C46;
+      --up: #0E8F5F; --down: #D63352; --c-pink: #C2286A; --c-teal: #0B7A6B; --c-blue: #1F62D0; --k-sup: #0E9F4F; --k-res: #E8143F; --k-trend: #1650CC; --k-chan: #04809F; --k-rev: #7A0CF5; --k-con: #96570F; --k-ran: #E822CC; --k-bsup: #074A23; --k-bres: #680427; --k-btrend: #0A1F5C; --k-ob: #1F62D0; --k-fib: #8A5A00; --k-gap: #0B7A6B; --k-liq: #A84700; --k-day: #6A45DD; --k-tok: #C2286A; --k-lon: #1F62D0; --k-ny: #A84700; --k-poc: #F26A00; --on-poc: #171C46;
       --ink: var(--violet); --dial-a: #E6DFFC; --dial-b: #FFE3CC; --hub: #171C46;
     }
     [data-theme="dark"] {
       --bg: #12163A; --panel: #1E2452; --sunk: #171C46; --line: #353D77; --text: #F2F4FF; --muted: #AEB6E2;
       --even: #8F74F5; --odd: #D9772B; --win: #4CD69B; --loss: #FF8A9E; --info: #86B5FF;
       --ink-violet: #B5A2FF; --ink-teal: #4FD3C1; --ink-pink: #FF8DBB; --ink-blue: #86B5FF; --ink-orange: #FFB27A;
-      --up: #35C486; --down: #FF6F87; --c-pink: #FF8DBB; --c-teal: #4FD3C1; --c-blue: #86B5FF; --k-sup: #35D07F; --k-res: #FF3F66; --k-trend: #3F86F5; --k-chan: #1FE0F5; --k-rev: #AE45FF; --k-con: #D58445; --k-ran: #FF7BE9; --k-bsup: #DDFBEA; --k-bres: #FFA9B8; --k-btrend: #A9B4FF; --k-ob: #86B5FF; --k-gap: #4FD3C1; --k-liq: #FFB169; --k-day: #C3AEFF; --k-tok: #FF8DBB; --k-lon: #86B5FF; --k-ny: #FFB169; --k-poc: #D4FF3A; --on-poc: #171C46;
+      --up: #35C486; --down: #FF6F87; --c-pink: #FF8DBB; --c-teal: #4FD3C1; --c-blue: #86B5FF; --k-sup: #35D07F; --k-res: #FF3F66; --k-trend: #3F86F5; --k-chan: #1FE0F5; --k-rev: #AE45FF; --k-con: #D58445; --k-ran: #FF7BE9; --k-bsup: #DDFBEA; --k-bres: #FFA9B8; --k-btrend: #A9B4FF; --k-ob: #86B5FF; --k-fib: #E9C46A; --k-gap: #4FD3C1; --k-liq: #FFB169; --k-day: #C3AEFF; --k-tok: #FF8DBB; --k-lon: #86B5FF; --k-ny: #FFB169; --k-poc: #D4FF3A; --on-poc: #171C46;
       --dial-a: #3A3080; --dial-b: #6B3D22; --hub: #0D1030;
     }
     body[data-page="dashboard"] { --ink: var(--ink-violet, #6A45DD); }
@@ -351,9 +351,12 @@
     #fx-practice > .btn { width: 100%; } #fx-practice p { margin: 0.5rem 0; } #fx-practice h4 { margin: 0.9rem 0 0.2rem; } .pr-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; } .pr-head .btn { min-height: 34px; padding: 0.1rem 0.8rem; } .pr-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; } .pr-row .btn { flex: 1 1 auto; padding-inline: 0.7rem; } .pr-note { border-left: 5px solid var(--gold); padding-left: 0.7rem; font-weight: 600; } .pr-say { font-weight: 700; } .pr-big { font-size: 1.6rem; font-weight: 800; margin: 0.3rem 0 !important; } #fx-practice ul { margin: 0.3rem 0; padding-left: 1.1rem; font-size: 0.9rem; } #pr-tips li { color: var(--text); }
     .pr-side { display: flex; } .pr-side button { flex: 1; } .pr-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; margin-top: 0.6rem; } .pr-three label, .pr-text { font-size: 0.875rem; font-weight: 600; } .pr-three input, .pr-text input { width: 100%; padding-inline: 0.4rem; } .pr-three label.on input { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink); } .pr-why { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; } .pr-why button { font: inherit; font-size: 0.875rem; font-weight: 600; min-height: 36px; padding: 0.2rem 0.7rem; border: 2px solid var(--line); border-radius: 18px; background: var(--sunk); color: var(--text); cursor: pointer; } .pr-why button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--panel); }
     #fx-practice .pr-list { list-style: none; padding: 0; } .pr-list li { display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.35rem 0; border-bottom: 1px solid var(--line); } .pr-table { width: 100%; margin-top: 0.6rem; font-size: 0.875rem; } .pr-table td, .pr-table th { padding: 0.25rem 0.2rem; }
-    #fx-tabs button { padding-inline: 0.4rem; }
+    #fx-tabs { display: grid; grid-template-columns: repeat(3, 1fr); } #fx-tabs button { padding: 0.35rem 0.3rem; min-height: 38px; }
     @media (max-width: 900px) { .doing .fx-area { height: max(240px, 38dvh); } .doing .fx-markets, .doing #fx-practise, .doing #fx-tabs, .doing .fx-head h3 { display: none; } }
     @media (max-width: 480px) { .fx-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.5rem; } .fx-list label { font-size: 0.8rem; line-height: 1.15; min-height: 36px; flex: 1; } .fx-list [data-help] { flex: none; } }
+    .st-pick { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; } .st-pick select { flex: 1; } .st-list { list-style: none; margin: 0.6rem 0; padding: 0; } .st-list li { display: grid; grid-template-columns: 2.8rem 1fr 4.2rem; align-items: center; gap: 0.5rem; padding: 0.2rem 0; } .st-list em { font-style: normal; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; } .st-bar { position: relative; height: 16px; background: linear-gradient(var(--muted), var(--muted)) center / 1px 100% no-repeat var(--sunk); border-radius: 4px; overflow: hidden; } .st-bar i { position: absolute; top: 2px; bottom: 2px; } .st-bar .up { left: 50%; background: var(--up); } .st-bar .down { right: 50%; background: var(--down); }
+    #fx-news-box { height: 430px; margin: 0.6rem 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; } #fx-news-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+    #fx-strong-say { margin: 0.5rem 0 0.7rem; }
 
     /* Chart desk */
     body[data-page="charts"] .page, body[data-page="trade"] .page { padding-top: 0.75rem; }
@@ -1446,15 +1449,29 @@
           <div class="panel fx-side">
             <div class="fx-head"><h3 id="fx-name"></h3><strong id="fx-price"></strong><span class="fx-state" id="fx-open"></span></div>
             <p class="small" id="fx-shut" hidden>You see the last prices. Forex rests at the weekend and on some holidays.</p>
-            <div class="seg" id="fx-tabs" role="group" aria-label="Parts of this box"><button type="button" data-tab="now">Now</button><button type="button" data-tab="practice">Practice</button><button type="button" data-tab="count">Pip money</button><button type="button" data-tab="lessons">Lessons</button></div>
+            <div class="seg" id="fx-tabs" role="group" aria-label="Parts of this box"><button type="button" data-tab="now">Now</button><button type="button" data-tab="practice">Practice</button><button type="button" data-tab="strength">Strength</button><button type="button" data-tab="news">News</button><button type="button" data-tab="count">Pip money</button><button type="button" data-tab="lessons">Lessons</button></div>
             <div id="fx-now">
-              <dl class="fx-facts"><div><dt id="fx-w1">Moved today</dt><dd id="fx-today">...</dd></div><div><dt>Low and high</dt><dd id="fx-low">...</dd></div><div><dt id="fx-w2">Size of the day so far</dt><dd id="fx-range">...</dd></div><div><dt>Usual size of a day</dt><dd id="fx-usual">...</dd></div><div id="fx-spread-row" hidden><dt>Spread</dt><dd id="fx-spread"></dd></div></dl>
+              <dl class="fx-facts"><div><dt id="fx-w1">Moved today</dt><dd id="fx-today">...</dd></div><div><dt>Low and high</dt><dd id="fx-low">...</dd></div><div><dt id="fx-w2">Size of the day so far</dt><dd id="fx-range">...</dd></div><div><dt>Usual size of a day</dt><dd id="fx-usual">...</dd></div><div><dt id="fx-atr-name">Usual candle (ATR)</dt><dd id="fx-atr">...</dd></div><div id="fx-spread-row" hidden><dt>Spread</dt><dd id="fx-spread"></dd></div></dl>
               <h4>Trading hours, in your time</h4>
               <ul class="fx-cities" id="fx-cities"></ul>
               <p class="small" id="fx-busy"></p>
               <p class="small muted">This page is for learning. It does not trade, and the bots do not trade these markets. The tools show what the price already did. They cannot tell what comes next.</p>
             </div>
             <div id="fx-practice" hidden></div>
+            <div id="fx-strength" hidden>
+              <label class="st-pick">Moved in<select id="fx-span"></select></label>
+              <ul class="st-list" id="fx-strong-list"></ul>
+              <p id="fx-strong-say"></p>
+              <button type="button" class="btn btn-gold" id="fx-strong-go" hidden></button>
+              <p class="small muted">From the live prices of the 7 pairs. Each currency is compared with the average of all 8. It shows what has moved already, and it can turn at any time.</p>
+            </div>
+            <div id="fx-news" hidden>
+              <div class="seg pr-side" role="group" aria-label="Currencies"><button type="button" id="fx-news-pair"></button><button type="button" id="fx-news-all">All 8</button></div>
+              <label class="check"><input type="checkbox" id="fx-news-high" checked> Only the most important news</label>
+              <div id="fx-news-box"></div>
+              <p class="small">Many traders stay out from 30 minutes before big news to 30 minutes after it. Check that the calendar shows your own time.</p>
+              <p class="small muted">Calendar by <a href="https://www.tradingview.com/economic-calendar/" target="_blank" rel="noopener noreferrer">TradingView</a>. If it stays empty, open it there.</p>
+            </div>
             <div id="fx-count" hidden>
               <div class="fx-two"><label>Lots<input type="number" id="fx-lots" value="0.01" min="0.01" step="0.01" inputmode="decimal"></label><label>Pips<input type="number" id="fx-pips" value="20" min="1" step="1" inputmode="decimal"></label></div>
               <dl class="fx-facts"><div><dt>1 pip is worth</dt><dd id="fx-one">...</dd></div><div><dt>You win or lose</dt><dd id="fx-all">...</dd></div></dl>
@@ -1469,8 +1486,8 @@
               <details><summary>5. Leverage</summary><p>Leverage lets a small amount of money open a big trade. It makes wins and losses bigger in the same way. With 1:100, a move of 1% against you loses all the money you put behind the trade.</p></details>
               <details><summary>6. Stop loss first</summary><p>Decide where you are wrong before you enter. Put the stop loss there, for example a little below support. Then choose a size that loses only a small part of your account, such as 1%.</p></details>
               <details><summary>7. Trading hours</summary><p>Prices move most when London and New York are both open. Late at night they move little and the spread can be wider. The Now tab shows the hours in your time.</p></details>
-              <details><summary>8. News</summary><p>Interest rates, jobs and inflation reports can move the price many pips in one second, through your stop loss. Look at an economic calendar each day. Beginners do better by staying out just before and after big news.</p></details>
-              <details><summary>9. How to begin</summary><p>Choose one pair, for example EUR/USD. Start with 4 hours to see the direction, then 1 hour to look for an entry near support or resistance. Write down what you expect, wait, and check if you were right. Do this before you use money.</p><button type="button" class="btn btn-gold fx-begin">Do it in Practice</button></details>
+              <details><summary>8. News</summary><p>Interest rates, jobs and inflation reports can move the price many pips in one second, through your stop loss. Look at the News tab each day. Beginners do better by staying out just before and after big news.</p><button type="button" class="btn btn-line fx-begin" data-tab="news">Open News</button></details>
+              <details><summary>9. How to begin</summary><p>Choose one pair, for example EUR/USD. Start with 4 hours to see the direction, then 1 hour to look for an entry near support or resistance. Write down what you expect, wait, and check if you were right. Do this before you use money.</p><button type="button" class="btn btn-gold fx-begin" data-tab="practice">Do it in Practice</button></details>
             </div>
           </div>
         </div>
@@ -1519,7 +1536,7 @@
             <p>Choose a trade type, a duration and a stake. Each buy button shows about what it pays. The final payout is set when you buy.</p>
             <p><b>Match up to 4 digits</b> buys one Matches trade for each digit. At most one can win. The second button is a single Over trade with the same chance and total cost, so buy whichever pays more. The trades are sent together, but one can land a tick later than another.</p></details>
           <details class="panel"><summary>Forex: learning the major pairs and gold</summary>
-            <p>Choose a pair, then the time of each candle. <b>Tools</b> has 11 drawings, such as BOS, order blocks and liquidity. Tap <b>?</b> beside one to see what it means. <b>Practice</b> takes you through a trade without money, on a past day or with today&#39;s prices, and counts which reasons work for you. Your results stay on this device. Now shows how far the price moved today and when London and New York are open. Pip money shows what a move is worth. Lessons explains the words, one at a time.</p>
+            <p>Choose a pair, then the time of each candle. <b>Tools</b> has 13 drawings, such as BOS, order blocks and liquidity. Tap <b>?</b> beside one to see what it means. <b>Practice</b> takes you through a trade without money, on a past day or with today&#39;s prices, and counts which reasons work for you. Your results stay on this device. <b>Strength</b> shows which currency moved most. <b>News</b> is the calendar of TradingView. Now shows how far the price moved today and when London and New York are open. Pip money shows what a move is worth. Lessons explains the words, one at a time.</p>
             <p>This page does not trade, and no bot trades these markets. Forex prices move with news, so a pattern can fail in one second.</p></details>
           <details class="panel"><summary>Bots: automatic and manual</summary>
             <p>Set it from top to bottom: market, trade type, contract type, stake, take profit, stop loss, recovery, other settings, then the bot. The bot only trades what you chose in steps 1 to 3.</p>
@@ -1603,7 +1620,7 @@
         <p>No strategy or bot on this site guarantees a profit. Only trade with money you can afford to lose.</p>
         <p>Dollar Heist is an independent site built on the Deriv API. It is not owned or run by Deriv. It may earn a commission on trades made here, which can lower your payout.</p>
         <p>Lightweight Charts™. Copyright © 2026 TradingView, Inc.</p></details>
-      <span>Version 63. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
+      <span>Version 64. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
     </div>
   </footer>
 
@@ -10545,8 +10562,8 @@
     const FX = { frxEURUSD: ["EUR/USD", 0.0001, 100000, 5], frxGBPUSD: ["GBP/USD", 0.0001, 100000, 5], frxUSDJPY: ["USD/JPY", 0.01, 100000, 3], frxUSDCHF: ["USD/CHF", 0.0001, 100000, 5], frxAUDUSD: ["AUD/USD", 0.0001, 100000, 5], frxUSDCAD: ["USD/CAD", 0.0001, 100000, 5], frxNZDUSD: ["NZD/USD", 0.0001, 100000, 5], frxXAUUSD: ["Gold", 0.1, 100, 2] };
     const FX_FRAMES = [[60, "1 min"], [300, "5 min"], [900, "15 min"], [1800, "30 min"], [3600, "1 hour"], [14400, "4 hours"], [86400, "1 day"]], FX_POC = [[900, "15 min", [6, 4]], [3600, "1 hour", [12, 5]], [14400, "4 hours", [20, 5]], [86400, "1 day", []]];
     const FX_DAYS = 20, FX_MANY = 1000, FX_CITIES = [["Tokyo", "Asia/Tokyo", 9, 18], ["London", "Europe/London", 8, 17], ["New York", "America/New_York", 8, 17]];
-    const fx = { code: "frxEURUSD", frame: 3600, line: false, on: { bos: true, pd: true, ob: false, sd: false, fvg: false, liq: false, poc: false, days: false, ses: false, lines: false, shapes: false }, replay: null, ws: null, again: 0, asks: new Map(), next: 1, queue: [], sending: 0, info: {}, bars: [], barsFor: "", note: "", chart: null, main: null, drawn: "", kept: { key: "" }, poc: {}, listed: false, fit: false, tab: "now" };
-    Object.keys(FX).forEach((c) => { fx.info[c] = { d: FX[c][3], q: null, t: 0, spread: null, days: [], open: null, off: false }; });
+    const fx = { code: "frxEURUSD", frame: 3600, line: false, on: { bos: true, pd: true, ob: false, sd: false, fvg: false, liq: false, poc: false, days: false, ses: false, lines: false, shapes: false, fib: false, atr: false }, replay: null, span: "day", news: { pair: true, high: true }, atHours: 0, ws: null, again: 0, asks: new Map(), next: 1, queue: [], sending: 0, info: {}, bars: [], barsFor: "", note: "", chart: null, main: null, drawn: "", kept: { key: "" }, poc: {}, listed: false, fit: false, tab: "now" };
+    Object.keys(FX).forEach((c) => { fx.info[c] = { d: FX[c][3], q: null, t: 0, spread: null, days: [], hours: [], open: null, off: false }; });
     try {
       const x = JSON.parse(localStorage.getItem("forex") || "{}");
       if (FX[x.code]) fx.code = x.code;
@@ -10586,6 +10603,8 @@
         Object.keys(FX).forEach((c) => fxAsk({ ticks: c, subscribe: 1 }, "tick", c));
         fxDaily();
         prac.busy.clear(); prac.asked = "";
+        fx.atHours = 0;
+        if (fx.tab === "strength") { fx.atHours = Date.now(); fxHoursAsk(); }
         pracCheck();
       };
       ws.onmessage = (e) => { if (ws === fx.ws) fxGot(JSON.parse(e.data)); };
@@ -10628,6 +10647,7 @@
       if (kind === "list") { if (Array.isArray(msg.active_symbols) && msg.active_symbols.length > 4) fxList(msg.active_symbols); }
       else if (kind === "tick") { if (msg.error && /closed/i.test(msg.error.code + msg.error.message)) { fx.info[a.code].open = false; fxTell(); } }
       else if (kind === "days") { if (!msg.error) { fx.info[a.code].days = fxRead(msg); const last = fx.info[a.code].days.slice(-1)[0]; if (last && fx.info[a.code].q === null) fx.info[a.code].q = last.c; fxTell(); } }
+      else if (kind === "hours") { if (!msg.error) { fx.info[a.code].hours = fxRead(msg); fxStrong(); } }
       else if (kind === "replay") pracGot(a.code, msg.error ? [] : fxRead(msg), msg.error && msg.error.message);
       else if (kind === "prac") pracChecked(a, fxRead(msg), msg.error);
       else if (kind === "poc") { if (!msg.error && !fx.replay && a.code === fx.code) { const C = fxRead(msg), P = C.length >= 10 ? pocOf(C) : null; fx.poc[a.g] = P ? P.price : null; fxRedraw(); } }
@@ -10661,6 +10681,7 @@
       x.q = q; x.t = t;
       if (!x.off && !fx.listed) x.open = true;      // later the list of Deriv decides
       fxAdd(x.days, 86400, t, q);
+      fxAdd(x.hours, 3600, t, q);
       if (code === fx.code && !fx.replay && fx.barsFor === fxKey()) {
         const many = fx.bars.length;
         fxAdd(fx.bars, fx.frame, t, q);
@@ -10788,6 +10809,8 @@
       ["poc", "Volume profile and POC", "The bars show at which prices the market spent the most time in the last 100 candles. The longest bar is the <b>POC</b>. About 70% of the time was between <b>VAH</b> and <b>VAL</b>.</p><p>Forex has no single exchange, so nobody has its full volume. Time is counted here instead.</p><p><b>Use:</b> the price moves slowly where the bars are long and faster where they are short."],
       ["days", "Last day and week", "The highest and lowest price of the last finished day and week. Many traders look at the same lines.</p><p><b>Use:</b> as targets, or as places where the price may turn or be swept."],
       ["ses", "Sessions", "The strips at the bottom show when Tokyo, London and New York work. You see them on candles of 1 hour or shorter.</p><p><b>Use:</b> expect the strongest moves when London and New York are both open."],
+      ["fib", "Fibonacci and OTE", "The present move is measured from its end back to its start. Traders watch 38.2%, 50%, 61.8% and 78.6% as places where the price may turn.</p><p><b>OTE</b> (optimal trade entry) is the zone from 62% to 79%. Targets of 127% and 162% are past the end of the move.</p><p><b>Use:</b> in an up move, wait for the price to come down into the zone, with the stop loss past the start of the move. Often it never comes, or it goes straight through."],
+      ["atr", "ATR (usual candle)", "ATR is the usual size of one candle, from the last 14. Now shows it in pips for the candle time you chose.</p><p>The two dotted lines are 1.5 ATR above and below the price.</p><p><b>Use:</b> a stop loss inside these lines can be reached by normal moves alone. If ATR gets bigger, use a smaller size."],
       ["lines", "Support and resistance", "The support, the resistance and the trend line that the price respected most on this chart. \"Held 4 of 5\" means that it turned there 4 of 5 times.</p><p><b>Use:</b> look for an entry near a line, with the stop loss a little past it."],
       ["shapes", "Chart patterns", "Reversal, continuation and ranging patterns, the same as on your Charts page.</p><p><b>Use:</b> wait until a candle closes outside the pattern. The words above the chart give its target and where it fails."]
     ];
@@ -10805,11 +10828,13 @@
         pd: draw([15, 30, 45, 38, 55, 70, 85, 76, 62, 50, 40, 48], { under: () => box(6, 13, 188, 37, "--down") + box(6, 50, 188, 37, "--up"), over: () => line(6, 50, 194, 50, "--text", true) + say(8, 22, "Premium") + say(140, 82, "Discount") }),
         ob: draw([60, 54, 48, 40, 32, 46, 62, 78, 88, 80, 68, 54, 44, 42, 56, 70], { under: (X, Y) => box(X(3) - 5, Y(42), 200 - X(3), 12, "--k-ob"), over: (X, Y) => say(X(5), Y(22), "Order block: last red candle") }),
         sd: draw([82, 70, 56, 44, 46, 43, 46, 62, 80, 90, 82, 68, 54, 46, 58, 72], { under: (X, Y) => box(X(3) - 5, Y(49), 200 - X(3), 9, "--up"), over: (X, Y) => say(X(5), Y(28), "Demand: small candles, then fast") }),
-        fvg: draw([30, 34, 38, 66, 72, 76, 80, 74, 66, 56, 60, 72], { under: (X, Y) => box(X(1), Y(64), 200 - X(1) - 6, 24, "--k-gap"), over: (X, Y) => say(X(4), Y(28), "Gap: candles 1 and 3 do not meet") }),
+        fvg: draw([30, 34, 38, 66, 72, 76, 80, 74, 66, 56, 60, 72], { under: (X, Y) => box(X(1), Y(64), 200 - X(1) - 6, 24, "--k-gap"), over: (X, Y) => say(X(4), Y(28), "Gap between them") }),
         liq: draw([30, 45, 60, 72, 60, 48, 58, 72, 62, 52, 62, 70, 58, 44, 34], { wick: { 11: [16, 2] }, over: (X, Y) => line(X(2), Y(75), X(11), Y(75), "--k-liq", true) + say(X(2), Y(80), "Equal highs") + say(X(11) - 6, Y(90), "Sweep") }),
         poc: draw([40, 52, 60, 54, 48, 55, 62, 52, 46, 54, 70, 84, 72, 56], { under: () => [6, 12, 18, 30, 52, 70, 58, 40, 20, 10].map((w, i) => '<rect x="' + (196 - w) + '" y="' + (10 + i * 7) + '" width="' + w + '" height="6" fill="var(--k-poc)" opacity="' + (w === 70 ? 0.9 : 0.35) + '"/>').join(""), over: () => line(6, 48, 194, 48, "--k-poc") + say(8, 44, "POC") }),
         days: draw([50, 62, 74, 80, 66, 50, 36, 30, 44, 56, 68, 78, 70, 60], { over: (X, Y) => line(X(2), Y(82), 194, Y(82), "--k-day", true) + line(X(6), Y(28), 194, Y(28), "--k-day", true) + say(X(5), Y(86), "Last day high") + say(X(8), Y(18), "Last day low") + '<path d="M' + (X(7) + 6) + ' 4V100" stroke="var(--line)"/>' }),
         ses: draw([46, 50, 47, 51, 48, 60, 72, 66, 78, 88, 74, 68, 70, 66], { over: () => '<rect x="8" y="88" width="78" height="6" fill="var(--k-tok)"/><rect x="70" y="95" width="82" height="6" fill="var(--k-lon)"/><rect x="112" y="88" width="80" height="6" fill="var(--k-ny)"/>' + say(8, 84, "Tokyo") + say(154, 101, "London") + say(140, 84, "New York") }),
+        fib: draw([12, 24, 38, 32, 50, 66, 80, 90, 82, 70, 56, 40, 34, 48, 62], { under: (X, Y) => box(X(1), Y(41.6), 200 - X(1) - 6, 13.3, "--k-fib"), over: (X, Y) => [[0.382, "38%"], [0.5, "50%"]].map(([p, t]) => line(X(1), Y(90 - 78 * p), 194, Y(90 - 78 * p), "--k-fib") + say(X(1) - 2, Y(90 - 78 * p) - 2, t)).join("") + say(X(3), Y(33), "OTE") }),
+        atr: draw([50, 55, 48, 57, 50, 46, 54, 47, 52, 49, 56, 50], { over: (X, Y) => line(X(5), Y(66), 194, Y(66), "--muted", true) + line(X(5), Y(34), 194, Y(34), "--muted", true) + say(X(5), Y(69), "1.5 ATR up") + say(X(5), Y(25), "1.5 ATR down") }),
         lines: draw([50, 40, 30, 46, 62, 76, 64, 48, 32, 44, 60, 74, 60, 44, 32, 46], { over: (X, Y) => line(6, Y(27), 194, Y(27), "--k-bsup") + line(6, Y(79), 194, Y(79), "--k-bres") + say(8, Y(18), "Support") + say(8, Y(83), "Resistance") }),
         shapes: draw([88, 70, 50, 32, 46, 58, 48, 32, 44, 56, 70, 82, 90], { over: (X, Y) => line(X(3), Y(61), 194, Y(61), "--k-rev", true) + say(X(3) - 10, Y(18), "Double bottom") + say(X(8) - 24, Y(66), "break \u25B2") })
       };
@@ -10932,6 +10957,21 @@
             if (b - m > 34) label("Discount", x1 + 4, b - 18, cssColor("--panel"), cssColor("--up"));
             label("50% " + f(h.mid), x1 + 4, m - 17, cssColor("--panel"), cssColor("--text"));
           }
+        }
+        if (K && fx.on.fib && K.half) {                       // measured from the end of the move back to its start
+          const h = K.half, size = h.high - h.low, at = (p) => h.up ? h.high - size * p : h.low + size * p, x1 = Math.max(0, X(h.i)), color = cssColor("--k-fib"), a = y(at(0.62)), b = y(at(0.79));
+          if (a !== null && b !== null) { g.globalAlpha = 0.2; g.fillStyle = color; g.fillRect(x1, Math.min(a, b), W - x1, Math.abs(b - a)); g.globalAlpha = 1; label("OTE 62-79%", W - 150, (a + b) / 2 - 8, color, cssColor("--panel")); }
+          [[0.382, "38.2%"], [0.5, "50%"], [0.618, "61.8%"], [0.786, "78.6%"], [-0.272, "Target 127%"], [-0.618, "Target 162%"]].forEach(([p, name]) => {
+            const v = y(at(p));
+            if (v === null || v < 0 || v > H) return;
+            g.strokeStyle = color; g.lineWidth = p === 0.618 ? 1.8 : 1.1; g.setLineDash(p < 0 ? [6, 4] : []);
+            g.beginPath(); g.moveTo(x1, v); g.lineTo(W, v); g.stroke(); g.setLineDash([]);
+            label(name + " " + f(at(p)), Math.max(4, x1 - (p === 0.5 || p === 0.786 ? 192 : p < 0 ? 128 : 96)), v - 8, color, cssColor("--panel"));
+          });
+        }
+        if (K && fx.on.atr) {
+          const size = fxAtr(), now = fxNow(), color = cssColor("--muted");
+          if (size) [[1, "\u25B2"], [-1, "\u25BC"]].forEach(([s, sign]) => { const p = now + s * size * 1.5, v = y(p); if (v === null || v < 0 || v > H) return; g.strokeStyle = color; g.lineWidth = 1.6; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(W * 0.55, v); g.lineTo(W, v); g.stroke(); g.setLineDash([]); label("1.5 ATR " + sign + " " + f(p), W * 0.55, s > 0 ? v - 17 : v + 3, color, cssColor("--panel")); });
         }
         if (K && fx.on.sd) near(K.zones, 2).forEach((z) => zone(z, cssColor(z.up ? "--up" : "--down"), (z.up ? "Demand" : "Supply") + (z.touched ? ", used" : "")));
         if (K && fx.on.ob) near(K.blocks, 2).forEach((z) => zone(z, cssColor("--k-ob"), "Order block " + (z.up ? "\u25B2" : "\u25BC") + (z.touched ? ", used" : "")));
@@ -11061,6 +11101,10 @@
       fxSet("fx-range", !day ? "..." : fxPips(code, day.h - day.l) + " pips");
       fxSet("fx-low", !day ? "..." : f(day.l) + " and " + f(day.h));
       fxSet("fx-usual", usual === null ? "..." : fxPips(code, usual) + " pips");
+      const size = fx.bars.length ? fxAtr() : null;
+      fxSet("fx-atr-name", "Usual candle, " + FX_FRAMES.find((z) => z[0] === fx.frame)[1] + " (ATR)");
+      fxSet("fx-atr", size ? fxPips(code, size) + " pips" : "...");
+      fxStrong();
       $("fx-spread-row").hidden = x.spread === null;
       if (x.spread !== null) fxSet("fx-spread", fxPips(code, x.spread) + " pips");
       const cities = FX_CITIES.map((c) => { const y = fxCity(c, now); if (x.open === false) y.open = false; return y; }), busy = cities[1].open && cities[2].open;
@@ -11081,6 +11125,12 @@
       fxSet("fx-all", one === null || !(pips > 0) ? "..." : "$" + (one * pips).toFixed(2));
       fxSet("fx-calc-pip", fx.code === "frxXAUUSD" ? "For gold, 1 pip is counted here as 0.10. Some brokers count 0.01." : "For " + FX[fx.code][0] + ", 1 pip is " + FX[fx.code][1] + ".");
     }
+    function fxTab(name) {
+      fx.tab = name;
+      fxButtons();
+      if (name === "strength" && Date.now() - fx.atHours > 60000 && fx.ws) { fx.atHours = Date.now(); fxHoursAsk(); }
+      fxStrong();
+    }
     function fxButtons() {
       $("fx-frame").value = fx.frame;
       $("fx-line").setAttribute("aria-pressed", fx.line);
@@ -11088,10 +11138,11 @@
       fxSet("fx-tools", "Tools" + (many ? " (" + many + ")" : ""));
       $("fx-list").querySelectorAll("input").forEach((i) => { i.checked = fx.on[i.value]; });
       document.querySelectorAll("#fx-tabs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.tab === fx.tab));
-      ["now", "practice", "count", "lessons"].forEach((t) => { $("fx-" + t).hidden = t !== fx.tab; });
+      ["now", "practice", "strength", "news", "count", "lessons"].forEach((t) => { $("fx-" + t).hidden = t !== fx.tab; });
+      fxNews();
     }
     // ===================== PRACTICE: replay a past day, or follow today's prices, without money =====================
-    const PRAC_WHY = ["Support", "Resistance", "Trend line", "Pattern", "BOS", "CHoCH", "Supply or demand", "Order block", "Fair value gap", "Liquidity sweep", "Premium or discount", "POC", "Last day or week", "Session"];
+    const PRAC_WHY = ["Support", "Resistance", "Trend line", "Pattern", "BOS", "CHoCH", "Supply or demand", "Order block", "Fair value gap", "Liquidity sweep", "Premium or discount", "Fibonacci or OTE", "POC", "Last day or week", "Session"];
     const PRAC_MOST = 500, PRAC_LIVE = 5, PRAC_WAIT = { replay: 48, live: 7200 };          // candles until an entry that is not reached is dropped
     const prac = { list: [], step: 0, d: null, field: "sl", play: 0, pool: {}, asked: "", busy: new Set(), said: "", sure: false };
     try { const x = JSON.parse(localStorage.getItem("forex-practice") || "[]"); if (Array.isArray(x)) prac.list = x.filter((r) => r && FX[r.code] && Array.isArray(r.why) && [r.entry, r.sl, r.tp].every(Number.isFinite)); } catch (e) { /* none yet */ }
@@ -11237,7 +11288,7 @@
       if (win < risk) out.push("You risk more than you can win.");
       if (d.dir && d.dir !== d.side) out.push("This is against the direction you chose.");
       if (S && S.key) {
-        const usual = averageRange(fx.bars.slice(-51)), H = S.smc && S.smc.half;
+        const usual = fxAtr() || 0, H = S.smc && S.smc.half;
         if (risk < usual) out.push("The stop loss is closer than one usual candle of 1 hour (" + fxPips(d.code, usual) + " pips). Normal moves can reach it.");
         if (H && e >= H.low && e <= H.high && (e - H.mid) * d.side > 0) out.push(d.side > 0 ? "You buy in premium, the expensive half." : "You sell in discount, the cheap half.");
       }
@@ -11281,8 +11332,8 @@
       else if (k === 2) html = head("Entry") + "<p>This is the 1 hour chart. Tap a box, then tap the price on the chart.</p>" +
           '<div class="seg pr-side" role="group" aria-label="Buy or sell"><button type="button" data-side="1" aria-pressed="' + (d.side > 0) + '">\u25B2 Buy</button><button type="button" data-side="-1" aria-pressed="' + (d.side < 0) + '">\u25BC Sell</button></div>' +
           '<div class="pr-three">' + [["entry", "Entry"], ["sl", "Stop loss"], ["tp", "Target"]].map(([id, t]) => '<label class="' + (prac.field === id ? "on" : "") + '">' + t + '<input type="number" id="pr-' + id + '" data-field="' + id + '" step="any" inputmode="decimal" value="' + (d[id] === null ? "" : f(d[id])) + '"></label>').join("") + "</div>" +
-          '<p id="pr-line" class="pr-say"></p><ul id="pr-tips"></ul><div class="pr-row"><button type="button" class="btn btn-gold" id="pr-go" data-do="why">Next</button></div><p class="small muted">Leave Entry empty to enter now. Put the stop loss where your idea is wrong.</p>';
-      else if (k === 3) html = head("Reason") + "<p>Why do you take it? Choose one or more.</p>" + '<div class="pr-why">' + PRAC_WHY.map((w) => '<button type="button" data-why="' + w + '" aria-pressed="' + d.why.includes(w) + '">' + w + "</button>").join("") + "</div>" +
+          '<p id="pr-line" class="pr-say"></p><ul id="pr-tips"></ul><div class="pr-row"><button type="button" class="btn btn-gold" id="pr-go" data-do="why">Next</button><button type="button" class="btn btn-line" data-do="atr">Stop at 1.5 ATR</button></div><p class="small muted">Leave Entry empty to enter now. Put the stop loss where your idea is wrong.</p>';
+      else if (k === 3) html = head("Reason") + "<p>Why do you take it? Choose one or more." + (d.kind === "live" ? " Look at the News tab first." : "") + "</p>" + '<div class="pr-why">' + PRAC_WHY.map((w) => '<button type="button" data-why="' + w + '" aria-pressed="' + d.why.includes(w) + '">' + w + "</button>").join("") + "</div>" +
           '<label class="pr-text">What do you expect?<input type="text" id="pr-text" maxlength="140" placeholder="You can leave this empty" value="' + pracEsc(d.note) + '"></label><div class="pr-row"><button type="button" class="btn btn-line" data-do="back">Back</button><button type="button" class="btn btn-gold" data-do="start"' + (d.why.length ? "" : " disabled") + ">" + (d.kind === "live" ? "Follow it" : "Start") + "</button></div>";
       else if (k === 4) html = head("Wait") + '<p id="pr-line" class="pr-say"></p><div class="pr-row"><button type="button" class="btn btn-gold" data-do="n1">Next candle</button><button type="button" class="btn btn-line" data-do="n10">+10</button><button type="button" class="btn btn-line" id="pr-play" data-do="play">' + (prac.play ? "Pause" : "Play") + '</button><button type="button" class="btn btn-line" data-do="end">Result</button></div>';
       else {
@@ -11351,6 +11402,7 @@
         pracFrame(3600); pracDraw();
       }
       else if (b.dataset.side) { d.side = Number(b.dataset.side); pracDraw(); fxRedraw(); }
+      else if (act === "atr") { const size = fx.frame === 3600 ? fxAtr() : null, e = d.entry === null ? fxNow() : d.entry; if (size) { pracPut("sl", e - d.side * size * 1.5); if (d.tp === null) prac.field = "tp"; pracDraw(); fxRedraw(); } }
       else if (act === "why") { if (!pracBad(d)) { prac.step = 3; pracDraw(); } }
       else if (b.dataset.why) { const w = b.dataset.why; d.why = d.why.includes(w) ? d.why.filter((x) => x !== w) : d.why.concat(w); b.setAttribute("aria-pressed", d.why.includes(w)); $("fx-practice").querySelector('[data-do="start"]').disabled = !d.why.length; }
       else if (act === "back") { prac.step = 2; pracDraw(); }
@@ -11362,6 +11414,67 @@
     }
     // The lines of the plan on the chart: the one you make now, or those you follow on this market.
     const pracShown = () => prac.step >= 2 && prac.d && prac.d.code === fx.code ? [prac.d] : fx.replay ? [] : pracOpen().filter((r) => r.code === fx.code);
+
+    // ===================== CURRENCY STRENGTH: which currency moved most, from the 7 pairs =====================
+    // Each currency is measured against the dollar, then against the average of all 8. It shows what has moved, not what will.
+    const FX_MONEY = ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "CAD", "NZD"], FX_SPANS = [["hours", "Last 4 hours"], ["day", "Today"], ["week", "Last 5 days"]];
+    const fxTwo = (code) => code === "frxXAUUSD" ? ["XAU", "USD"] : [code.slice(3, 6), code.slice(6)];
+    function fxStrength(span) {
+      const raw = { USD: 0 }, moves = {};
+      let newest = 0;
+      const from = (x) => { const L = span === "hours" ? x.hours : x.days, many = span === "hours" ? 4 : span === "day" ? 1 : 5; return L.length >= many ? L[L.length - many] : null; };
+      Object.keys(FX).forEach((c) => { const a = c === "frxXAUUSD" ? null : from(fx.info[c]); if (a) newest = Math.max(newest, a.t); });
+      Object.keys(FX).forEach((c) => {
+        if (c === "frxXAUUSD") return;
+        const x = fx.info[c], a = from(x), [one, two] = fxTwo(c);
+        if (!a || x.q === null || x.off || newest - a.t > (span === "hours" ? 3 * 3600 : 3 * 86400)) return;        // too old to compare with the others
+        moves[c] = Math.log(x.q / a.o) * 100;
+        raw[two === "USD" ? one : two] = two === "USD" ? moves[c] : -moves[c];
+      });
+      const names = Object.keys(raw), mean = names.reduce((s, n) => s + raw[n], 0) / names.length;
+      return { list: names.length < 4 ? [] : names.map((n) => [n, raw[n] - mean]).sort((a, b) => b[1] - a[1]), moves: moves };
+    }
+    function fxHoursAsk() { Object.keys(FX).forEach((c) => { if (c !== "frxXAUUSD") fxAsk({ ticks_history: c, end: "latest", count: 12, style: "candles", granularity: 3600 }, "hours", c); }); }
+    function fxStrong() {
+      if (fx.tab !== "strength" || $("fx-strength").hidden) return;
+      const S = fxStrength(fx.span), L = S.list, most = L.length ? Math.max(...L.map((x) => Math.abs(x[1])), 0.01) : 1;
+      const html = L.length ? L.map(([n, v]) => '<li><b>' + n + '</b><span class="st-bar"><i class="' + (v >= 0 ? "up" : "down") + '" style="width:' + (Math.abs(v) / most * 50).toFixed(1) + '%"></i></span><em class="' + (v >= 0 ? "pos" : "neg") + '">' + (v >= 0 ? "+" : "") + v.toFixed(2) + "%</em></li>").join("") : "<li>Loading...</li>";
+      if ($("fx-strong-list").innerHTML !== html) $("fx-strong-list").innerHTML = html;
+      let say = "", code = "";
+      if (L.length) {
+        const a = L[0][0], b = L[L.length - 1][0], pair = Object.keys(FX).find((c) => c !== "frxXAUUSD" && fxTwo(c).includes(a) && fxTwo(c).includes(b));
+        code = pair || Object.keys(S.moves).sort((x, y) => Math.abs(S.moves[y]) - Math.abs(S.moves[x]))[0];
+        say = a + " is the strongest and " + b + " the weakest." + (pair ? " " : " No pair here has both. Of the pairs here, the one that moved most is ") + FX[code][0] + (pair ? " has both: it moved " : ": ") + (S.moves[code] >= 0 ? "\u25B2 +" : "\u25BC ") + S.moves[code].toFixed(2) + "%.";
+      }
+      fxSet("fx-strong-say", say);
+      const go = $("fx-strong-go");
+      go.hidden = !code || code === fx.code || !!prac.step;
+      if (code) { go.dataset.code = code; if (go.textContent !== "Open " + FX[code][0]) go.textContent = "Open " + FX[code][0]; }
+    }
+
+    // ===================== NEWS: the free calendar of TradingView, in its own frame =====================
+    // The frame is another site: it cannot read anything of this page. It loads only when the News tab is opened.
+    const FX_NEWS = "https://www.tradingview-widget.com/embed-widget/events/?locale=en#";
+    function fxNews() {
+      if (fx.tab !== "news" || !fxShown()) return;
+      const both = fxTwo(fx.code).filter((x) => x !== "XAU"), dark = document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+      const src = FX_NEWS + encodeURIComponent(JSON.stringify({ colorTheme: dark ? "dark" : "light", isTransparent: false, width: "100%", height: "100%", importanceFilter: fx.news.high ? "1" : "0,1", currencyFilter: (fx.news.pair ? both : FX_MONEY).join(",") }));
+      const old = $("fx-news-box").firstElementChild;
+      fxSet("fx-news-pair", "Only " + both.join(" and "));
+      $("fx-news-pair").setAttribute("aria-pressed", fx.news.pair); $("fx-news-all").setAttribute("aria-pressed", !fx.news.pair);
+      if (old && old.dataset.src === src) return;
+      const f = document.createElement("iframe");
+      f.title = "Economic calendar of TradingView";
+      f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
+      f.dataset.src = f.src = src;
+      $("fx-news-box").replaceChildren(f);
+    }
+
+    // The usual size of a candle: ATR of 14 finished candles.
+    function fxAtr() {
+      const S = fxStudy();
+      return S.C && S.C.length > 20 ? calcAtr(S.C.slice(-300), 14).pop() : null;
+    }
 
     (function setUpForex() {
       $("fx-markets").innerHTML = Object.keys(FX).map((c) => '<button type="button" data-fx="' + c + '"><b>' + FX[c][0] + "</b><span>...</span><em></em></button>").join("");
@@ -11382,14 +11495,21 @@
       };
       $("fx-help").onclick = (e) => { if (e.target === $("fx-help")) $("fx-help").close(); };
       $("fx-tools").onclick = () => { const open = $("fx-list").hidden; $("fx-list").hidden = !open; $("fx-tools").setAttribute("aria-expanded", open); };
-      $("fx-practise").onclick = () => { fx.tab = "practice"; fxButtons(); if (innerWidth <= 900) $("fx-tabs").scrollIntoView({ block: "center" }); };
-      $("fx-lessons").addEventListener("click", (e) => { if (e.target.closest(".fx-begin")) { fx.tab = "practice"; fxButtons(); } });
+      $("fx-practise").onclick = () => { fxTab("practice"); if (innerWidth <= 900) $("fx-tabs").scrollIntoView({ block: "center" }); };
+      $("fx-lessons").addEventListener("click", (e) => { const b = e.target.closest(".fx-begin"); if (b) fxTab(b.dataset.tab); });
       const plan = $("fx-practice");
       plan.onclick = pracClick;
       plan.addEventListener("focusin", (e) => { const k = e.target.dataset && e.target.dataset.field; if (!k) return; prac.field = k; plan.querySelectorAll(".pr-three label").forEach((l) => l.classList.toggle("on", l.contains(e.target))); });
       plan.oninput = (e) => { if (e.target.id === "pr-text") prac.d.note = e.target.value; else if (e.target.dataset.field) { pracPut(e.target.dataset.field, Number(e.target.value)); pracLine(); fxRedraw(); } };
       pracDraw();
-      $("fx-tabs").onclick = (e) => { const b = e.target.closest("button"); if (b) { fx.tab = b.dataset.tab; fxButtons(); } };
+      $("fx-tabs").onclick = (e) => { const b = e.target.closest("button"); if (b) fxTab(b.dataset.tab); };
+      FX_SPANS.forEach(([v, name]) => $("fx-span").add(new Option(name, v)));
+      $("fx-span").value = fx.span;
+      $("fx-span").onchange = (e) => { fx.span = e.target.value; fxStrong(); };
+      $("fx-strong-go").onclick = (e) => { const b = $("fx-markets").querySelector('[data-fx="' + e.target.dataset.code + '"]'); if (b && !b.disabled) b.click(); fxStrong(); };
+      $("fx-news-pair").onclick = () => { fx.news.pair = true; fxNews(); };
+      $("fx-news-all").onclick = () => { fx.news.pair = false; fxNews(); };
+      $("fx-news-high").onchange = (e) => { fx.news.high = e.target.checked; fxNews(); };
       $("fx-lots").oninput = $("fx-pips").oninput = fxCount;
       setInterval(() => { if (fx.ws && fx.ws.readyState === 1) fx.ws.send(JSON.stringify({ ping: 1 })); }, 30000);
       // Every minute: is it open? A market that has just opened gets its prices again.
