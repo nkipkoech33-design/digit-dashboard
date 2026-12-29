@@ -15,14 +15,14 @@
       --even: #6A45DD; --odd: #D9660B; --win: #087A4F; --loss: #C22745; --info: #1F5FC9;
       --gold: #FFC43D; --on-gold: #171C46;
       --violet: #6A45DD; --teal: #0B7A6B; --pink: #C2286A; --blue: #1F62D0;
-      --up: #0E8F5F; --down: #D63352; --c-pink: #C2286A; --c-teal: #0B7A6B; --c-blue: #1F62D0; --k-sup: #0E9F4F; --k-res: #E8143F; --k-trend: #1650CC; --k-chan: #04809F; --k-rev: #7A0CF5; --k-con: #96570F; --k-ran: #E822CC; --k-bsup: #074A23; --k-bres: #680427; --k-btrend: #0A1F5C; --k-poc: #F26A00; --on-poc: #171C46;
+      --up: #0E8F5F; --down: #D63352; --c-pink: #C2286A; --c-teal: #0B7A6B; --c-blue: #1F62D0; --k-sup: #0E9F4F; --k-res: #E8143F; --k-trend: #1650CC; --k-chan: #04809F; --k-rev: #7A0CF5; --k-con: #96570F; --k-ran: #E822CC; --k-bsup: #074A23; --k-bres: #680427; --k-btrend: #0A1F5C; --k-ob: #1F62D0; --k-gap: #0B7A6B; --k-liq: #A84700; --k-day: #6A45DD; --k-tok: #C2286A; --k-lon: #1F62D0; --k-ny: #A84700; --k-poc: #F26A00; --on-poc: #171C46;
       --ink: var(--violet); --dial-a: #E6DFFC; --dial-b: #FFE3CC; --hub: #171C46;
     }
     [data-theme="dark"] {
       --bg: #12163A; --panel: #1E2452; --sunk: #171C46; --line: #353D77; --text: #F2F4FF; --muted: #AEB6E2;
       --even: #8F74F5; --odd: #D9772B; --win: #4CD69B; --loss: #FF8A9E; --info: #86B5FF;
       --ink-violet: #B5A2FF; --ink-teal: #4FD3C1; --ink-pink: #FF8DBB; --ink-blue: #86B5FF; --ink-orange: #FFB27A;
-      --up: #35C486; --down: #FF6F87; --c-pink: #FF8DBB; --c-teal: #4FD3C1; --c-blue: #86B5FF; --k-sup: #35D07F; --k-res: #FF3F66; --k-trend: #3F86F5; --k-chan: #1FE0F5; --k-rev: #AE45FF; --k-con: #D58445; --k-ran: #FF7BE9; --k-bsup: #DDFBEA; --k-bres: #FFA9B8; --k-btrend: #A9B4FF; --k-poc: #D4FF3A; --on-poc: #171C46;
+      --up: #35C486; --down: #FF6F87; --c-pink: #FF8DBB; --c-teal: #4FD3C1; --c-blue: #86B5FF; --k-sup: #35D07F; --k-res: #FF3F66; --k-trend: #3F86F5; --k-chan: #1FE0F5; --k-rev: #AE45FF; --k-con: #D58445; --k-ran: #FF7BE9; --k-bsup: #DDFBEA; --k-bres: #FFA9B8; --k-btrend: #A9B4FF; --k-ob: #86B5FF; --k-gap: #4FD3C1; --k-liq: #FFB169; --k-day: #C3AEFF; --k-tok: #FF8DBB; --k-lon: #86B5FF; --k-ny: #FFB169; --k-poc: #D4FF3A; --on-poc: #171C46;
       --dial-a: #3A3080; --dial-b: #6B3D22; --hub: #0D1030;
     }
     body[data-page="dashboard"] { --ink: var(--ink-violet, #6A45DD); }
@@ -346,6 +346,14 @@
     .lap .page[data-page="forex"]:not([hidden]) .fx-grid { height: 100%; grid-template-rows: minmax(0, 1fr); } .lap .fx-area { min-height: 0; } .lap .fx-side { overflow-y: auto; }
     @media (max-width: 900px) { .fx-grid { grid-template-columns: minmax(0, 1fr); } .fx-area { flex: none; height: max(300px, calc(100dvh - 330px)); min-height: 0; } }
     @media (max-width: 480px) { .fx-tools { flex-wrap: nowrap; gap: 0.25rem; } .fx-tools .btn, .fx-tools select { padding: 0.3rem 0.28rem; font-size: 0.8rem; flex: 1 1 auto; } .fx-tools select { flex: 1 0 78px; min-width: 0; } }
+    #fx-tools { min-width: 6.6rem; } .fx-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 1rem; padding: 0.4rem 0 0.1rem; flex: none; } .fx-list[hidden] { display: none; } .fx-list div { display: flex; align-items: center; } .fx-list label { display: flex; align-items: center; gap: 0.35rem; min-height: 34px; font-size: 0.875rem; cursor: pointer; } .fx-list input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); } .fx-list [data-help] { font: inherit; font-weight: 700; font-size: 0.8rem; width: 24px; height: 24px; margin-left: 0.35rem; border-radius: 50%; border: 1.5px solid var(--muted); background: none; color: var(--text); cursor: pointer; padding: 0; } .fx-list .btn { min-height: 32px; padding: 0.1rem 0.7rem; font-size: 0.875rem; }
+    #fx-help { margin: auto; border: 0; border-radius: 12px; background: var(--panel); color: var(--text); padding: 1.25rem; width: min(460px, 92vw); } #fx-help::backdrop { background: #0009; } #fx-help h2 { margin: 0 0 0.6rem; } #fx-help p { margin: 0 0 0.7rem; line-height: 1.5; } #fx-help svg { width: 100%; background: var(--sunk); border-radius: 8px; margin-bottom: 0.7rem; } #fx-help text { font: 700 8px Hanken Grotesk, sans-serif; fill: var(--text); }
+    #fx-practice > .btn { width: 100%; } #fx-practice p { margin: 0.5rem 0; } #fx-practice h4 { margin: 0.9rem 0 0.2rem; } .pr-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; } .pr-head .btn { min-height: 34px; padding: 0.1rem 0.8rem; } .pr-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; } .pr-row .btn { flex: 1 1 auto; padding-inline: 0.7rem; } .pr-note { border-left: 5px solid var(--gold); padding-left: 0.7rem; font-weight: 600; } .pr-say { font-weight: 700; } .pr-big { font-size: 1.6rem; font-weight: 800; margin: 0.3rem 0 !important; } #fx-practice ul { margin: 0.3rem 0; padding-left: 1.1rem; font-size: 0.9rem; } #pr-tips li { color: var(--text); }
+    .pr-side { display: flex; } .pr-side button { flex: 1; } .pr-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; margin-top: 0.6rem; } .pr-three label, .pr-text { font-size: 0.875rem; font-weight: 600; } .pr-three input, .pr-text input { width: 100%; padding-inline: 0.4rem; } .pr-three label.on input { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink); } .pr-why { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; } .pr-why button { font: inherit; font-size: 0.875rem; font-weight: 600; min-height: 36px; padding: 0.2rem 0.7rem; border: 2px solid var(--line); border-radius: 18px; background: var(--sunk); color: var(--text); cursor: pointer; } .pr-why button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+    #fx-practice .pr-list { list-style: none; padding: 0; } .pr-list li { display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.35rem 0; border-bottom: 1px solid var(--line); } .pr-table { width: 100%; margin-top: 0.6rem; font-size: 0.875rem; } .pr-table td, .pr-table th { padding: 0.25rem 0.2rem; }
+    #fx-tabs button { padding-inline: 0.4rem; }
+    @media (max-width: 900px) { .doing .fx-area { height: max(240px, 38dvh); } .doing .fx-markets, .doing #fx-practise, .doing #fx-tabs, .doing .fx-head h3 { display: none; } }
+    @media (max-width: 480px) { .fx-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.5rem; } .fx-list label { font-size: 0.8rem; line-height: 1.15; min-height: 36px; flex: 1; } .fx-list [data-help] { flex: none; } }
 
     /* Chart desk */
     body[data-page="charts"] .page, body[data-page="trade"] .page { padding-top: 0.75rem; }
@@ -1430,21 +1438,23 @@
         <div class="fx-grid">
           <div class="panel fx-box">
             <div class="fx-markets" id="fx-markets" role="group" aria-label="Choose a forex market"></div>
-            <div class="fx-tools"><select id="fx-frame" aria-label="Time of each candle"></select><button type="button" class="btn btn-line" id="fx-line" aria-pressed="false">Line</button><button type="button" class="btn btn-line" id="fx-lines" aria-pressed="true" title="Support, resistance and trend line">Levels</button><button type="button" class="btn btn-line" id="fx-shapes" aria-pressed="true" title="Reversal, continuation and ranging patterns">Patterns</button><button type="button" class="btn btn-line" id="fx-poc" aria-pressed="false" title="Point of control: the price where the market spent the most time">POC</button></div>
+            <div class="fx-tools"><select id="fx-frame" aria-label="Time of each candle"></select><button type="button" class="btn btn-line" id="fx-line" aria-pressed="false">Line</button><button type="button" class="btn btn-line" id="fx-tools" aria-expanded="false" aria-controls="fx-list">Tools</button><button type="button" class="btn btn-gold" id="fx-practise">Practice</button></div>
+            <div class="fx-list" id="fx-list" hidden></div>
             <p id="fx-say"><b></b> <span></span></p>
             <div class="fx-area"><div id="fx-chart"></div><p id="fx-note" role="status" hidden></p></div>
           </div>
           <div class="panel fx-side">
             <div class="fx-head"><h3 id="fx-name"></h3><strong id="fx-price"></strong><span class="fx-state" id="fx-open"></span></div>
             <p class="small" id="fx-shut" hidden>You see the last prices. Forex rests at the weekend and on some holidays.</p>
-            <div class="seg" id="fx-tabs" role="group" aria-label="Parts of this box"><button type="button" data-tab="now">Now</button><button type="button" data-tab="count">Pip money</button><button type="button" data-tab="lessons">Lessons</button></div>
+            <div class="seg" id="fx-tabs" role="group" aria-label="Parts of this box"><button type="button" data-tab="now">Now</button><button type="button" data-tab="practice">Practice</button><button type="button" data-tab="count">Pip money</button><button type="button" data-tab="lessons">Lessons</button></div>
             <div id="fx-now">
               <dl class="fx-facts"><div><dt id="fx-w1">Moved today</dt><dd id="fx-today">...</dd></div><div><dt>Low and high</dt><dd id="fx-low">...</dd></div><div><dt id="fx-w2">Size of the day so far</dt><dd id="fx-range">...</dd></div><div><dt>Usual size of a day</dt><dd id="fx-usual">...</dd></div><div id="fx-spread-row" hidden><dt>Spread</dt><dd id="fx-spread"></dd></div></dl>
               <h4>Trading hours, in your time</h4>
               <ul class="fx-cities" id="fx-cities"></ul>
               <p class="small" id="fx-busy"></p>
-              <p class="small muted">This page is for learning. It does not trade, and the bots do not trade these markets.</p>
+              <p class="small muted">This page is for learning. It does not trade, and the bots do not trade these markets. The tools show what the price already did. They cannot tell what comes next.</p>
             </div>
+            <div id="fx-practice" hidden></div>
             <div id="fx-count" hidden>
               <div class="fx-two"><label>Lots<input type="number" id="fx-lots" value="0.01" min="0.01" step="0.01" inputmode="decimal"></label><label>Pips<input type="number" id="fx-pips" value="20" min="1" step="1" inputmode="decimal"></label></div>
               <dl class="fx-facts"><div><dt>1 pip is worth</dt><dd id="fx-one">...</dd></div><div><dt>You win or lose</dt><dd id="fx-all">...</dd></div></dl>
@@ -1460,7 +1470,7 @@
               <details><summary>6. Stop loss first</summary><p>Decide where you are wrong before you enter. Put the stop loss there, for example a little below support. Then choose a size that loses only a small part of your account, such as 1%.</p></details>
               <details><summary>7. Trading hours</summary><p>Prices move most when London and New York are both open. Late at night they move little and the spread can be wider. The Now tab shows the hours in your time.</p></details>
               <details><summary>8. News</summary><p>Interest rates, jobs and inflation reports can move the price many pips in one second, through your stop loss. Look at an economic calendar each day. Beginners do better by staying out just before and after big news.</p></details>
-              <details><summary>9. How to begin</summary><p>Choose one pair, for example EUR/USD. Start with 4 hours to see the direction, then 1 hour to look for an entry near support or resistance. Write down what you expect, wait, and check if you were right. Do this before you use money.</p></details>
+              <details><summary>9. How to begin</summary><p>Choose one pair, for example EUR/USD. Start with 4 hours to see the direction, then 1 hour to look for an entry near support or resistance. Write down what you expect, wait, and check if you were right. Do this before you use money.</p><button type="button" class="btn btn-gold fx-begin">Do it in Practice</button></details>
             </div>
           </div>
         </div>
@@ -1509,7 +1519,7 @@
             <p>Choose a trade type, a duration and a stake. Each buy button shows about what it pays. The final payout is set when you buy.</p>
             <p><b>Match up to 4 digits</b> buys one Matches trade for each digit. At most one can win. The second button is a single Over trade with the same chance and total cost, so buy whichever pays more. The trades are sent together, but one can land a tick later than another.</p></details>
           <details class="panel"><summary>Forex: learning the major pairs and gold</summary>
-            <p>Choose a pair, then the time of each candle. Lines, Patterns and POC work like on Charts. Now shows how far the price moved today and when London and New York are open. Pip money shows what a move is worth. Lessons explains the words, one at a time.</p>
+            <p>Choose a pair, then the time of each candle. <b>Tools</b> has 11 drawings, such as BOS, order blocks and liquidity. Tap <b>?</b> beside one to see what it means. <b>Practice</b> takes you through a trade without money, on a past day or with today&#39;s prices, and counts which reasons work for you. Your results stay on this device. Now shows how far the price moved today and when London and New York are open. Pip money shows what a move is worth. Lessons explains the words, one at a time.</p>
             <p>This page does not trade, and no bot trades these markets. Forex prices move with news, so a pattern can fail in one second.</p></details>
           <details class="panel"><summary>Bots: automatic and manual</summary>
             <p>Set it from top to bottom: market, trade type, contract type, stake, take profit, stop loss, recovery, other settings, then the bot. The bot only trades what you chose in steps 1 to 3.</p>
@@ -1586,13 +1596,14 @@
     <a class="btn btn-line" id="community-channel" target="_blank" rel="noopener noreferrer" hidden>Follow the updates channel</a>
     <p class="community-safe"><b>Stay safe.</b> Never share your password, codes or tokens. Admins never message you first or ask for money. Nobody can promise you a profit.</p>
     <form method="dialog"><button class="btn btn-line">Close</button></form></dialog>
+  <dialog id="fx-help" aria-labelledby="fx-help-title"><h2 id="fx-help-title"></h2><div id="fx-help-body"></div><form method="dialog"><button class="btn btn-line">Close</button></form></dialog>
   <footer>
     <div class="wrap foot">
       <details><summary><strong>Trading is risky.</strong> You can lose all the money you stake. 18 or older only. <u>More</u></summary>
         <p>No strategy or bot on this site guarantees a profit. Only trade with money you can afford to lose.</p>
         <p>Dollar Heist is an independent site built on the Deriv API. It is not owned or run by Deriv. It may earn a commission on trades made here, which can lower your payout.</p>
         <p>Lightweight Charts™. Copyright © 2026 TradingView, Inc.</p></details>
-      <span>Version 62. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
+      <span>Version 63. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
     </div>
   </footer>
 
@@ -10534,19 +10545,21 @@
     const FX = { frxEURUSD: ["EUR/USD", 0.0001, 100000, 5], frxGBPUSD: ["GBP/USD", 0.0001, 100000, 5], frxUSDJPY: ["USD/JPY", 0.01, 100000, 3], frxUSDCHF: ["USD/CHF", 0.0001, 100000, 5], frxAUDUSD: ["AUD/USD", 0.0001, 100000, 5], frxUSDCAD: ["USD/CAD", 0.0001, 100000, 5], frxNZDUSD: ["NZD/USD", 0.0001, 100000, 5], frxXAUUSD: ["Gold", 0.1, 100, 2] };
     const FX_FRAMES = [[60, "1 min"], [300, "5 min"], [900, "15 min"], [1800, "30 min"], [3600, "1 hour"], [14400, "4 hours"], [86400, "1 day"]], FX_POC = [[900, "15 min", [6, 4]], [3600, "1 hour", [12, 5]], [14400, "4 hours", [20, 5]], [86400, "1 day", []]];
     const FX_DAYS = 20, FX_MANY = 1000, FX_CITIES = [["Tokyo", "Asia/Tokyo", 9, 18], ["London", "Europe/London", 8, 17], ["New York", "America/New_York", 8, 17]];
-    const fx = { code: "frxEURUSD", frame: 3600, line: false, on: { lines: true, shapes: true, poc: false }, ws: null, again: 0, asks: new Map(), next: 1, queue: [], sending: 0, info: {}, bars: [], barsFor: "", note: "", chart: null, main: null, drawn: "", kept: { key: "" }, poc: {}, listed: false, fit: false, tab: "now" };
+    const fx = { code: "frxEURUSD", frame: 3600, line: false, on: { bos: true, pd: true, ob: false, sd: false, fvg: false, liq: false, poc: false, days: false, ses: false, lines: false, shapes: false }, replay: null, ws: null, again: 0, asks: new Map(), next: 1, queue: [], sending: 0, info: {}, bars: [], barsFor: "", note: "", chart: null, main: null, drawn: "", kept: { key: "" }, poc: {}, listed: false, fit: false, tab: "now" };
     Object.keys(FX).forEach((c) => { fx.info[c] = { d: FX[c][3], q: null, t: 0, spread: null, days: [], open: null, off: false }; });
     try {
       const x = JSON.parse(localStorage.getItem("forex") || "{}");
       if (FX[x.code]) fx.code = x.code;
       if (FX_FRAMES.some((f) => f[0] === x.frame)) fx.frame = x.frame;
       fx.line = x.line === true;
-      Object.keys(fx.on).forEach((k) => { if (x.on && typeof x.on[k] === "boolean") fx.on[k] = x.on[k]; });
+      Object.keys(fx.on).forEach((k) => { if (x.on && typeof x.on.bos === "boolean" && typeof x.on[k] === "boolean") fx.on[k] = x.on[k]; });
     } catch (e) { /* the starting choices */ }
-    const fxSave = () => { try { localStorage.setItem("forex", JSON.stringify({ code: fx.code, frame: fx.frame, line: fx.line, on: fx.on })); } catch (e) { /* not saved */ } };
-    const fxKey = () => fx.code + "/" + fx.frame, fxShown = () => loggedIn && page === "forex", fxTime = (t) => fx.frame === 86400 ? t : localTime(t);
+    const fxSave = () => { try { if (!prac.step) localStorage.setItem("forex", JSON.stringify({ code: fx.code, frame: fx.frame, line: fx.line, on: fx.on })); } catch (e) { /* not saved */ } };
+    const fxKey = () => fx.code + "/" + fx.frame + (fx.replay ? "/replay" : ""), fxShown = () => loggedIn && page === "forex", fxTime = (t) => fx.frame === 86400 ? t : localTime(t);
     const fxPips = (code, v) => { const p = v / FX[code][1]; return Math.abs(p) < 10 ? p.toFixed(1) : String(Math.round(p)); };
     const fxSet = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; };
+
+    const fxNow = () => fx.replay ? fx.replay.C[fx.replay.i].c : fx.info[fx.code].q;
 
     // ---------- The connection: open only while this page is open ----------
     function fxPage() {
@@ -10555,6 +10568,7 @@
       fxDraw(true);
     }
     function fxClose() {
+      pracStop();
       clearTimeout(fx.again);
       const old = fx.ws;
       fx.ws = null; fx.queue = []; fx.asks.clear(); fx.barsFor = ""; fx.bars = []; fx.poc = {};
@@ -10571,6 +10585,8 @@
         fxCandles();
         Object.keys(FX).forEach((c) => fxAsk({ ticks: c, subscribe: 1 }, "tick", c));
         fxDaily();
+        prac.busy.clear(); prac.asked = "";
+        pracCheck();
       };
       ws.onmessage = (e) => { if (ws === fx.ws) fxGot(JSON.parse(e.data)); };
       ws.onclose = () => {
@@ -10594,13 +10610,14 @@
     }
     function fxDaily() { Object.keys(FX).forEach((c) => fxAsk({ ticks_history: c, end: "latest", count: FX_DAYS, style: "candles", granularity: 86400 }, "days", c)); }
     function fxCandles() {
+      if (fx.replay) { fx.note = ""; fx.poc = {}; fx.bars = pracBars(); fx.barsFor = fxKey(); fxDraw(true); return; }
       fx.barsFor = ""; fx.bars = []; fx.poc = {};
       fx.note = "Loading the candles...";
       fxAsk({ ticks_history: fx.code, end: "latest", count: FX_MANY, style: "candles", granularity: fx.frame }, "bars", fx.code, fx.frame);
       fxPocAsk();
     }
     function fxPocAsk() {
-      if (fx.on.poc) FX_POC.forEach(([g]) => fxAsk({ ticks_history: fx.code, end: "latest", count: 50, style: "candles", granularity: g }, "poc", fx.code, g));
+      if (fx.on.poc && !fx.replay) FX_POC.forEach(([g]) => fxAsk({ ticks_history: fx.code, end: "latest", count: 50, style: "candles", granularity: g }, "poc", fx.code, g));
     }
     const fxRead = (msg) => (msg.candles || []).map((c) => ({ t: Number(c.epoch), o: Number(c.open), h: Number(c.high), l: Number(c.low), c: Number(c.close) })).filter((c) => c.h >= c.l && c.l > 0);
     function fxGot(msg) {
@@ -10611,8 +10628,10 @@
       if (kind === "list") { if (Array.isArray(msg.active_symbols) && msg.active_symbols.length > 4) fxList(msg.active_symbols); }
       else if (kind === "tick") { if (msg.error && /closed/i.test(msg.error.code + msg.error.message)) { fx.info[a.code].open = false; fxTell(); } }
       else if (kind === "days") { if (!msg.error) { fx.info[a.code].days = fxRead(msg); const last = fx.info[a.code].days.slice(-1)[0]; if (last && fx.info[a.code].q === null) fx.info[a.code].q = last.c; fxTell(); } }
-      else if (kind === "poc") { if (!msg.error && a.code === fx.code) { const C = fxRead(msg), P = C.length >= 10 ? pocOf(C) : null; fx.poc[a.g] = P ? P.price : null; fxRedraw(); } }
-      else if (kind === "bars" && a.code === fx.code && a.g === fx.frame) {
+      else if (kind === "replay") pracGot(a.code, msg.error ? [] : fxRead(msg), msg.error && msg.error.message);
+      else if (kind === "prac") pracChecked(a, fxRead(msg), msg.error);
+      else if (kind === "poc") { if (!msg.error && !fx.replay && a.code === fx.code) { const C = fxRead(msg), P = C.length >= 10 ? pocOf(C) : null; fx.poc[a.g] = P ? P.price : null; fxRedraw(); } }
+      else if (kind === "bars" && !fx.replay && a.code === fx.code && a.g === fx.frame) {
         const C = fxRead(msg);
         if (msg.error || !C.length) { fx.note = msg.error ? "Deriv says: " + msg.error.message : "Deriv sent no candles for this market."; fxTell(); return; }
         fx.bars = C; fx.barsFor = fxKey(); fx.note = "";
@@ -10642,7 +10661,7 @@
       x.q = q; x.t = t;
       if (!x.off && !fx.listed) x.open = true;      // later the list of Deriv decides
       fxAdd(x.days, 86400, t, q);
-      if (code === fx.code && fx.barsFor === fxKey()) {
+      if (code === fx.code && !fx.replay && fx.barsFor === fxKey()) {
         const many = fx.bars.length;
         fxAdd(fx.bars, fx.frame, t, q);
         if (fx.main && fx.drawn === fx.barsFor) fx.main.update(fxPoint(fx.bars[fx.bars.length - 1]));
@@ -10659,22 +10678,167 @@
     let fxWait = 0;
     function fxSoon() { if (!fxWait) fxWait = setTimeout(() => { fxWait = 0; if (fxShown()) { fxTell(); fxRedraw(); } }, 250); }
 
+    // ===================== FOREX TOOLS: what the price has already done =====================
+    // C: finished candles. Nothing here looks ahead: what is known at a candle never changes later.
+    const SMC_SIDE = 3;            // a high or low counts when 3 candles on each side are lower or higher
+    function smcRead(C) {
+      const n = C.length, out = { events: [], blocks: [], zones: [], gaps: [], pools: [], half: null, trend: 0, highs: [], lows: [] }, sum = [0];
+      if (n < 20) return out;
+      for (let i = 1; i < n; i++) sum[i] = sum[i - 1] + Math.max(C[i].h, C[i - 1].c) - Math.min(C[i].l, C[i - 1].c);
+      const usual = (i) => { const a = Math.max(0, i - 50); return (sum[i] - sum[a]) / Math.max(1, i - a) || 1e-9; };       // the average candle
+      const turn = (p, top) => { for (let j = p - SMC_SIDE; j <= p + SMC_SIDE; j++) { if (j === p) continue; const d = top ? C[p].h - C[j].h : C[j].l - C[p].l; if (d < 0 || (d === 0 && j < p)) return false; } return true; };
+      let high = null, low = null;
+      for (let i = SMC_SIDE * 2; i < n; i++) {
+        const p = i - SMC_SIDE;
+        if (turn(p, true)) out.highs.push(high = { i: p, p: C[p].h });
+        if (turn(p, false)) out.lows.push(low = { i: p, p: C[p].l });
+        // Structure: a close past the last high or low. With the trend: BOS. Against it: CHoCH.
+        [[high, 1], [low, -1]].forEach(([t, s]) => {
+          if (!t || t.broken || (C[i].c - t.p) * s <= 0) return;
+          t.broken = true;
+          let leg = t.i;
+          for (let j = t.i; j <= i; j++) if (s > 0 ? C[j].l < C[leg].l : C[j].h > C[leg].h) leg = j;
+          out.events.push({ i: i, from: t.i, price: t.p, up: s > 0, type: out.trend === -s ? "CHoCH" : "BOS", leg: leg });
+          out.trend = s;
+          for (let j = leg; j >= Math.max(0, leg - 4); j--) {        // the last opposite candle before the move
+            if ((C[j].c - C[j].o) * s >= 0) continue;
+            if ((C[i].c - (s > 0 ? C[j].h : C[j].l)) * s >= usual(j) && !out.blocks.some((b) => b.i === j && b.up === s > 0)) out.blocks.push({ i: j, born: i, up: s > 0, low: C[j].l, high: C[j].h });
+            break;
+          }
+        });
+      }
+      // Supply and demand: 1 to 4 small candles, then the price leaves by 1.5 usual candles within 3 candles.
+      for (let e = 10; e < n - 1; e++) {
+        const r = usual(e);
+        for (let len = 4; len > 0; len--) {
+          const base = C.slice(e - len + 1, e + 1), lo = Math.min(...base.map((c) => c.l)), hi = Math.max(...base.map((c) => c.h));
+          if (hi - lo > r * 1.5 || base.some((c) => Math.abs(c.c - c.o) > r * 0.5)) continue;
+          let found = 0;
+          for (let x = e + 1; x <= Math.min(n - 1, e + 3) && !found; x++) { if (C[x].c - hi >= r * 1.5) found = x; else if (lo - C[x].c >= r * 1.5) found = -x; }
+          if (found && !out.zones.some((z) => z.born === Math.abs(found) || z.end >= e - len + 1)) out.zones.push({ i: e - len + 1, end: e, born: Math.abs(found), up: found > 0, low: lo, high: hi });
+          break;
+        }
+      }
+      // A zone or block ends when a candle closes past its far side.
+      [out.blocks, out.zones].forEach((list) => list.forEach((z) => {
+        for (let i = z.born + 1; i < n; i++) {
+          if (!z.touched && (z.up ? C[i].l <= z.high : C[i].h >= z.low)) z.touched = i;
+          if (z.up ? C[i].c < z.low : C[i].c > z.high) { z.dead = i; break; }
+        }
+      }));
+      // Fair value gaps: the first and third candle do not meet. The price fills them by coming back.
+      for (let i = 2; i < n; i++) {
+        const up = C[i].l > C[i - 2].h, down = C[i].h < C[i - 2].l, x = { i: i - 1, born: i, up: up, low: up ? C[i - 2].h : C[i].h, high: up ? C[i].l : C[i - 2].l };
+        if (!(up || down) || x.high - x.low < usual(i) * 0.25) continue;
+        for (let j = i + 1; j < n && !x.dead; j++) { if (up) x.high = Math.min(x.high, C[j].l); else x.low = Math.max(x.low, C[j].h); if (x.high <= x.low) x.dead = j; }
+        out.gaps.push(x);
+      }
+      // Liquidity: two or more highs (or lows) at about the same price, with nothing past them in between.
+      [[out.highs, 1], [out.lows, -1]].forEach(([list, s]) => {
+        const made = [];
+        list.forEach((b, k) => {
+          const near = usual(b.i) * 0.2, old = made.find((g) => Math.abs(g.p - b.p) <= near && !past(g, b.i));
+          if (old) { old.count++; old.last = b.i; old.p = s > 0 ? Math.max(old.p, b.p) : Math.min(old.p, b.p); return; }
+          for (let a = k - 1; a >= Math.max(0, k - 6); a--) {
+            const q = list[a], g = { up: s > 0, p: s > 0 ? Math.max(q.p, b.p) : Math.min(q.p, b.p), from: q.i, last: b.i, count: 2 };
+            if (Math.abs(q.p - b.p) > near || b.i - q.i < 5) continue;
+            let clear = true;
+            for (let i = q.i + 1; i < b.i && clear; i++) if ((s > 0 ? C[i].h - g.p : g.p - C[i].l) > 0) clear = false;
+            if (clear) { made.push(g); break; }
+          }
+        });
+        function past(g, end) { for (let i = g.last + 1; i <= end; i++) if ((s > 0 ? C[i].h - g.p : g.p - C[i].l) > 0) return true; return false; }
+        made.forEach((g) => { for (let i = g.last + 1; i < n; i++) if ((s > 0 ? C[i].h - g.p : g.p - C[i].l) > 0) { g.taken = i; g.sweep = (C[i].c - g.p) * s < 0; break; } });
+        out.pools.push(...made);
+      });
+      // Premium and discount: the halves of the move that made the last break.
+      const last = out.events[out.events.length - 1];
+      if (last) {
+        let end = last.leg;
+        for (let i = last.leg; i < n; i++) if (last.up ? C[i].h > C[end].h : C[i].l < C[end].l) end = i;
+        const lo = last.up ? C[last.leg].l : C[end].l, hi = last.up ? C[end].h : C[last.leg].h;
+        if (hi - lo > usual(n - 1) * 2) out.half = { i: last.leg, low: lo, high: hi, mid: (lo + hi) / 2, up: last.up };
+      }
+      return out;
+    }
+    // Small candles made into bigger ones.
+    function fxGroup(C, g) {
+      const out = [];
+      C.forEach((c) => { const t = Math.floor(c.t / g) * g, last = out[out.length - 1]; if (last && last.t === t) { last.h = Math.max(last.h, c.h); last.l = Math.min(last.l, c.l); last.c = c.c; } else out.push({ t: t, o: c.o, h: c.h, l: c.l, c: c.c }); });
+      return out;
+    }
+    // The high and low of the last finished day and week. days: the last one is still going on.
+    function fxBefore(days) {
+      const work = days.filter((d) => { const w = new Date(d.t * 1000).getUTCDay(); return w > 0 && w < 6; }), now = days[days.length - 1], out = [];
+      if (!now) return out;
+      const week = (t) => Math.floor((t / 86400 + 3) / 7), day = work.filter((d) => d.t < now.t).pop(), old = work.filter((d) => week(d.t) < week(now.t)), part = old.filter((d) => week(d.t) === week(old[old.length - 1].t));
+      if (day) out.push(["Last day high", day.h], ["Last day low", day.l]);
+      if (part.length > 2) out.push(["Last week high", Math.max(...part.map((d) => d.h))], ["Last week low", Math.min(...part.map((d) => d.l))]);
+      return out;
+    }
+
+    // [key, name, button for its picture, text]. The pictures are drawn from a few closing prices.
+    const FX_TOOLS = [
+      ["bos", "BOS and CHoCH", "<b>BOS</b> (break of structure): a candle closes past the last high or low, <b>with</b> the trend. The trend goes on.</p><p><b>CHoCH</b> (change of character): the first close past a high or low <b>against</b> the trend. It can be the start of a turn, or only a rest.</p><p><b>Use:</b> look for buys while the breaks are \u25B2 and for sells while they are \u25BC."],
+      ["pd", "Premium and discount", "The present move is cut in two halves. The upper half is <b>premium</b> (expensive), the lower half is <b>discount</b> (cheap). The line in the middle is the 50% level.</p><p><b>Use:</b> many traders buy only in discount when the trend is up, and sell only in premium when it is down. That puts the stop loss closer."],
+      ["ob", "Order blocks", "The last candle against the move, just before a strong move that broke structure. The idea is that big buyers or sellers were busy there.</p><p><b>Use:</b> wait for the price to come back to the box and see if it turns. The box is removed when a candle closes past it."],
+      ["sd", "Supply and demand", "A few small candles, then the price leaves fast. If it left up, the box is <b>demand</b>. If it left down, it is <b>supply</b>.</p><p><b>Use:</b> the first return is watched most. \"Used\" means that the price has already been back once."],
+      ["fvg", "Fair value gaps", "A candle moves so fast that the candle before it and the candle after it do not meet. The space between them is the gap.</p><p><b>Use:</b> the price often comes back into a gap, but not always and not soon. The box gets smaller as it is filled."],
+      ["liq", "Liquidity", "Two or more highs, or lows, at about the same price. Many stop losses may wait just past them.</p><p>A <b>sweep</b> is a candle that goes past the line and closes back. <b>Use:</b> do not put your stop loss exactly there. A sweep can come before a turn."],
+      ["poc", "Volume profile and POC", "The bars show at which prices the market spent the most time in the last 100 candles. The longest bar is the <b>POC</b>. About 70% of the time was between <b>VAH</b> and <b>VAL</b>.</p><p>Forex has no single exchange, so nobody has its full volume. Time is counted here instead.</p><p><b>Use:</b> the price moves slowly where the bars are long and faster where they are short."],
+      ["days", "Last day and week", "The highest and lowest price of the last finished day and week. Many traders look at the same lines.</p><p><b>Use:</b> as targets, or as places where the price may turn or be swept."],
+      ["ses", "Sessions", "The strips at the bottom show when Tokyo, London and New York work. You see them on candles of 1 hour or shorter.</p><p><b>Use:</b> expect the strongest moves when London and New York are both open."],
+      ["lines", "Support and resistance", "The support, the resistance and the trend line that the price respected most on this chart. \"Held 4 of 5\" means that it turned there 4 of 5 times.</p><p><b>Use:</b> look for an entry near a line, with the stop loss a little past it."],
+      ["shapes", "Chart patterns", "Reversal, continuation and ranging patterns, the same as on your Charts page.</p><p><b>Use:</b> wait until a candle closes outside the pattern. The words above the chart give its target and where it fails."]
+    ];
+    const FX_PICS = (() => {
+      const draw = (P, more) => {
+        const X = (i) => 14 + i * (172 / (P.length - 2)), Y = (p) => 100 - p;
+        let s = more.under ? more.under(X, Y) : "";
+        for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], up = b >= a, wick = more.wick && more.wick[i] ? more.wick[i] : [2, 2], x = X(i - 1), color = "var(--" + (up ? "up" : "down") + ")"; s += '<path d="M' + x + " " + Y(Math.max(a, b) + wick[0]) + "V" + Y(Math.min(a, b) - wick[1]) + '" stroke="' + color + '"/><rect x="' + (x - 3) + '" y="' + Y(Math.max(a, b)) + '" width="6" height="' + Math.max(1.5, Math.abs(a - b)) + '" fill="' + color + '"/>'; }
+        return '<svg viewBox="0 0 200 104" role="img" aria-label="Example">' + s + (more.over ? more.over(X, Y) : "") + "</svg>";
+      };
+      const box = (x, y, w, h, c) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="var(' + c + ')" opacity="0.28"/>', line = (x1, y1, x2, y2, c, dash) => '<path d="M' + x1 + " " + y1 + "L" + x2 + " " + y2 + '" stroke="var(' + c + ')" stroke-width="1.6"' + (dash ? ' stroke-dasharray="4 3"' : "") + "/>", say = (x, y, t) => '<text x="' + x + '" y="' + y + '">' + t + "</text>";
+      const trend = [20, 34, 46, 40, 32, 44, 60, 72, 64, 56, 66, 78, 70, 54, 44, 50];
+      return {
+        bos: draw(trend, { over: (X, Y) => line(X(1), Y(48), X(5), Y(48), "--up") + say(X(1) - 2, Y(51), "BOS \u25B2") + line(X(8), Y(54), X(13), Y(54), "--down") + say(X(8), Y(44), "CHoCH \u25BC") }),
+        pd: draw([15, 30, 45, 38, 55, 70, 85, 76, 62, 50, 40, 48], { under: () => box(6, 13, 188, 37, "--down") + box(6, 50, 188, 37, "--up"), over: () => line(6, 50, 194, 50, "--text", true) + say(8, 22, "Premium") + say(140, 82, "Discount") }),
+        ob: draw([60, 54, 48, 40, 32, 46, 62, 78, 88, 80, 68, 54, 44, 42, 56, 70], { under: (X, Y) => box(X(3) - 5, Y(42), 200 - X(3), 12, "--k-ob"), over: (X, Y) => say(X(5), Y(22), "Order block: last red candle") }),
+        sd: draw([82, 70, 56, 44, 46, 43, 46, 62, 80, 90, 82, 68, 54, 46, 58, 72], { under: (X, Y) => box(X(3) - 5, Y(49), 200 - X(3), 9, "--up"), over: (X, Y) => say(X(5), Y(28), "Demand: small candles, then fast") }),
+        fvg: draw([30, 34, 38, 66, 72, 76, 80, 74, 66, 56, 60, 72], { under: (X, Y) => box(X(1), Y(64), 200 - X(1) - 6, 24, "--k-gap"), over: (X, Y) => say(X(4), Y(28), "Gap: candles 1 and 3 do not meet") }),
+        liq: draw([30, 45, 60, 72, 60, 48, 58, 72, 62, 52, 62, 70, 58, 44, 34], { wick: { 11: [16, 2] }, over: (X, Y) => line(X(2), Y(75), X(11), Y(75), "--k-liq", true) + say(X(2), Y(80), "Equal highs") + say(X(11) - 6, Y(90), "Sweep") }),
+        poc: draw([40, 52, 60, 54, 48, 55, 62, 52, 46, 54, 70, 84, 72, 56], { under: () => [6, 12, 18, 30, 52, 70, 58, 40, 20, 10].map((w, i) => '<rect x="' + (196 - w) + '" y="' + (10 + i * 7) + '" width="' + w + '" height="6" fill="var(--k-poc)" opacity="' + (w === 70 ? 0.9 : 0.35) + '"/>').join(""), over: () => line(6, 48, 194, 48, "--k-poc") + say(8, 44, "POC") }),
+        days: draw([50, 62, 74, 80, 66, 50, 36, 30, 44, 56, 68, 78, 70, 60], { over: (X, Y) => line(X(2), Y(82), 194, Y(82), "--k-day", true) + line(X(6), Y(28), 194, Y(28), "--k-day", true) + say(X(5), Y(86), "Last day high") + say(X(8), Y(18), "Last day low") + '<path d="M' + (X(7) + 6) + ' 4V100" stroke="var(--line)"/>' }),
+        ses: draw([46, 50, 47, 51, 48, 60, 72, 66, 78, 88, 74, 68, 70, 66], { over: () => '<rect x="8" y="88" width="78" height="6" fill="var(--k-tok)"/><rect x="70" y="95" width="82" height="6" fill="var(--k-lon)"/><rect x="112" y="88" width="80" height="6" fill="var(--k-ny)"/>' + say(8, 84, "Tokyo") + say(154, 101, "London") + say(140, 84, "New York") }),
+        lines: draw([50, 40, 30, 46, 62, 76, 64, 48, 32, 44, 60, 74, 60, 44, 32, 46], { over: (X, Y) => line(6, Y(27), 194, Y(27), "--k-bsup") + line(6, Y(79), 194, Y(79), "--k-bres") + say(8, Y(18), "Support") + say(8, Y(83), "Resistance") }),
+        shapes: draw([88, 70, 50, 32, 46, 58, 48, 32, 44, 56, 70, 82, 90], { over: (X, Y) => line(X(3), Y(61), 194, Y(61), "--k-rev", true) + say(X(3) - 10, Y(18), "Double bottom") + say(X(8) - 24, Y(66), "break \u25B2") })
+      };
+    })();
+
     // ---------- What the candles say: only finished ones are read, once for each new candle ----------
     function fxStudy() {
       const B = fx.bars, key = fxKey() + "/" + B.length + "/" + (B.length ? B[B.length - 1].t : 0);
-      if (fx.barsFor !== fxKey() || B.length < 3) return { key: "", support: null, resistance: null, trend: null, done: [], open: [] };
+      if (fx.barsFor !== fxKey() || B.length < 3) return { key: "", support: null, resistance: null, trend: null, done: [], open: [], smc: null };
       if (fx.kept.key === key) return fx.kept;
-      const C = B.slice(0, -1), last = C[C.length - 1].c, L = frameLines(C.slice(-500), fx.frame, 1), top = (list) => list.sort((a, b) => b.score - a.score)[0] || null;
+      const C = fx.replay && fx.frame === 3600 ? B : B.slice(0, -1), last = C[C.length - 1].c, L = frameLines(C.slice(-500), fx.frame, 1), top = (list) => list.sort((a, b) => b.score - a.score)[0] || null;
       const F = C.length >= 42 ? findShapes(C, 0) : { done: [], open: [] }, pin = (p) => Object.assign(pinPattern(p, C), shapeGoal(p, C));
       const done = F.done.map((p) => { const g = pin(p); return Object.assign(g, shapeEnd(p, C, g.goal, g.wrong), { broke: C[p.i].c }); });
       const open = F.open.map((p) => { const [low, high] = p.at(C.length); return Object.assign(pin(p), { forming: true, from: p.from, floor: low, roof: high }); }).filter((p, i, all) => shapeKind(p.key) !== "ran" || !p.side || !all.some((q) => q.key === p.key && !q.side && q.t1 === p.t1)).sort((a, b) => b.from - a.from);
-      fx.kept = { key: key, support: top(L.levels.filter((l) => l.price <= last)), resistance: top(L.levels.filter((l) => l.price > last)), trend: top(L.trends), done: done, open: open };
+      fx.kept = { key: key, support: top(L.levels.filter((l) => l.price <= last)), resistance: top(L.levels.filter((l) => l.price > last)), trend: top(L.trends), done: done, open: open, smc: smcRead(C), C: C };
       return fx.kept;
     }
     function fxMain(S) { return S.done.filter((p) => p.state === "on").pop() || S.open[0] || null; }
     function fxSay() {
       const S = fxStudy(), f = (v) => v.toFixed(fx.info[fx.code].d), box = $("fx-say");
       let head = "", text = "", color = "var(--text)";
+      if (S.smc && (fx.on.bos || fx.on.pd)) {
+        const M = S.smc, e = M.events[M.events.length - 1], q = fx.bars[fx.bars.length - 1].c, ago = e ? S.C.length - 1 - e.i : 0;
+        head = !e ? "No structure yet." : "Structure " + (M.trend > 0 ? "up \u25B2." : "down \u25BC.");
+        color = !e ? color : M.trend > 0 ? "var(--up)" : "var(--down)";
+        if (e && fx.on.bos) text = e.type + (e.up ? " above " : " below ") + f(e.price) + (ago ? ", " + ago + " candle" + (ago > 1 ? "s" : "") + " ago." : ", just now.");
+        if (M.half && fx.on.pd) text += (text ? " " : "") + "Price in " + (q > M.half.high ? "premium, above the move" : q < M.half.low ? "discount, below the move" : q > M.half.mid ? "premium" : "discount") + ".";
+      }
+      const before = [head, text, color];
       if (fx.on.shapes && S.key) {
         const p = fxMain(S);
         if (!p) { head = "No clear pattern now."; text = "Waiting is also a choice."; }
@@ -10686,6 +10850,7 @@
           if (same.n) text += " Patterns like this reached the target " + same.hit + " of " + same.n + " times on this chart (luck: " + same.luck + "%).";
         }
       }
+      if (before[0] && fx.on.shapes) { text = before[1] + " " + head + " " + text; head = before[0]; color = before[2]; }
       box.style.setProperty("--kind", color);
       if (box.children[0].textContent !== head) box.children[0].textContent = head;
       if (box.children[1].textContent !== text) box.children[1].textContent = text;
@@ -10700,7 +10865,7 @@
       fxTell();
       const LW = window.LightweightCharts;
       if (!LW) return;
-      if (!fx.chart) fx.chart = LW.createChart($("fx-chart"), { autoSize: true });
+      if (!fx.chart) { fx.chart = LW.createChart($("fx-chart"), { autoSize: true }); fx.chart.subscribeClick(pracTap); }
       const line = cssColor("--line"), d = fx.info[fx.code].d;
       fx.chart.applyOptions({ layout: { background: { type: "solid", color: cssColor("--panel") }, textColor: cssColor("--muted"), fontFamily: "Hanken Grotesk, sans-serif", fontSize: 12, attributionLogo: true }, grid: { vertLines: { color: line }, horzLines: { color: line } }, rightPriceScale: { borderColor: line }, timeScale: { borderColor: line, timeVisible: fx.frame < 86400, secondsVisible: false, rightOffset: 4 } });
       if (fx.main) { fx.chart.removeSeries(fx.main); fx.main = null; }
@@ -10735,6 +10900,55 @@
         };
         g.save();
         g.font = "700 11px Hanken Grotesk, sans-serif";
+        const K = S.smc, X = (i) => time.logicalToCoordinate(i), q = B[B.length - 1].c, near = (list, many) => [true, false].flatMap((up) => list.filter((z) => z.up === up && !z.dead).sort((a, b) => Math.abs((a.low + a.high) / 2 - q) - Math.abs((b.low + b.high) / 2 - q)).slice(0, many));
+        const zone = (z, color, text) => {
+          const x1 = X(z.i), a = y(z.high), b = y(z.low);
+          if ([x1, a, b].includes(null) || b < 0 || a > H) return;
+          const left = Math.max(0, x1), tall = Math.max(2, b - a);
+          g.fillStyle = color; g.globalAlpha = 0.2; g.fillRect(left, a, W - left, tall);
+          g.globalAlpha = 0.8; g.strokeStyle = color; g.lineWidth = 1; g.strokeRect(left, a, W - left + 2, tall); g.globalAlpha = 1;
+          label(text, Math.max(left + 4, W - 130), tall > 17 ? (a + b) / 2 - 8 : z.up ? b + 2 : a - 17, color, cssColor("--panel"));
+        };
+        if (K && fx.on.ses && fx.frame <= 3600) {
+          const seen = time.getVisibleLogicalRange(), i0 = seen ? Math.max(0, Math.floor(seen.from)) : 0, i1 = seen ? Math.min(B.length - 1, Math.ceil(seen.to)) : B.length - 1, step = Math.max(1, X(1) - X(0));
+          FX_CITIES.forEach((city, k) => {
+            g.fillStyle = cssColor(["--k-tok", "--k-lon", "--k-ny"][k]);
+            let start = null, wide = [0, 0];
+            for (let i = i0; i <= i1 + 1; i++) {
+              const on = i <= i1 && fxInCity(k, B[i].t);
+              if (on && start === null) start = i;
+              if (!on && start !== null) { const a = X(start) - step / 2, w = X(i - 1) + step / 2 - a; g.globalAlpha = 0.85; g.fillRect(a, H - 18 + k * 6, w, 5); if (w > wide[1]) wide = [a, w]; start = null; }
+            }
+            g.globalAlpha = 1;
+            if (wide[1] > 20) label(city[0], Math.max(50, wide[0]), H - 36, g.fillStyle, cssColor("--panel"));
+          });
+        }
+        if (K && fx.on.pd && K.half) {
+          const h = K.half, x1 = Math.max(0, X(h.i)), a = y(h.high), m = y(h.mid), b = y(h.low);
+          if (![a, m, b].includes(null)) {
+            g.globalAlpha = 0.09; g.fillStyle = cssColor("--down"); g.fillRect(x1, a, W - x1, m - a); g.fillStyle = cssColor("--up"); g.fillRect(x1, m, W - x1, b - m);
+            g.globalAlpha = 1; g.strokeStyle = cssColor("--muted"); g.lineWidth = 1.3; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(x1, m); g.lineTo(W, m); g.stroke(); g.setLineDash([]);
+            if (m - a > 34) label("Premium", x1 + 4, a + 3, cssColor("--panel"), cssColor("--down"));
+            if (b - m > 34) label("Discount", x1 + 4, b - 18, cssColor("--panel"), cssColor("--up"));
+            label("50% " + f(h.mid), x1 + 4, m - 17, cssColor("--panel"), cssColor("--text"));
+          }
+        }
+        if (K && fx.on.sd) near(K.zones, 2).forEach((z) => zone(z, cssColor(z.up ? "--up" : "--down"), (z.up ? "Demand" : "Supply") + (z.touched ? ", used" : "")));
+        if (K && fx.on.ob) near(K.blocks, 2).forEach((z) => zone(z, cssColor("--k-ob"), "Order block " + (z.up ? "\u25B2" : "\u25BC") + (z.touched ? ", used" : "")));
+        if (K && fx.on.fvg) near(K.gaps, 2).forEach((z) => zone(z, cssColor("--k-gap"), "Gap " + (z.up ? "\u25B2" : "\u25BC")));
+        if (K && fx.on.liq) {
+          const color = cssColor("--k-liq"), draw = (z, end, text) => { const a = X(z.from), at = y(z.p); if (a === null || at === null || at < 0 || at > H || end < 0) return; g.strokeStyle = color; g.lineWidth = 1.8; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(Math.max(0, a), at); g.lineTo(end, at); g.stroke(); g.setLineDash([]); label(text, Math.max(4, a), z.up ? at - 17 : at + 3, color, cssColor("--panel")); };
+          [true, false].forEach((up) => K.pools.filter((z) => z.up === up && !z.taken).sort((a, b) => Math.abs(a.p - q) - Math.abs(b.p - q)).slice(0, 2).forEach((z) => draw(z, W, "Equal " + (up ? "highs" : "lows") + " (" + z.count + ")")));
+          K.pools.filter((z) => z.sweep && z.taken > S.C.length - 41).slice(-3).forEach((z) => draw(z, X(z.taken), "Sweep of the " + (z.up ? "highs" : "lows")));
+        }
+        if (K && fx.on.days) fxBefore(fx.replay ? fxGroup(fx.replay.C.slice(Math.max(0, fx.replay.i - 480), fx.replay.i + 1), 86400) : fx.info[fx.code].days).forEach(([name, v]) => { const at = y(v), color = cssColor("--k-day"); if (at === null || at < 0 || at > H) return; g.strokeStyle = color; g.lineWidth = 1.5; g.setLineDash([9, 4]); g.beginPath(); g.moveTo(0, at); g.lineTo(W, at); g.stroke(); g.setLineDash([]); label(name + " " + f(v), W * 0.45, at - 17, color, cssColor("--panel")); });
+        if (K && fx.on.bos) K.events.slice(-14).forEach((e) => {
+          const x1 = X(e.from), x2 = X(e.i), at = y(e.price), color = cssColor(e.up ? "--up" : "--down");
+          if ([x1, x2, at].includes(null) || x2 < 0 || x1 > W || at < 0 || at > H) return;
+          g.strokeStyle = color; g.lineWidth = e.type === "CHoCH" ? 2.2 : 1.6; if (e.type === "CHoCH") g.setLineDash([5, 3]);
+          g.beginPath(); g.moveTo(x1, at); g.lineTo(x2, at); g.stroke(); g.setLineDash([]);
+          label(e.type + (e.up ? " \u25B2" : " \u25BC"), (x1 + x2) / 2 - 22, e.up ? at - 17 : at + 3, color, cssColor("--panel"));
+        });
         if (fx.on.poc) {
           const C = B.slice(-100), P = pocOf(C), color = cssColor("--k-poc");
           if (P) {
@@ -10743,6 +10957,9 @@
             P.time.forEach((v, i) => { const a = y(P.low + (i + 1) * P.step), b = y(P.low + i * P.step); if (!v || a === null || b === null) return; g.globalAlpha = i === P.best ? 0.85 : i >= P.from && i <= P.to ? 0.32 : 0.14; g.fillRect(W - v / P.most * wide, a, v / P.most * wide, Math.max(1, b - a - (b - a > 3 ? 1 : 0))); });
             g.globalAlpha = 1; g.strokeStyle = color; g.lineWidth = 2.5;
             g.beginPath(); g.moveTo(left, yp); g.lineTo(W, yp); g.stroke();
+            g.lineWidth = 1.2; g.setLineDash([3, 4]);
+            [[P.vah, "VAH "], [P.val, "VAL "]].forEach(([v, name]) => { const at = y(v); if (at === null) return; g.beginPath(); g.moveTo(left, at); g.lineTo(W, at); g.stroke(); if (Math.abs(at - yp) > 18) label(name + f(v), W - wide - 95, at - 17, cssColor("--panel"), cssColor("--text")); });
+            g.setLineDash([]);
             label("POC " + f(P.price), W - wide - 95, yp - 17, color, cssColor("--on-poc"));
           }
           let up = 0, down = 0;
@@ -10784,6 +11001,12 @@
             label(p !== main && p.state === "on" ? patternName(p) + (p.side ? " \u25BC" : " \u25B2") : patternLabel(p), (x1 + x2) / 2 - 50, p.side ? y(p.high) - 19 : y(p.low) + 5, color, cssColor("--panel"));
           });
         }
+        pracShown().forEach((d) => {                          // your practice plan
+          const e = d.fill || (d.entry === null ? fxNow() : d.entry), s = d.side, ys = [d.tp, e, d.sl].map((v) => v === null || v === undefined ? null : y(v)), start = Math.max(0, x(d.at) || 0);
+          [[0, "--up"], [2, "--down"]].forEach(([k, c]) => { if (ys[k] === null || ys[1] === null) return; g.globalAlpha = 0.16; g.fillStyle = cssColor(c); g.fillRect(start, Math.min(ys[k], ys[1]), W - start, Math.abs(ys[k] - ys[1])); });
+          g.globalAlpha = 1; g.lineWidth = 2.2;
+          [[0, "--up", "Target ", d.tp], [1, "--text", s > 0 ? "Buy " : "Sell ", e], [2, "--down", "Stop loss ", d.sl]].forEach(([k, c, word, v]) => { if (ys[k] === null || ys[k] < 0 || ys[k] > H) return; g.strokeStyle = cssColor(c); g.beginPath(); g.moveTo(0, ys[k]); g.lineTo(W, ys[k]); g.stroke(); label(word + f(v), W * 0.2, ys[k] - 8, cssColor(c), cssColor("--panel")); });
+        });
         g.globalAlpha = 1;                                     // the words come last, so no line crosses them
         words.forEach(([text, left, top, w, back, ink]) => { g.fillStyle = back; g.fillRect(left, top, w, 15); g.fillStyle = ink; g.fillText(text, left + 4, top + 11); });
         g.restore();
@@ -10797,6 +11020,12 @@
       const there = Date.UTC(part.year, part.month - 1, part.day, part.hour, part.minute, part.second), shift = there - Math.floor(now / 1000) * 1000;
       return { at: Date.UTC(part.year, part.month - 1, part.day, hour) - shift, day: new Date(there).getUTCDay() };
     }
+    const fxHours = {};
+    function fxInCity(k, t) {               // is it working time there at the start of this candle?
+      const h = Math.floor(t / 3600), kept = fxHours[k] = fxHours[k] || {};
+      if (kept[h] === undefined) kept[h] = fxCity(FX_CITIES[k], h * 3600000).open;
+      return kept[h];
+    }
     function fxCity([name, zone, from, to], now) {
       const a = fxMoment(now, zone, from), b = fxMoment(now, zone, to);
       return { name: name, a: a.at, b: b.at, open: a.day > 0 && a.day < 6 && now >= a.at && now < b.at };
@@ -10808,17 +11037,20 @@
         const x = fx.info[c], b = $("fx-markets").querySelector('[data-fx="' + c + '"]'), day = x.days[x.days.length - 1], move = day && x.q !== null ? x.q - day.o : null;
         const price = x.off ? "Not available" : x.q === null ? "..." : x.q.toFixed(x.d), text = x.off ? "" : x.open === false ? "Closed" : move === null ? "" : (move >= 0 ? "\u25B2 " : "\u25BC ") + fxPips(c, Math.abs(move)) + " pips";
         b.setAttribute("aria-pressed", c === fx.code);
-        b.disabled = x.off;
+        b.disabled = x.off || !!prac.step;
         if (b.children[1].textContent !== price) b.children[1].textContent = price;
         if (b.children[2].textContent !== text) b.children[2].textContent = text;
         b.children[2].className = x.open === false || !move ? "muted" : move > 0 ? "pos" : "neg";
       });
       const code = fx.code, x = fx.info[code], days = x.days, day = days[days.length - 1], f = (v) => v.toFixed(x.d), now = Date.now();
       fxSet("fx-name", FX[code][0]);
-      fxSet("fx-price", x.q === null ? "..." : f(x.q));
-      fxSet("fx-open", x.off ? "Your Deriv does not offer this market" : x.open === null ? "Checking..." : x.open ? "Market open" : "Market closed");
+      fxSet("fx-price", fxNow() === null ? "..." : f(fxNow()));
+      fxSet("fx-open", fx.replay ? "Replay: " + new Date(fx.replay.C[fx.replay.i].t * 1000).toLocaleString([], { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }) : x.off ? "Your Deriv does not offer this market" : x.open === null ? "Checking..." : x.open ? "Market open" : "Market closed");
       $("fx-open").className = "fx-state " + (x.open ? "is-open" : "is-shut");
-      $("fx-shut").hidden = x.open !== false || x.off;
+      $("fx-shut").hidden = x.open !== false || x.off || !!fx.replay;
+      if (prac.step === 2) pracLine();
+      const live = $("fx-practice").querySelector('[data-do="live"]');
+      if (live && live.disabled === (x.open === true)) pracDraw();
       fxSet("fx-note", fx.note);
       $("fx-note").hidden = !fx.note;
       const move = day && x.q !== null ? x.q - day.o : null, past = days.slice(0, -1).slice(-14), usual = past.length > 4 ? past.reduce((s, d) => s + d.h - d.l, 0) / past.length : null;
@@ -10852,17 +11084,311 @@
     function fxButtons() {
       $("fx-frame").value = fx.frame;
       $("fx-line").setAttribute("aria-pressed", fx.line);
-      [["lines", "fx-lines"], ["shapes", "fx-shapes"], ["poc", "fx-poc"]].forEach(([k, id]) => $(id).setAttribute("aria-pressed", fx.on[k]));
+      const many = Object.values(fx.on).filter(Boolean).length;
+      fxSet("fx-tools", "Tools" + (many ? " (" + many + ")" : ""));
+      $("fx-list").querySelectorAll("input").forEach((i) => { i.checked = fx.on[i.value]; });
       document.querySelectorAll("#fx-tabs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.tab === fx.tab));
-      ["now", "lessons", "count"].forEach((t) => { $("fx-" + t).hidden = t !== fx.tab; });
+      ["now", "practice", "count", "lessons"].forEach((t) => { $("fx-" + t).hidden = t !== fx.tab; });
     }
+    // ===================== PRACTICE: replay a past day, or follow today's prices, without money =====================
+    const PRAC_WHY = ["Support", "Resistance", "Trend line", "Pattern", "BOS", "CHoCH", "Supply or demand", "Order block", "Fair value gap", "Liquidity sweep", "Premium or discount", "POC", "Last day or week", "Session"];
+    const PRAC_MOST = 500, PRAC_LIVE = 5, PRAC_WAIT = { replay: 48, live: 7200 };          // candles until an entry that is not reached is dropped
+    const prac = { list: [], step: 0, d: null, field: "sl", play: 0, pool: {}, asked: "", busy: new Set(), said: "", sure: false };
+    try { const x = JSON.parse(localStorage.getItem("forex-practice") || "[]"); if (Array.isArray(x)) prac.list = x.filter((r) => r && FX[r.code] && Array.isArray(r.why) && [r.entry, r.sl, r.tp].every(Number.isFinite)); } catch (e) { /* none yet */ }
+    function pracSave() { prac.list = prac.list.slice(-PRAC_MOST); try { localStorage.setItem("forex-practice", JSON.stringify(prac.list)); } catch (e) { prac.said = "This browser does not allow saving. Your results stay only until you close the page."; } }
+    const pracDone = (r) => r.state === "right" || r.state === "wrong", pracEsc = (s) => String(s).replace(/[&<>"]/g, (c) => "&#" + c.charCodeAt(0) + ";");
+    const pracOpen = () => prac.list.filter((r) => r.state === "waiting" || r.state === "open");
+
+    // One finished candle. Returns true when the practice trade is over. When one candle could mean both, it counts as wrong.
+    function pracWalk(r, c) {
+      const s = r.side, hit = (p, way) => way > 0 ? c.h >= p : c.l <= p, end = (state, out) => { r.state = state; r.out = out; r.end = c.t; return true; };
+      let fresh = 0;
+      r.n = (r.n || 0) + 1;
+      if (r.state === "waiting") {
+        const way = r.entry > r.from ? 1 : -1;
+        if (!hit(r.entry, way)) return hit(r.tp, s) || r.n >= PRAC_WAIT[r.kind] ? end("missed", null) : false;
+        r.fill = way > 0 ? Math.max(r.entry, c.o) : Math.min(r.entry, c.o);
+        if ((r.fill - r.sl) * s <= 0 || (r.tp - r.fill) * s <= 0) return end("missed", null);       // the price jumped over the whole plan
+        r.state = "open";
+        fresh = way * s;                              // 1: entered while the price went your way, -1: on a pullback
+      }
+      const lost = hit(r.sl, -s), won = hit(r.tp, s);
+      if (fresh < 0) return lost ? end("wrong", r.sl) : (c.c - r.tp) * s >= 0 ? end("right", r.tp) : false;      // the target may have come before the entry
+      if (fresh > 0) return won ? end(lost ? "wrong" : "right", lost ? r.sl : r.tp) : (c.c - r.sl) * s <= 0 ? end("wrong", r.sl) : false;
+      if (lost) return end("wrong", s > 0 ? Math.min(r.sl, c.o) : Math.max(r.sl, c.o));
+      return won ? end("right", s > 0 ? Math.max(r.tp, c.o) : Math.min(r.tp, c.o)) : false;
+    }
+    const pracPips = (r) => (r.out - r.fill) * r.side / FX[r.code][1], pracTimes = (r) => (r.out - r.fill) * r.side / Math.abs(r.fill - r.sl);
+    // With random prices, the chance to reach the target before the stop loss.
+    const pracLuck = (r) => { const a = Math.abs(r.fill - r.sl), b = Math.abs(r.tp - r.fill); return a / (a + b); };
+    function pracScore(list) {
+      const L = list.filter(pracDone);
+      return { n: L.length, right: L.filter((r) => r.state === "right").length, luck: L.reduce((s, r) => s + pracLuck(r), 0), pips: L.reduce((s, r) => s + pracPips(r), 0), times: L.reduce((s, r) => s + pracTimes(r), 0) };
+    }
+
+    // ---------- Replay ----------
+    function pracReplay() {
+      const C = prac.pool[fx.code];
+      pracStop();
+      if (!C) {
+        if (prac.asked === fx.code) return;
+        prac.asked = fx.code; prac.said = "Loading past candles...";
+        fxAsk({ ticks_history: fx.code, end: "latest", count: 5000, style: "candles", granularity: 3600 }, "replay", fx.code);
+        pracDraw();
+        return;
+      }
+      const first = Math.min(1200, Math.floor(C.length * 0.4)), last = C.length - 200;
+      let i = first;
+      for (let k = 0; k < 60; k++) { i = first + Math.floor(Math.random() * (last - first)); const h = new Date(C[i].t * 1000).getUTCHours(); if (h >= 6 && h <= 16) break; }       // while London or New York works
+      fx.replay = { C: C, i: i };
+      prac.d = { kind: "replay", code: fx.code, at: C[i].t, from: C[i].c, dir: 0, side: 1, entry: null, sl: null, tp: null, why: [], note: "" };
+      prac.step = 1; prac.said = "";
+      if (fx.barsFor) fx.barsFor = "";
+      pracFrame(14400);
+      pracDraw();
+    }
+    function pracGot(code, C, error) {
+      prac.asked = "";
+      if (C.length < 600) { prac.said = error ? "Deriv says: " + error : "Deriv sent too few past candles for this market. Try another pair."; pracDraw(); return; }
+      prac.pool[code] = C; prac.said = "";
+      if (code === fx.code && prac.step === 0 && fxShown()) pracReplay(); else pracDraw();
+    }
+    function pracBars() {       // the candles you may see: nothing after the present candle
+      const R = fx.replay;
+      return fxGroup(R.C.slice(Math.max(0, R.i - 4900), R.i + 1), fx.frame).slice(-FX_MANY);
+    }
+    function pracFrame(g) { fx.frame = g; fxCandles(); fxDraw(true); if (innerWidth <= 900) scrollTo(0, 0); }       // on a phone, back up to the chart
+    function pracNext(many) {
+      const R = fx.replay, r = prac.d;
+      if (!R) return;
+      for (let k = 0; k < many; k++) {
+        if (R.i >= R.C.length - 1) { if (prac.step === 4) { if (r.state === "open") { r.state = "late"; r.out = R.C[R.i].c; r.end = R.C[R.i].t; } else r.state = "missed"; pracEnd(r); } pracStop(); break; }
+        const c = R.C[++R.i], B = fx.bars, t = Math.floor(c.t / fx.frame) * fx.frame, last = B[B.length - 1];
+        if (last && last.t === t) { last.h = Math.max(last.h, c.h); last.l = Math.min(last.l, c.l); last.c = c.c; } else B.push({ t: t, o: c.o, h: c.h, l: c.l, c: c.c });
+        if (fx.main && fx.drawn === fxKey()) fx.main.update(fxPoint(B[B.length - 1]));
+        if (prac.step === 4 && pracWalk(r, c)) { pracStop(); pracEnd(r); break; }
+      }
+      fxSay(); fxTell(); fxRedraw();
+      if (prac.step === 4) pracLine();
+    }
+    function pracStop() { clearInterval(prac.play); prac.play = 0; const b = $("pr-play"); if (b) b.textContent = "Play"; }
+    function pracEnd(r) {
+      prac.list.push(r);
+      pracSave();
+      prac.step = 5;
+      pracDraw();
+    }
+    function pracLeave() {
+      pracStop();
+      const was = !!fx.replay;
+      fx.replay = null; prac.step = 0; prac.d = null; prac.said = "";
+      if (was) { fxCandles(); fxDraw(true); }
+      pracDraw(); fxRedraw();
+    }
+
+    // ---------- Live: the site looks at the candles of 1 minute since you started ----------
+    function pracLive() {
+      const x = fx.info[fx.code];
+      if (!x.open || x.q === null) { prac.said = "This market is closed now. Use Replay."; pracDraw(); return; }
+      if (!x.t) { prac.said = "Wait for the first live price, then tap again."; pracDraw(); return; }
+      if (pracOpen().length >= PRAC_LIVE) { prac.said = "You already follow " + PRAC_LIVE + ". Wait until one ends, or remove one."; pracDraw(); return; }
+      prac.d = { kind: "live", code: fx.code, at: x.t, from: x.q, dir: 0, side: 1, entry: null, sl: null, tp: null, why: [], note: "" };
+      prac.step = 1; prac.said = "";
+      pracFrame(14400);
+      pracDraw();
+    }
+    function pracCheck(only) {
+      const now = Math.floor(Date.now() / 1000);
+      pracOpen().forEach((r) => {
+        if (r.kind !== "live" || prac.busy.has(r.id) || (only && r !== only)) return;
+        const until = r.upto + 4000 * 60;
+        prac.busy.add(r.id);
+        fxAsk({ ticks_history: r.code, end: until < now ? String(until) : "latest", count: 4500, style: "candles", granularity: 60 }, "prac", r.code, { id: r.id, until: until < now ? until : 0 });
+      });
+    }
+    function pracChecked(a, C, error) {
+      const r = prac.list.find((x) => x.id === a.g.id);
+      prac.busy.delete(a.g.id);
+      if (!r || pracDone(r) || r.state === "missed" || error) return;
+      const part = (a.g.until ? C : C.slice(0, -1)).filter((c) => c.t >= r.upto);        // the newest candle is not finished
+      let over = false;
+      for (const c of part) { r.upto = c.t + 60; if (pracWalk(r, c)) { over = true; break; } }
+      if (!over && a.g.until) { r.upto = Math.max(r.upto, a.g.until); pracCheck(r); }
+      pracSave();
+      if (over) {
+        prac.said = FX[r.code][0] + ": " + pracWord(r) + ".";
+        askSound();
+        if (prac.step === 0) pracDraw();
+        fxRedraw();
+      }
+    }
+
+    // ---------- What is wrong with the plan, before and after ----------
+    function pracBad(d) {
+      const now = fxNow(), e = d.entry === null ? now : d.entry, s = d.side;
+      if (d.sl === null) return "Put the stop loss.";
+      if (d.tp === null) return "Put the target.";
+      if ((e - d.sl) * s <= 0) return "The stop loss must be " + (s > 0 ? "below" : "above") + " the entry.";
+      if ((d.tp - e) * s <= 0) return "The target must be " + (s > 0 ? "above" : "below") + " the entry.";
+      return "";
+    }
+    function pracTips(d, e) {
+      const out = [], risk = Math.abs(e - d.sl), win = Math.abs(d.tp - e), S = fx.frame === 3600 ? fxStudy() : null;
+      if (win < risk) out.push("You risk more than you can win.");
+      if (d.dir && d.dir !== d.side) out.push("This is against the direction you chose.");
+      if (S && S.key) {
+        const usual = averageRange(fx.bars.slice(-51)), H = S.smc && S.smc.half;
+        if (risk < usual) out.push("The stop loss is closer than one usual candle of 1 hour (" + fxPips(d.code, usual) + " pips). Normal moves can reach it.");
+        if (H && e >= H.low && e <= H.high && (e - H.mid) * d.side > 0) out.push(d.side > 0 ? "You buy in premium, the expensive half." : "You sell in discount, the cheap half.");
+      }
+      return out;
+    }
+    const pracWord = (r) => r.state === "right" ? "target reached, +" + fxPips(r.code, pracPips(r) * FX[r.code][1]) + " pips" : r.state === "wrong" ? "stop loss reached, " + fxPips(r.code, pracPips(r) * FX[r.code][1]) + " pips" : r.state === "missed" ? "the entry was not reached, not counted" : r.state === "late" ? "time ran out, not counted" : r.state === "open" ? "entered" : "waiting for the entry";
+
+    // ---------- The card ----------
+    function pracLine() {          // the line that changes with the price
+      const box = $("pr-line"), r = prac.d;
+      if (!box || !r) return;
+      const q = fxNow(), f = (v) => v.toFixed(fx.info[r.code].d);
+      let text = "";
+      if (prac.step === 2) {
+        const e = r.entry === null ? q : r.entry, bad = pracBad(r), risk = Math.abs(e - r.sl), win = Math.abs(r.tp - e);
+        text = bad || "You risk " + fxPips(r.code, risk) + " pips to win " + fxPips(r.code, win) + " pips: " + (win / risk).toFixed(1) + " times your risk.";
+        $("pr-go").disabled = !!bad;
+        const tips = bad ? "" : pracTips(r, e).map((t) => "<li>" + t + "</li>").join("");
+        if ($("pr-tips").innerHTML !== tips) $("pr-tips").innerHTML = tips;
+        $("pr-entry").placeholder = "Now";
+      } else if (prac.step === 4) text = r.state === "waiting" ? "Waiting for the price to reach " + f(r.entry) + ". Now " + f(q) + "." : "You are in. Now " + ((q - r.fill) * r.side >= 0 ? "+" : "") + fxPips(r.code, (q - r.fill) * r.side) + " pips.";
+      if (box.textContent !== text) box.textContent = text;
+    }
+    function pracDraw() {
+      const box = $("fx-practice"), d = prac.d, k = prac.step, name = FX[fx.code][0], f = (v) => v.toFixed(fx.info[d ? d.code : fx.code].d);
+      const head = (t) => '<div class="pr-head"><b>Step ' + k + " of 5. " + t + '</b><button type="button" class="btn btn-line" data-do="leave">Stop</button></div>', note = prac.said ? '<p class="pr-note" role="status">' + pracEsc(prac.said) + "</p>" : "";
+      document.querySelector(".fx-grid").classList.toggle("doing", k > 0);
+      [...$("fx-frame").options].forEach((o) => { o.disabled = !!fx.replay && Number(o.value) < 3600; });
+      let html = "";
+      if (k === 0) {
+        const S = pracScore(prac.list), open = pracOpen(), rows = PRAC_WHY.map((w) => [w, pracScore(prac.list.filter((r) => r.why.includes(w)))]).filter((x) => x[1].n).sort((a, b) => b[1].n - a[1].n), sign = (v, n) => (v > 0 ? "+" : "") + v.toFixed(n);
+        html = note + "<p>No money is used. Choose a pair above the chart, then:</p>" +
+          '<button type="button" class="btn btn-start" data-do="replay">Replay a past day of ' + name + '</button><p class="small muted">The chart goes back and hides what came next.</p>' +
+          '<button type="button" class="btn btn-line" data-do="live"' + (fx.info[fx.code].open ? "" : " disabled") + ">Live, with today's prices</button><p class=\"small muted\">" + (fx.info[fx.code].open === false ? "Closed now. Replay always works." : "The result comes when the price reaches your target or stop loss.") + "</p>" +
+          (open.length ? "<h4>You follow now</h4><ul class=\"pr-list\">" + open.map((r) => "<li><span><b>" + FX[r.code][0] + (r.side > 0 ? " \u25B2 buy" : " \u25BC sell") + "</b> " + pracWord(r) + '</span><button type="button" class="ind-more" data-drop="' + r.id + '">Remove</button></li>').join("") + "</ul><p class=\"small muted\">Checked each minute while this tab is open, and again when you come back.</p>" : "") +
+          "<h4>Your score</h4>" + (S.n ? '<dl class="fx-facts"><div><dt>Right</dt><dd>' + S.right + " of " + S.n + '</dd></div><div><dt>Luck alone would give</dt><dd>' + S.luck.toFixed(1) + " of " + S.n + '</dd></div><div><dt>Won or lost, in risks</dt><dd class="' + (S.times >= 0 ? "pos" : "neg") + '">' + sign(S.times, 1) + "</dd></div><div><dt>Pips</dt><dd>" + sign(S.pips, 0) + "</dd></div></dl>" +
+            '<table class="pr-table"><thead><tr><th>Reason</th><th class="r">Right</th><th class="r">Luck</th><th class="r">Risks</th></tr></thead><tbody>' + rows.map(([w, s]) => "<tr><td>" + w + '</td><td class="r">' + s.right + " of " + s.n + '</td><td class="r">' + s.luck.toFixed(1) + '</td><td class="r ' + (s.times >= 0 ? "pos" : "neg") + '">' + sign(s.times, 1) + "</td></tr>").join("") + "</tbody></table>" +
+            '<p class="small muted">+1 means you won as much as you risked once. ' + (S.n < 30 ? "Under 30 results, the score is mostly chance." : "A reason with under 30 results is mostly chance.") + " The spread is not counted.</p>" : '<p class="small muted">Nothing yet. Your first result will show here.</p>') +
+          (prac.list.length ? '<div class="pr-row"><button type="button" class="btn btn-line" data-do="copy">Save a copy</button><button type="button" class="btn btn-line" data-do="clear">' + (prac.sure ? "Yes, delete all" : "Delete results") + "</button></div>" : "");
+      } else if (k === 1) html = head("Direction") + "<p>This is the 4 hours chart. Where is the price going?</p>" + '<div class="pr-row"><button type="button" class="btn btn-start" data-dir="1">\u25B2 Up</button><button type="button" class="btn btn-stop" data-dir="-1">\u25BC Down</button><button type="button" class="btn btn-line" data-dir="0">Not clear</button></div><p class="small muted">Higher highs and higher lows: up. Lower highs and lower lows: down. "Not clear" is a good answer too: you skip it.</p>';
+      else if (k === 2) html = head("Entry") + "<p>This is the 1 hour chart. Tap a box, then tap the price on the chart.</p>" +
+          '<div class="seg pr-side" role="group" aria-label="Buy or sell"><button type="button" data-side="1" aria-pressed="' + (d.side > 0) + '">\u25B2 Buy</button><button type="button" data-side="-1" aria-pressed="' + (d.side < 0) + '">\u25BC Sell</button></div>' +
+          '<div class="pr-three">' + [["entry", "Entry"], ["sl", "Stop loss"], ["tp", "Target"]].map(([id, t]) => '<label class="' + (prac.field === id ? "on" : "") + '">' + t + '<input type="number" id="pr-' + id + '" data-field="' + id + '" step="any" inputmode="decimal" value="' + (d[id] === null ? "" : f(d[id])) + '"></label>').join("") + "</div>" +
+          '<p id="pr-line" class="pr-say"></p><ul id="pr-tips"></ul><div class="pr-row"><button type="button" class="btn btn-gold" id="pr-go" data-do="why">Next</button></div><p class="small muted">Leave Entry empty to enter now. Put the stop loss where your idea is wrong.</p>';
+      else if (k === 3) html = head("Reason") + "<p>Why do you take it? Choose one or more.</p>" + '<div class="pr-why">' + PRAC_WHY.map((w) => '<button type="button" data-why="' + w + '" aria-pressed="' + d.why.includes(w) + '">' + w + "</button>").join("") + "</div>" +
+          '<label class="pr-text">What do you expect?<input type="text" id="pr-text" maxlength="140" placeholder="You can leave this empty" value="' + pracEsc(d.note) + '"></label><div class="pr-row"><button type="button" class="btn btn-line" data-do="back">Back</button><button type="button" class="btn btn-gold" data-do="start"' + (d.why.length ? "" : " disabled") + ">" + (d.kind === "live" ? "Follow it" : "Start") + "</button></div>";
+      else if (k === 4) html = head("Wait") + '<p id="pr-line" class="pr-say"></p><div class="pr-row"><button type="button" class="btn btn-gold" data-do="n1">Next candle</button><button type="button" class="btn btn-line" data-do="n10">+10</button><button type="button" class="btn btn-line" id="pr-play" data-do="play">' + (prac.play ? "Pause" : "Play") + '</button><button type="button" class="btn btn-line" data-do="end">Result</button></div>';
+      else {
+        const good = d.state === "right", done = pracDone(d), R = fx.replay, moved = R ? (R.C[R.i].c - d.from) : 0;
+        html = head("Result") + '<p class="pr-big ' + (done ? good ? "pos" : "neg" : "") + '">' + (done ? good ? "Right" : "Wrong" : "Not counted") + "</p><p>" + pracEsc(pracWord(d).replace(/^./, (c) => c.toUpperCase())) + "." + (done ? " That is " + (good ? "+" : "") + pracTimes(d).toFixed(1) + " times your risk." : "") + "</p>" +
+          "<p>Direction: you said " + (d.dir > 0 ? "up" : "down") + ", and the price is now " + fxPips(d.code, Math.abs(moved)) + " pips " + (moved >= 0 ? "higher" : "lower") + " than at the start.</p>" +
+          (d.tips && d.tips.length ? "<p><b>Look at this:</b></p><ul>" + d.tips.map((t) => "<li>" + pracEsc(t) + "</li>").join("") + "</ul>" : "") + (d.note ? "<p>You expected: " + pracEsc(d.note) + "</p>" : "") +
+          '<div class="pr-row"><button type="button" class="btn btn-start" data-do="again">Another one</button><button type="button" class="btn btn-line" data-do="n10">See 10 more candles</button><button type="button" class="btn btn-line" data-do="leave">My score</button></div>' + '<p class="small muted">One result says little. A good plan can lose and a bad one can win.</p>';
+      }
+      box.innerHTML = html;
+      prac.said = k ? prac.said : "";
+      pracLine();
+      fxTell();
+    }
+    function pracPut(field, v) {
+      const d = prac.d, D = fx.info[d.code].d;
+      d[field] = v > 0 ? Number(v.toFixed(D)) : null;
+    }
+    // A tap on the chart puts the price in the chosen box.
+    function pracTap(e) {
+      if (prac.step !== 2 || !e || !e.point || !fx.main) return;
+      const v = fx.main.coordinateToPrice(e.point.y);
+      if (v === null) return;
+      pracPut(prac.field, v);
+      const at = ["entry", "sl", "tp"].indexOf(prac.field);
+      if (at < 2 && prac.d[["entry", "sl", "tp"][at + 1]] === null) prac.field = ["entry", "sl", "tp"][at + 1];
+      pracDraw(); fxRedraw();
+    }
+    function pracStart() {
+      const d = prac.d, now = fxNow();
+      if (pracBad(d) || !d.why.length) { prac.step = 2; pracDraw(); return; }
+      d.id = Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+      d.from = now;
+      d.tips = pracTips(d, d.entry === null ? now : d.entry);
+      if (d.entry === null || d.entry === now) { d.entry = d.fill = now; d.state = "open"; } else d.state = "waiting";
+      if (d.kind === "replay") { d.at = fx.replay.C[fx.replay.i].t; prac.step = 4; pracDraw(); fxRedraw(); return; }
+      d.at = fx.info[d.code].t; d.upto = Math.floor(d.at / 60) * 60 + 60;
+      prac.list.push(d);
+      pracSave();
+      prac.step = 0; prac.d = null; prac.said = "Saved. Now wait, and come back to see if you were right.";
+      pracDraw(); fxRedraw();
+    }
+    function pracCopy() {
+      const cell = (v) => { let t = String(v === null || v === undefined ? "" : v); if (typeof v === "string" && /^[=+\-@]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+      const rows = [["Date", "Type", "Market", "Direction", "Side", "Entry", "Stop loss", "Target", "Reasons", "Expected", "Result", "Pips", "Risks"]].concat(prac.list.map((r) => [new Date(r.at * 1000).toISOString().slice(0, 16).replace("T", " "), r.kind, FX[r.code][0], r.dir > 0 ? "Up" : "Down", r.side > 0 ? "Buy" : "Sell", r.fill || r.entry, r.sl, r.tp, r.why.join(", "), r.note, r.state, pracDone(r) ? Number(pracPips(r).toFixed(1)) : "", pracDone(r) ? Number(pracTimes(r).toFixed(2)) : ""]));
+      const url = URL.createObjectURL(new Blob(["\uFEFF" + rows.map((x) => x.map(cell).join(",")).join("\r\n")], { type: "text/csv" })), a = document.createElement("a");
+      a.href = url; a.download = "forex-practice.csv";
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+    function pracClick(e) {
+      const b = e.target.closest("button"), d = prac.d;
+      if (!b) return;
+      const act = b.dataset.do;
+      if (act !== "clear" && prac.sure) prac.sure = false;
+      if (act === "replay" || act === "again") pracReplay();
+      else if (act === "live") pracLive();
+      else if (act === "leave") pracLeave();
+      else if (act === "copy") pracCopy();
+      else if (act === "clear") { if (prac.sure) { prac.list = pracOpen(); pracSave(); } prac.sure = !prac.sure; pracDraw(); }
+      else if (b.dataset.drop) { prac.list = prac.list.filter((r) => r.id !== b.dataset.drop); pracSave(); pracDraw(); fxRedraw(); }
+      else if (b.dataset.dir) {
+        d.dir = Number(b.dataset.dir);
+        if (!d.dir) { if (d.kind === "replay") pracReplay(); else { pracLeave(); prac.said = "Skipped. Waiting is also a choice."; pracDraw(); } return; }
+        d.side = d.dir; prac.step = 2; prac.field = "sl";
+        pracFrame(3600); pracDraw();
+      }
+      else if (b.dataset.side) { d.side = Number(b.dataset.side); pracDraw(); fxRedraw(); }
+      else if (act === "why") { if (!pracBad(d)) { prac.step = 3; pracDraw(); } }
+      else if (b.dataset.why) { const w = b.dataset.why; d.why = d.why.includes(w) ? d.why.filter((x) => x !== w) : d.why.concat(w); b.setAttribute("aria-pressed", d.why.includes(w)); $("fx-practice").querySelector('[data-do="start"]').disabled = !d.why.length; }
+      else if (act === "back") { prac.step = 2; pracDraw(); }
+      else if (act === "start") pracStart();
+      else if (act === "n1") { pracStop(); pracNext(1); }
+      else if (act === "n10") { pracStop(); pracNext(10); }
+      else if (act === "end") { pracStop(); pracNext(100000); }
+      else if (act === "play") { if (prac.play) pracStop(); else { prac.play = setInterval(() => { if (fxShown()) pracNext(1); }, 450); b.textContent = "Pause"; } }
+    }
+    // The lines of the plan on the chart: the one you make now, or those you follow on this market.
+    const pracShown = () => prac.step >= 2 && prac.d && prac.d.code === fx.code ? [prac.d] : fx.replay ? [] : pracOpen().filter((r) => r.code === fx.code);
+
     (function setUpForex() {
       $("fx-markets").innerHTML = Object.keys(FX).map((c) => '<button type="button" data-fx="' + c + '"><b>' + FX[c][0] + "</b><span>...</span><em></em></button>").join("");
       $("fx-markets").onclick = (e) => { const b = e.target.closest("button"); if (!b || b.dataset.fx === fx.code) return; fx.code = b.dataset.fx; fxSave(); fxCandles(); fxDraw(true); };
       FX_FRAMES.forEach(([g, name]) => $("fx-frame").add(new Option(name, g)));
       $("fx-frame").onchange = (e) => { fx.frame = Number(e.target.value); fxSave(); fxCandles(); fxDraw(true); };
       $("fx-line").onclick = () => { fx.line = !fx.line; fxSave(); fxDraw(false); };
-      [["lines", "fx-lines"], ["shapes", "fx-shapes"], ["poc", "fx-poc"]].forEach(([k, id]) => { $(id).onclick = () => { fx.on[k] = !fx.on[k]; fxSave(); if (k === "poc") fxPocAsk(); fxButtons(); fxSay(); fxRedraw(); }; });
+      $("fx-list").innerHTML = FX_TOOLS.map(([k, name]) => '<div><label><input type="checkbox" value="' + k + '"> ' + name + '</label><button type="button" data-help="' + k + '" aria-label="What is ' + name + '?">?</button></div>').join("") + '<button type="button" class="btn btn-line" id="fx-none">All off</button>';
+      $("fx-list").onchange = (e) => { const k = e.target.value; fx.on[k] = e.target.checked; fxSave(); if (k === "poc") fxPocAsk(); fxButtons(); fxSay(); fxRedraw(); };
+      $("fx-list").onclick = (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        if (b.id === "fx-none") { Object.keys(fx.on).forEach((k) => { fx.on[k] = false; }); fxSave(); fxButtons(); fxSay(); fxRedraw(); return; }
+        const tool = FX_TOOLS.find((t) => t[0] === b.dataset.help);
+        $("fx-help-title").textContent = tool[1];
+        $("fx-help-body").innerHTML = FX_PICS[tool[0]] + "<p>" + tool[2] + "</p>";
+        $("fx-help").showModal();
+      };
+      $("fx-help").onclick = (e) => { if (e.target === $("fx-help")) $("fx-help").close(); };
+      $("fx-tools").onclick = () => { const open = $("fx-list").hidden; $("fx-list").hidden = !open; $("fx-tools").setAttribute("aria-expanded", open); };
+      $("fx-practise").onclick = () => { fx.tab = "practice"; fxButtons(); if (innerWidth <= 900) $("fx-tabs").scrollIntoView({ block: "center" }); };
+      $("fx-lessons").addEventListener("click", (e) => { if (e.target.closest(".fx-begin")) { fx.tab = "practice"; fxButtons(); } });
+      const plan = $("fx-practice");
+      plan.onclick = pracClick;
+      plan.addEventListener("focusin", (e) => { const k = e.target.dataset && e.target.dataset.field; if (!k) return; prac.field = k; plan.querySelectorAll(".pr-three label").forEach((l) => l.classList.toggle("on", l.contains(e.target))); });
+      plan.oninput = (e) => { if (e.target.id === "pr-text") prac.d.note = e.target.value; else if (e.target.dataset.field) { pracPut(e.target.dataset.field, Number(e.target.value)); pracLine(); fxRedraw(); } };
+      pracDraw();
       $("fx-tabs").onclick = (e) => { const b = e.target.closest("button"); if (b) { fx.tab = b.dataset.tab; fxButtons(); } };
       $("fx-lots").oninput = $("fx-pips").oninput = fxCount;
       setInterval(() => { if (fx.ws && fx.ws.readyState === 1) fx.ws.send(JSON.stringify({ ping: 1 })); }, 30000);
@@ -10871,9 +11397,11 @@
         if (!fxShown() || document.hidden || !fx.ws || fx.ws.readyState !== 1) return;
         fxAsk({ active_symbols: "brief" }, "list");
         fxPocAsk();
+        prac.busy.clear();
+        pracCheck();
         Object.keys(FX).forEach((c) => { const x = fx.info[c]; if (x.open && Date.now() / 1000 - x.t > 90) fxAsk({ ticks: c, subscribe: 1 }, "tick", c); });
       }, 60000);
-      document.addEventListener("visibilitychange", () => { if (!document.hidden && fxShown() && fx.ws && fx.ws.readyState === 1) { fxCandles(); fxDaily(); } });      // the phone was asleep
+      document.addEventListener("visibilitychange", () => { if (!document.hidden && fxShown() && fx.ws && fx.ws.readyState === 1) { if (!fx.replay) fxCandles(); fxDaily(); pracCheck(); } });      // the phone was asleep
     })();
 
     // ===================== COMMUNITY =====================
