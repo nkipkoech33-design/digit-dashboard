@@ -167,7 +167,7 @@
     #range-box { margin: auto; border: 0; border-radius: 12px; background: var(--panel); color: var(--text); padding: 1.1rem 1.25rem; width: min(430px, 94vw); max-height: 92dvh; overflow-y: auto; } #range-box::backdrop { background: #0009; } #range-box h2 { margin: 0 0 0.5rem; } #range-live h3 { margin: 0; font-size: 1.25rem; } #range-live p { margin: 0.2rem 0 0.6rem; } #range-live dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem 0.9rem; margin: 0 0 0.6rem; } #range-live dt { font-size: 0.875rem; color: var(--muted); } #range-live dd { margin: 0; font-weight: 700; } #range-live dd small { font-weight: 400; } .range-state { font-weight: 700; } .range-state.won { color: var(--win, #0A7D52); } .range-state.lost { color: var(--loss); } #range-charts { display: flex; gap: 0.5rem; } #range-charts[hidden] { display: none; } #range-chart { flex: 1; } #range-score { margin: 0.8rem 0 0.4rem; } #range-past { list-style: none; margin: 0 0 0.6rem; padding: 0; font-size: 0.9rem; } #range-past li { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding: 0.2rem 0; } #range-say:empty { display: none; } #range-box .check { margin: 0; min-height: 34px; padding-block: 0.1rem; } #range-box form { position: sticky; bottom: -1.1rem; background: var(--panel); padding: 0.4rem 0; margin-bottom: -0.6rem; } #range-box .community-safe { border-left: 5px solid var(--gold); padding-left: 0.75rem; margin: 0.7rem 0; font-size: 0.9rem; }
     @media (max-width: 1500px) { .lap #menu summary span { display: none; } .lap #menu summary svg { display: block; } .lap #menu summary { padding-inline: 0.55rem; } }
     #community-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; } #community-btn { display: inline-flex; align-items: center; padding-inline: 0.55rem; } #community-btn[hidden] { display: none; } .phone.in-app #community-btn { display: none; } body:not(.phone) #community-nav { display: none; } body:not(.in-app) #community-btn { margin-left: auto; } body:not(.in-app) #community-btn:not([hidden]) + #menu { margin-left: 0; }
-    @media (max-width: 1465px) { .lap .topbar nav button { padding-inline: 0.47rem !important; } } @media (max-width: 1345px) { .lap .topbar nav button { padding-inline: 0.33rem !important; font-size: 0.875rem !important; } } @media (max-width: 1265px) { .lap .topbar nav { max-width: calc(100vw - 725px); overflow-x: auto; scrollbar-width: none; } }
+    @media (max-width: 1560px) { .lap .topbar nav button { padding-inline: 0.47rem !important; } } @media (max-width: 1420px) { .lap .topbar nav button { padding-inline: 0.36rem !important; font-size: 0.875rem !important; } } @media (max-width: 1345px) { .lap .topbar nav button { padding-inline: 0.22rem !important; font-size: 0.82rem !important; } } @media (max-width: 1265px) { .lap .topbar nav { max-width: calc(100vw - 725px); overflow-x: auto; scrollbar-width: none; } }
     #community { margin: auto; border: 0; border-radius: 12px; background: var(--panel); color: var(--text); padding: 1.25rem; width: min(420px, 92vw); } #community::backdrop { background: #0009; } #community h2 { margin: 0 0 0.4rem; } #community p { margin: 0 0 0.9rem; } #community a.btn { text-decoration: none; display: block; text-align: center; margin-bottom: 0.6rem; } #community a[hidden] { display: none; } #community .community-safe { border-left: 5px solid var(--gold); padding-left: 0.75rem; margin-top: 1rem; }
     .expect-row { display: none; } [data-page="charts"] .expect-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; margin-block: 0.35rem; } #expect-text { margin: 0; flex: 1 1 320px; min-width: 0; min-height: 2.9em; line-height: 1.45; font-size: 0.95rem; } #expect-text:is(.up, .down, .flat) b { color: var(--kind); }
     @media (max-width: 600px) { #expect-kinds { width: 100%; } #expect-kinds button { flex: 1 1 auto; padding-inline: 0.3rem; font-size: 0.875rem; } #expect-text { flex-basis: 100%; font-size: 0.875rem; } }
@@ -331,6 +331,21 @@
     .rule { background: var(--sunk); border: 1px solid var(--line); border-radius: 10px; padding: 0.4rem 0.8rem 0.8rem; margin-bottom: 0.7rem; } .rule-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; align-items: end; }
     @media (max-width: 900px) { .ocharts { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .oarea { height: 160px; } }
     @media (max-width: 480px) { .ocols { gap: 0.1rem; } .oarea em { font-size: 0.7rem; } .ocol small { font-size: 0.62rem; } #ouc-box .panel-head .win-pick { flex-wrap: wrap; } }
+
+    /* Forex */
+    body[data-page="forex"] { --ink: var(--ink-teal, #0B7A6B); } body[data-page="forex"] #market-slot { display: none; }
+    .fx-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 0.7rem; } .fx-box { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 0.75rem; }
+    .fx-markets { display: flex; gap: 0.35rem; overflow-x: auto; scrollbar-width: thin; padding-bottom: 0.4rem; flex: none; } .fx-markets button { font: inherit; flex: 1 0 auto; display: grid; text-align: left; line-height: 1.25; min-height: 44px; min-width: 5.6rem; padding: 0.3rem 0.6rem; color: var(--text); background: var(--sunk); border: 2px solid var(--line); border-radius: 8px; cursor: pointer; } .fx-markets b { font-size: 0.85rem; } .fx-markets span { font-size: 0.85rem; font-variant-numeric: tabular-nums; } .fx-markets em { font-style: normal; font-size: 0.75rem; min-height: 1.25em; } .fx-markets button[aria-pressed="true"] { border-color: var(--ink); background: var(--dial-a); } .fx-markets button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .fx-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; flex: none; } .fx-tools select { width: auto; } .fx-tools .btn, .fx-tools select { min-height: 40px; padding: 0.3rem 0.8rem; } .fx-tools .btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+    #fx-say { margin: 0.4rem 0; font-size: 0.875rem; min-height: 1.4em; flex: none; } #fx-say b { color: var(--kind, var(--text)); }
+    .fx-area { position: relative; flex: 1 1 0; min-height: 420px; } #fx-chart { position: absolute; inset: 0; } #fx-note { position: absolute; inset: 40% 1rem auto; margin: 0; text-align: center; z-index: 3; font-weight: 600; }
+    .fx-side { min-width: 0; min-height: 0; } .fx-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; } .fx-head strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; } .fx-state { font-size: 0.875rem; font-weight: 700; margin-left: auto; } .fx-state.is-open { color: var(--up-text, var(--up)); } #fx-shut { margin: 0.3rem 0 0; }
+    #fx-tabs { margin: 0.6rem 0; display: flex; } #fx-tabs button { flex: 1 1 auto; } .fx-facts { margin: 0; } .fx-facts div { display: flex; justify-content: space-between; gap: 0.8rem; padding: 0.4rem 0; border-bottom: 1px solid var(--line); } .fx-facts div[hidden] { display: none; } .fx-facts dt { color: var(--muted); } .fx-facts dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+    .fx-side h4 { margin: 0.9rem 0 0.2rem; } .fx-cities { list-style: none; margin: 0; padding: 0; } .fx-cities li { display: grid; grid-template-columns: 5rem 1fr auto; gap: 0.5rem; padding: 0.3rem 0; font-size: 0.9rem; } .fx-cities em { font-style: normal; color: var(--muted); } .fx-cities .is-open em { color: var(--up-text, var(--up)); font-weight: 700; } .fx-side p.small { margin: 0.5rem 0 0; }
+    .fx-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.4rem; } .fx-two input { width: 100%; } #fx-lessons details { border-bottom: 1px solid var(--line); } #fx-lessons summary { cursor: pointer; font-weight: 700; padding: 0.55rem 0; } #fx-lessons p { margin: 0 0 0.7rem; line-height: 1.5; }
+    .lap .page[data-page="forex"]:not([hidden]) .fx-grid { height: 100%; grid-template-rows: minmax(0, 1fr); } .lap .fx-area { min-height: 0; } .lap .fx-side { overflow-y: auto; }
+    @media (max-width: 900px) { .fx-grid { grid-template-columns: minmax(0, 1fr); } .fx-area { flex: none; height: max(300px, calc(100dvh - 330px)); min-height: 0; } }
+    @media (max-width: 480px) { .fx-tools { flex-wrap: nowrap; gap: 0.25rem; } .fx-tools .btn, .fx-tools select { padding: 0.3rem 0.28rem; font-size: 0.8rem; flex: 1 1 auto; } .fx-tools select { flex: 1 0 78px; min-width: 0; } }
 
     /* Chart desk */
     body[data-page="charts"] .page, body[data-page="trade"] .page { padding-top: 0.75rem; }
@@ -1029,6 +1044,7 @@
         <button data-go="builder">Builder</button>
         <button data-go="blocks">Block Builder</button>
         <button data-go="charts">Charts</button>
+        <button data-go="forex">Forex</button>
         <button data-go="analysis">Analysis</button>
         <button data-go="history">History</button>
         <button data-go="guide">Guide</button>
@@ -1409,6 +1425,47 @@
         </div></div>
       </section>
 
+      <section class="page" data-page="forex" hidden>
+        <h1>Forex</h1>
+        <div class="fx-grid">
+          <div class="panel fx-box">
+            <div class="fx-markets" id="fx-markets" role="group" aria-label="Choose a forex market"></div>
+            <div class="fx-tools"><select id="fx-frame" aria-label="Time of each candle"></select><button type="button" class="btn btn-line" id="fx-line" aria-pressed="false">Line</button><button type="button" class="btn btn-line" id="fx-lines" aria-pressed="true" title="Support, resistance and trend line">Levels</button><button type="button" class="btn btn-line" id="fx-shapes" aria-pressed="true" title="Reversal, continuation and ranging patterns">Patterns</button><button type="button" class="btn btn-line" id="fx-poc" aria-pressed="false" title="Point of control: the price where the market spent the most time">POC</button></div>
+            <p id="fx-say"><b></b> <span></span></p>
+            <div class="fx-area"><div id="fx-chart"></div><p id="fx-note" role="status" hidden></p></div>
+          </div>
+          <div class="panel fx-side">
+            <div class="fx-head"><h3 id="fx-name"></h3><strong id="fx-price"></strong><span class="fx-state" id="fx-open"></span></div>
+            <p class="small" id="fx-shut" hidden>You see the last prices. Forex rests at the weekend and on some holidays.</p>
+            <div class="seg" id="fx-tabs" role="group" aria-label="Parts of this box"><button type="button" data-tab="now">Now</button><button type="button" data-tab="count">Pip money</button><button type="button" data-tab="lessons">Lessons</button></div>
+            <div id="fx-now">
+              <dl class="fx-facts"><div><dt id="fx-w1">Moved today</dt><dd id="fx-today">...</dd></div><div><dt>Low and high</dt><dd id="fx-low">...</dd></div><div><dt id="fx-w2">Size of the day so far</dt><dd id="fx-range">...</dd></div><div><dt>Usual size of a day</dt><dd id="fx-usual">...</dd></div><div id="fx-spread-row" hidden><dt>Spread</dt><dd id="fx-spread"></dd></div></dl>
+              <h4>Trading hours, in your time</h4>
+              <ul class="fx-cities" id="fx-cities"></ul>
+              <p class="small" id="fx-busy"></p>
+              <p class="small muted">This page is for learning. It does not trade, and the bots do not trade these markets.</p>
+            </div>
+            <div id="fx-count" hidden>
+              <div class="fx-two"><label>Lots<input type="number" id="fx-lots" value="0.01" min="0.01" step="0.01" inputmode="decimal"></label><label>Pips<input type="number" id="fx-pips" value="20" min="1" step="1" inputmode="decimal"></label></div>
+              <dl class="fx-facts"><div><dt>1 pip is worth</dt><dd id="fx-one">...</dd></div><div><dt>You win or lose</dt><dd id="fx-all">...</dd></div></dl>
+              <p class="small" id="fx-calc-pip"></p>
+              <p class="small muted">Lots are used on Deriv MT5. The spread and other costs are not counted here.</p>
+            </div>
+            <div id="fx-lessons" hidden>
+              <details><summary>1. What you trade</summary><p>EUR/USD at 1.17500 means 1 euro costs 1.175 dollars. If you think the euro will get stronger, you buy. If you think it will get weaker, you sell. Gold is the price of 1 ounce in dollars.</p></details>
+              <details><summary>2. Pip</summary><p>A pip is the small step used to count a move. For most pairs it is 0.0001, so 1.17500 to 1.17600 is 10 pips. For USD/JPY it is 0.01.</p></details>
+              <details><summary>3. Spread</summary><p>There are two prices: one to buy and one to sell. The difference is the spread, and it is a cost. Every trade starts with a small loss, so very short trades are harder.</p></details>
+              <details><summary>4. Lot</summary><p>A lot is the size of the trade. 1 lot is 100,000 units, 0.01 lot is 1,000 units. With 0.01 lot on EUR/USD, 1 pip is $0.10. Open Pip money to try other sizes.</p></details>
+              <details><summary>5. Leverage</summary><p>Leverage lets a small amount of money open a big trade. It makes wins and losses bigger in the same way. With 1:100, a move of 1% against you loses all the money you put behind the trade.</p></details>
+              <details><summary>6. Stop loss first</summary><p>Decide where you are wrong before you enter. Put the stop loss there, for example a little below support. Then choose a size that loses only a small part of your account, such as 1%.</p></details>
+              <details><summary>7. Trading hours</summary><p>Prices move most when London and New York are both open. Late at night they move little and the spread can be wider. The Now tab shows the hours in your time.</p></details>
+              <details><summary>8. News</summary><p>Interest rates, jobs and inflation reports can move the price many pips in one second, through your stop loss. Look at an economic calendar each day. Beginners do better by staying out just before and after big news.</p></details>
+              <details><summary>9. How to begin</summary><p>Choose one pair, for example EUR/USD. Start with 4 hours to see the direction, then 1 hour to look for an entry near support or resistance. Write down what you expect, wait, and check if you were right. Do this before you use money.</p></details>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="page" data-page="analysis" hidden>
         <h1>Analysis</h1>
         <div class="cols cols-tools">
@@ -1451,6 +1508,9 @@
           <details class="panel"><summary>Trader: trading by hand</summary>
             <p>Choose a trade type, a duration and a stake. Each buy button shows about what it pays. The final payout is set when you buy.</p>
             <p><b>Match up to 4 digits</b> buys one Matches trade for each digit. At most one can win. The second button is a single Over trade with the same chance and total cost, so buy whichever pays more. The trades are sent together, but one can land a tick later than another.</p></details>
+          <details class="panel"><summary>Forex: learning the major pairs and gold</summary>
+            <p>Choose a pair, then the time of each candle. Lines, Patterns and POC work like on Charts. Now shows how far the price moved today and when London and New York are open. Pip money shows what a move is worth. Lessons explains the words, one at a time.</p>
+            <p>This page does not trade, and no bot trades these markets. Forex prices move with news, so a pattern can fail in one second.</p></details>
           <details class="panel"><summary>Bots: automatic and manual</summary>
             <p>Set it from top to bottom: market, trade type, contract type, stake, take profit, stop loss, recovery, other settings, then the bot. The bot only trades what you chose in steps 1 to 3.</p>
             <p>In <b>Automatic</b> the bot scans the markets you ticked and trades by itself. In <b>Manual</b> it shows the signal, you choose the side, and it handles the stakes.</p>
@@ -1532,7 +1592,7 @@
         <p>No strategy or bot on this site guarantees a profit. Only trade with money you can afford to lose.</p>
         <p>Dollar Heist is an independent site built on the Deriv API. It is not owned or run by Deriv. It may earn a commission on trades made here, which can lower your payout.</p>
         <p>Lightweight Charts™. Copyright © 2026 TradingView, Inc.</p></details>
-      <span>Version 61. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
+      <span>Version 62. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
     </div>
   </footer>
 
@@ -1637,7 +1697,7 @@
       $("logout-btn").hidden = $("acct").hidden = !shown;
       document.body.classList.toggle("in-app", shown);
       $("menu").open = false;
-      if (!shown) runShow();
+      if (!shown) { runShow(); fxPage(); }
       if (shown) goTo("dashboard");
     }
 
@@ -6734,6 +6794,7 @@
       try { localStorage.setItem("theme", next); } catch (e) { /* not saved */ }
       applyTheme(next);
       drawBig(false);
+      fxDraw(false);
     }
 
     function goTo(name) {
@@ -6761,6 +6822,7 @@
       fitChart();
       showBot();
       updateScanner();
+      fxPage();
     }
 
     function pickMarket(symbol) {
@@ -10464,6 +10526,354 @@
       $("poc-times").querySelectorAll("input").forEach((i) => { i.checked = poc.times.includes(Number(i.value)); i.onchange = () => { poc.times = [...$("poc-times").querySelectorAll("input:checked")].map((x) => Number(x.value)); keep(); show(); }; });
       $("poc-span").onchange = (e) => { poc.span = e.target.value; keep(); show(); };
       show();
+    })();
+
+    // ===================== FOREX: a page for learning, with its own price connection =====================
+    // These markets are not in MARKETS, so no bot, scan or builder can ever trade them.
+    // [name, one pip, units in one lot, decimals until Deriv says]
+    const FX = { frxEURUSD: ["EUR/USD", 0.0001, 100000, 5], frxGBPUSD: ["GBP/USD", 0.0001, 100000, 5], frxUSDJPY: ["USD/JPY", 0.01, 100000, 3], frxUSDCHF: ["USD/CHF", 0.0001, 100000, 5], frxAUDUSD: ["AUD/USD", 0.0001, 100000, 5], frxUSDCAD: ["USD/CAD", 0.0001, 100000, 5], frxNZDUSD: ["NZD/USD", 0.0001, 100000, 5], frxXAUUSD: ["Gold", 0.1, 100, 2] };
+    const FX_FRAMES = [[60, "1 min"], [300, "5 min"], [900, "15 min"], [1800, "30 min"], [3600, "1 hour"], [14400, "4 hours"], [86400, "1 day"]], FX_POC = [[900, "15 min", [6, 4]], [3600, "1 hour", [12, 5]], [14400, "4 hours", [20, 5]], [86400, "1 day", []]];
+    const FX_DAYS = 20, FX_MANY = 1000, FX_CITIES = [["Tokyo", "Asia/Tokyo", 9, 18], ["London", "Europe/London", 8, 17], ["New York", "America/New_York", 8, 17]];
+    const fx = { code: "frxEURUSD", frame: 3600, line: false, on: { lines: true, shapes: true, poc: false }, ws: null, again: 0, asks: new Map(), next: 1, queue: [], sending: 0, info: {}, bars: [], barsFor: "", note: "", chart: null, main: null, drawn: "", kept: { key: "" }, poc: {}, listed: false, fit: false, tab: "now" };
+    Object.keys(FX).forEach((c) => { fx.info[c] = { d: FX[c][3], q: null, t: 0, spread: null, days: [], open: null, off: false }; });
+    try {
+      const x = JSON.parse(localStorage.getItem("forex") || "{}");
+      if (FX[x.code]) fx.code = x.code;
+      if (FX_FRAMES.some((f) => f[0] === x.frame)) fx.frame = x.frame;
+      fx.line = x.line === true;
+      Object.keys(fx.on).forEach((k) => { if (x.on && typeof x.on[k] === "boolean") fx.on[k] = x.on[k]; });
+    } catch (e) { /* the starting choices */ }
+    const fxSave = () => { try { localStorage.setItem("forex", JSON.stringify({ code: fx.code, frame: fx.frame, line: fx.line, on: fx.on })); } catch (e) { /* not saved */ } };
+    const fxKey = () => fx.code + "/" + fx.frame, fxShown = () => loggedIn && page === "forex", fxTime = (t) => fx.frame === 86400 ? t : localTime(t);
+    const fxPips = (code, v) => { const p = v / FX[code][1]; return Math.abs(p) < 10 ? p.toFixed(1) : String(Math.round(p)); };
+    const fxSet = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; };
+
+    // ---------- The connection: open only while this page is open ----------
+    function fxPage() {
+      if (!fxShown()) { fxClose(); return; }
+      if (!fx.ws) fxOpen();
+      fxDraw(true);
+    }
+    function fxClose() {
+      clearTimeout(fx.again);
+      const old = fx.ws;
+      fx.ws = null; fx.queue = []; fx.asks.clear(); fx.barsFor = ""; fx.bars = []; fx.poc = {};
+      if (old) old.close();
+    }
+    function fxOpen() {
+      clearTimeout(fx.again);
+      const ws = new WebSocket(PUBLIC_WS_URL);
+      fx.ws = ws; fx.queue = []; fx.asks.clear(); fx.barsFor = ""; fx.poc = {};
+      fx.note = "Loading prices from Deriv...";
+      ws.onopen = () => {
+        if (ws !== fx.ws) return;
+        fxAsk({ active_symbols: "brief" }, "list");
+        fxCandles();
+        Object.keys(FX).forEach((c) => fxAsk({ ticks: c, subscribe: 1 }, "tick", c));
+        fxDaily();
+      };
+      ws.onmessage = (e) => { if (ws === fx.ws) fxGot(JSON.parse(e.data)); };
+      ws.onclose = () => {
+        if (ws !== fx.ws) return;
+        fx.ws = null;
+        fx.note = "The connection to Deriv was lost. Trying again...";
+        fxTell();
+        fx.again = setTimeout(() => { if (fxShown() && !fx.ws) fxOpen(); }, 3000);
+      };
+      fxTell();
+    }
+    // A few at a time, so that Deriv is never flooded.
+    function fxAsk(ask, kind, code, g) {
+      const id = fx.next++;
+      fx.asks.set(id, { kind: kind, code: code, g: g });
+      fx.queue.push(JSON.stringify(Object.assign({}, ask, { req_id: id })));
+      if (!fx.sending) fx.sending = setInterval(() => {
+        if (!fx.queue.length || !fx.ws) { clearInterval(fx.sending); fx.sending = 0; return; }
+        if (fx.ws.readyState === 1) fx.ws.send(fx.queue.shift());
+      }, 40);
+    }
+    function fxDaily() { Object.keys(FX).forEach((c) => fxAsk({ ticks_history: c, end: "latest", count: FX_DAYS, style: "candles", granularity: 86400 }, "days", c)); }
+    function fxCandles() {
+      fx.barsFor = ""; fx.bars = []; fx.poc = {};
+      fx.note = "Loading the candles...";
+      fxAsk({ ticks_history: fx.code, end: "latest", count: FX_MANY, style: "candles", granularity: fx.frame }, "bars", fx.code, fx.frame);
+      fxPocAsk();
+    }
+    function fxPocAsk() {
+      if (fx.on.poc) FX_POC.forEach(([g]) => fxAsk({ ticks_history: fx.code, end: "latest", count: 50, style: "candles", granularity: g }, "poc", fx.code, g));
+    }
+    const fxRead = (msg) => (msg.candles || []).map((c) => ({ t: Number(c.epoch), o: Number(c.open), h: Number(c.high), l: Number(c.low), c: Number(c.close) })).filter((c) => c.h >= c.l && c.l > 0);
+    function fxGot(msg) {
+      const a = fx.asks.get(msg.req_id || (msg.echo_req && msg.echo_req.req_id)), kind = a && a.kind;
+      if (msg.msg_type === "tick" && msg.tick) { fxTick(msg.tick, a && a.code); return; }
+      if (!a) return;
+      if (kind !== "tick") fx.asks.delete(msg.req_id);
+      if (kind === "list") { if (Array.isArray(msg.active_symbols) && msg.active_symbols.length > 4) fxList(msg.active_symbols); }
+      else if (kind === "tick") { if (msg.error && /closed/i.test(msg.error.code + msg.error.message)) { fx.info[a.code].open = false; fxTell(); } }
+      else if (kind === "days") { if (!msg.error) { fx.info[a.code].days = fxRead(msg); const last = fx.info[a.code].days.slice(-1)[0]; if (last && fx.info[a.code].q === null) fx.info[a.code].q = last.c; fxTell(); } }
+      else if (kind === "poc") { if (!msg.error && a.code === fx.code) { const C = fxRead(msg), P = C.length >= 10 ? pocOf(C) : null; fx.poc[a.g] = P ? P.price : null; fxRedraw(); } }
+      else if (kind === "bars" && a.code === fx.code && a.g === fx.frame) {
+        const C = fxRead(msg);
+        if (msg.error || !C.length) { fx.note = msg.error ? "Deriv says: " + msg.error.message : "Deriv sent no candles for this market."; fxTell(); return; }
+        fx.bars = C; fx.barsFor = fxKey(); fx.note = "";
+        const x = fx.info[a.code];
+        if (x.q === null) x.q = C[C.length - 1].c;
+        fxDraw(true);
+      }
+    }
+    function fxList(list) {
+      fx.listed = true;
+      Object.keys(FX).forEach((c) => {
+        const s = list.find((y) => (y.underlying_symbol || y.symbol) === c), x = fx.info[c];
+        x.off = !s;
+        if (!s) return;
+        x.open = Number(s.exchange_is_open) === 1 && Number(s.is_trading_suspended) !== 1;
+        const pip = Number(s.pip_size || s.pip);
+        if (pip > 0) x.d = pip < 1 ? Math.round(-Math.log10(pip)) : pip;
+      });
+      fxTell();
+    }
+    function fxTick(tick, asked) {
+      const code = FX[tick.symbol] ? tick.symbol : asked, x = fx.info[code], q = Number(tick.quote), t = Number(tick.epoch);
+      if (!x || !(q > 0) || t < x.t) return;
+      if (Number(tick.pip_size) > 0) x.d = decimalsFor(tick, code);
+      const ask = Number(tick.ask), bid = Number(tick.bid);
+      x.spread = ask > bid && bid > 0 ? ask - bid : null;
+      x.q = q; x.t = t;
+      if (!x.off && !fx.listed) x.open = true;      // later the list of Deriv decides
+      fxAdd(x.days, 86400, t, q);
+      if (code === fx.code && fx.barsFor === fxKey()) {
+        const many = fx.bars.length;
+        fxAdd(fx.bars, fx.frame, t, q);
+        if (fx.main && fx.drawn === fx.barsFor) fx.main.update(fxPoint(fx.bars[fx.bars.length - 1]));
+        if (fx.bars.length !== many) fxSay();
+      }
+      fxSoon();
+    }
+    function fxAdd(C, g, t, q) {
+      const at = Math.floor(t / g) * g, last = C[C.length - 1];
+      if (!last || at < last.t) return;
+      if (at === last.t) { last.h = Math.max(last.h, q); last.l = Math.min(last.l, q); last.c = q; }
+      else C.push({ t: at, o: q, h: q, l: q, c: q });
+    }
+    let fxWait = 0;
+    function fxSoon() { if (!fxWait) fxWait = setTimeout(() => { fxWait = 0; if (fxShown()) { fxTell(); fxRedraw(); } }, 250); }
+
+    // ---------- What the candles say: only finished ones are read, once for each new candle ----------
+    function fxStudy() {
+      const B = fx.bars, key = fxKey() + "/" + B.length + "/" + (B.length ? B[B.length - 1].t : 0);
+      if (fx.barsFor !== fxKey() || B.length < 3) return { key: "", support: null, resistance: null, trend: null, done: [], open: [] };
+      if (fx.kept.key === key) return fx.kept;
+      const C = B.slice(0, -1), last = C[C.length - 1].c, L = frameLines(C.slice(-500), fx.frame, 1), top = (list) => list.sort((a, b) => b.score - a.score)[0] || null;
+      const F = C.length >= 42 ? findShapes(C, 0) : { done: [], open: [] }, pin = (p) => Object.assign(pinPattern(p, C), shapeGoal(p, C));
+      const done = F.done.map((p) => { const g = pin(p); return Object.assign(g, shapeEnd(p, C, g.goal, g.wrong), { broke: C[p.i].c }); });
+      const open = F.open.map((p) => { const [low, high] = p.at(C.length); return Object.assign(pin(p), { forming: true, from: p.from, floor: low, roof: high }); }).filter((p, i, all) => shapeKind(p.key) !== "ran" || !p.side || !all.some((q) => q.key === p.key && !q.side && q.t1 === p.t1)).sort((a, b) => b.from - a.from);
+      fx.kept = { key: key, support: top(L.levels.filter((l) => l.price <= last)), resistance: top(L.levels.filter((l) => l.price > last)), trend: top(L.trends), done: done, open: open };
+      return fx.kept;
+    }
+    function fxMain(S) { return S.done.filter((p) => p.state === "on").pop() || S.open[0] || null; }
+    function fxSay() {
+      const S = fxStudy(), f = (v) => v.toFixed(fx.info[fx.code].d), box = $("fx-say");
+      let head = "", text = "", color = "var(--text)";
+      if (fx.on.shapes && S.key) {
+        const p = fxMain(S);
+        if (!p) { head = "No clear pattern now."; text = "Waiting is also a choice."; }
+        else {
+          const kind = shapeKind(p.key), both = p.forming && kind === "ran", same = patternScore(S.done.filter((q) => shapeKind(q.key) === kind));
+          color = "var(--k-" + kind + ")";
+          head = both ? "Ranging: " + patternName(p).toLowerCase() + "." : (p.forming ? "Forming: " : "") + patternName(p) + (p.side ? " \u25BC" : " \u25B2") + ".";
+          text = both ? "\u25B2 if a candle closes above " + f(p.roof) + ", \u25BC if below " + f(p.floor) + "." : p.forming ? "Only if a candle closes " + (p.side ? "below " + f(p.floor) : "above " + f(p.roof)) + "." : "Target " + f(p.goal) + ", failed if " + (p.side ? "above " : "below ") + f(p.wrong) + ".";
+          if (same.n) text += " Patterns like this reached the target " + same.hit + " of " + same.n + " times on this chart (luck: " + same.luck + "%).";
+        }
+      }
+      box.style.setProperty("--kind", color);
+      if (box.children[0].textContent !== head) box.children[0].textContent = head;
+      if (box.children[1].textContent !== text) box.children[1].textContent = text;
+    }
+
+    // ---------- The chart ----------
+    const fxPoint = (b) => fx.line ? { time: fxTime(b.t), value: b.c } : { time: fxTime(b.t), open: b.o, high: b.h, low: b.l, close: b.c };
+    function fxRedraw() { if (fxLayer.redraw) fxLayer.redraw(); }
+    function fxDraw(fit) {
+      if (!fxShown()) return;
+      fxButtons();
+      fxTell();
+      const LW = window.LightweightCharts;
+      if (!LW) return;
+      if (!fx.chart) fx.chart = LW.createChart($("fx-chart"), { autoSize: true });
+      const line = cssColor("--line"), d = fx.info[fx.code].d;
+      fx.chart.applyOptions({ layout: { background: { type: "solid", color: cssColor("--panel") }, textColor: cssColor("--muted"), fontFamily: "Hanken Grotesk, sans-serif", fontSize: 12, attributionLogo: true }, grid: { vertLines: { color: line }, horzLines: { color: line } }, rightPriceScale: { borderColor: line }, timeScale: { borderColor: line, timeVisible: fx.frame < 86400, secondsVisible: false, rightOffset: 4 } });
+      if (fx.main) { fx.chart.removeSeries(fx.main); fx.main = null; }
+      const format = { type: "price", precision: d, minMove: Math.pow(10, -d) };
+      fx.main = fx.line ? fx.chart.addSeries(LW.LineSeries, { color: cssColor("--even"), lineWidth: 2, priceFormat: format }) : fx.chart.addSeries(LW.CandlestickSeries, { upColor: cssColor("--up"), downColor: cssColor("--down"), wickUpColor: cssColor("--up"), wickDownColor: cssColor("--down"), borderVisible: false, priceFormat: format });
+      const B = fx.barsFor === fxKey() ? fx.bars : [];
+      fx.main.setData(B.map(fxPoint));
+      fx.main.attachPrimitive(fxLayer);
+      fx.drawn = fx.barsFor;
+      if (fit && B.length) { const n = Math.max(40, Math.min(120, Math.round($("fx-chart").clientWidth / 8))); fx.chart.priceScale("right").applyOptions({ autoScale: true }); fx.chart.timeScale().setVisibleLogicalRange({ from: B.length - n, to: B.length + 4 }); }
+      fxSay();
+    }
+    const fxLayer = {
+      attached: (p) => { fxLayer.redraw = p.requestUpdate; },
+      detached: () => { fxLayer.redraw = null; },
+      updateAllViews: () => {},
+      paneViews: () => [{ zOrder: () => "top", renderer: () => ({ draw: (target) => target.useMediaCoordinateSpace((scope) => {
+        const g = scope.context, W = scope.mediaSize.width, H = scope.mediaSize.height, B = fx.bars, M = fx.main;
+        if (!M || B.length < 3 || fx.barsFor !== fxKey() || fx.drawn !== fx.barsFor) return;
+        const S = fxStudy(), words = [], time = fx.chart.timeScale(), y = (p) => M.priceToCoordinate(p), f = (v) => v.toFixed(fx.info[fx.code].d), used = [];
+        const place = (t) => { let a = 0, b = B.length - 1; while (a < b) { const m = (a + b + 1) >> 1; if (B[m].t <= t) a = m; else b = m - 1; } return a; }, x = (t) => time.logicalToCoordinate(place(t));
+        const label = (text, left, top, back, ink) => {         // a word box that keeps off the others
+          const w = g.measureText(text).width + 8;
+          left = Math.max(3, Math.min(W - w - 3, left)); top = Math.max(2, Math.min(H - 18, top));
+          for (let k = 0; k < 9; k++) {
+            const y2 = top + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 17;
+            if (y2 < 2 || y2 > H - 18 || (left < 48 && y2 > H - 46) || used.some((u) => left < u[1] && left + w > u[0] && Math.abs(u[2] - y2) < 16)) continue;
+            used.push([left, left + w, y2]);
+            words.push([text, left, y2, w, back, ink]);
+            return;
+          }
+        };
+        g.save();
+        g.font = "700 11px Hanken Grotesk, sans-serif";
+        if (fx.on.poc) {
+          const C = B.slice(-100), P = pocOf(C), color = cssColor("--k-poc");
+          if (P) {
+            const wide = Math.min(150, W * 0.22), yp = y(P.price), left = Math.max(0, x(P.t) || 0);
+            g.fillStyle = color;
+            P.time.forEach((v, i) => { const a = y(P.low + (i + 1) * P.step), b = y(P.low + i * P.step); if (!v || a === null || b === null) return; g.globalAlpha = i === P.best ? 0.85 : i >= P.from && i <= P.to ? 0.32 : 0.14; g.fillRect(W - v / P.most * wide, a, v / P.most * wide, Math.max(1, b - a - (b - a > 3 ? 1 : 0))); });
+            g.globalAlpha = 1; g.strokeStyle = color; g.lineWidth = 2.5;
+            g.beginPath(); g.moveTo(left, yp); g.lineTo(W, yp); g.stroke();
+            label("POC " + f(P.price), W - wide - 95, yp - 17, color, cssColor("--on-poc"));
+          }
+          let up = 0, down = 0;
+          FX_POC.forEach(([k, name, dash]) => {
+            const v = fx.poc[k];
+            if (!v) return;
+            const at = y(v), text = "POC " + name + " " + f(v);
+            if (at < 0) { label("\u25B2 " + text, 4, 3 + 17 * up++, color, cssColor("--on-poc")); return; }
+            if (at > H) { label("\u25BC " + text, 52, H - 19 - 17 * down++, color, cssColor("--on-poc")); return; }
+            g.strokeStyle = color; g.lineWidth = 1.7; g.setLineDash(dash);
+            g.beginPath(); g.moveTo(0, at); g.lineTo(W, at); g.stroke(); g.setLineDash([]);
+            label(text, 4, at - 17, color, cssColor("--on-poc"));
+          });
+        }
+        if (fx.on.lines) [["support", "--k-bsup", "Support"], ["resistance", "--k-bres", "Resistance"], ["trend", "--k-btrend", ""]].forEach(([k, name, word]) => {
+          const l = S[k], b = B[B.length - 1];
+          if (!l) return;
+          const color = cssColor(name), i1 = place(l.slope === undefined ? l.from : l.t1), x1 = time.logicalToCoordinate(i1), x2 = time.logicalToCoordinate(B.length - 1);
+          if (x1 === null || x2 === null || x1 === x2) return;
+          // The line was measured candle by candle, so it stays straight on the chart when a weekend is in between.
+          const p1 = l.slope === undefined ? l.price : l.p1, p2 = l.slope === undefined ? l.price : l.p1 + l.slope * fx.frame * (B.length - 1 - i1), y1 = y(p1), y2 = y(p2), slope = (y2 - y1) / (x2 - x1);
+          if (!b || y1 === null || y2 === null) return;
+          g.strokeStyle = color; g.lineWidth = 2.5; g.globalAlpha = 1;
+          g.beginPath(); g.moveTo(x1, y1); g.lineTo(W, y1 + slope * (W - x1)); g.stroke();
+          const text = k === "trend" ? (l.up ? "Rising" : "Falling") + " trend line, touched " + l.tests : word + " " + f(l.price) + ", held " + l.held + " of " + l.tests, at = Math.max(x1 + 6, W * (k === "trend" ? 0.3 : 0.04));
+          const top = y1 + slope * (at - x1);
+          if (top > -5 && top < H + 5) label(text, at, top + (k === "support" || (k === "trend" && l.up) ? 4 : -19), color, cssColor("--panel"));
+        });
+        if (fx.on.shapes) {
+          const main = fxMain(S), shown = main ? [main] : [], clear = (p) => !shown.some((q) => q.t1 <= p.t && p.t1 <= q.t);
+          S.done.slice(-12).reverse().forEach((p) => { if (shown.length < 4 && clear(p)) shown.push(p); });
+          shown.forEach((p) => {
+            const color = cssColor("--k-" + shapeKind(p.key)), x1 = x(p.t1), x2 = x(p.t);
+            if (x1 === null || x2 === null || x2 < 0 || x1 > W) return;
+            g.strokeStyle = color; g.lineWidth = p === main ? 2.5 : 1.8; g.globalAlpha = p === main ? 1 : 0.75;
+            p.lines.forEach((l) => { const a = [x(l[0].t), y(l[0].p)], b = [x(l[1].t), y(l[1].p)]; if ([...a, ...b].includes(null)) return; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); });
+            if (["dbl", "tpl", "hs"].includes(p.key)) { g.setLineDash([3, 3]); g.beginPath(); p.path.forEach((q, i) => { const a = x(q.t), b = y(q.p); if (i) g.lineTo(a, b); else g.moveTo(a, b); }); g.stroke(); g.setLineDash([]); }
+            if (p === main && !p.forming) [[p.goal, "Target"], [p.wrong, "Failed"]].forEach(([v, word]) => { const at = y(v); if (at === null || at < 0 || at > H) return; g.lineWidth = 1.4; g.setLineDash([6, 4]); g.beginPath(); g.moveTo(x2, at); g.lineTo(W, at); g.stroke(); g.setLineDash([]); label(word + " " + f(v), W - 105, at - 17, color, cssColor("--panel")); });
+            label(p !== main && p.state === "on" ? patternName(p) + (p.side ? " \u25BC" : " \u25B2") : patternLabel(p), (x1 + x2) / 2 - 50, p.side ? y(p.high) - 19 : y(p.low) + 5, color, cssColor("--panel"));
+          });
+        }
+        g.globalAlpha = 1;                                     // the words come last, so no line crosses them
+        words.forEach(([text, left, top, w, back, ink]) => { g.fillStyle = back; g.fillRect(left, top, w, 15); g.fillStyle = ink; g.fillText(text, left + 4, top + 11); });
+        g.restore();
+      }) }) }]
+    };
+
+    // ---------- The words beside the chart ----------
+    // When it is "hour" o'clock in that city on the day of "now", as a real moment.
+    function fxMoment(now, zone, hour) {
+      const part = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }).formatToParts(now).map((p) => [p.type, Number(p.value)]));
+      const there = Date.UTC(part.year, part.month - 1, part.day, part.hour, part.minute, part.second), shift = there - Math.floor(now / 1000) * 1000;
+      return { at: Date.UTC(part.year, part.month - 1, part.day, hour) - shift, day: new Date(there).getUTCDay() };
+    }
+    function fxCity([name, zone, from, to], now) {
+      const a = fxMoment(now, zone, from), b = fxMoment(now, zone, to);
+      return { name: name, a: a.at, b: b.at, open: a.day > 0 && a.day < 6 && now >= a.at && now < b.at };
+    }
+    const fxClock = (ms) => new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    function fxTell() {
+      if (page !== "forex") return;
+      Object.keys(FX).forEach((c) => {
+        const x = fx.info[c], b = $("fx-markets").querySelector('[data-fx="' + c + '"]'), day = x.days[x.days.length - 1], move = day && x.q !== null ? x.q - day.o : null;
+        const price = x.off ? "Not available" : x.q === null ? "..." : x.q.toFixed(x.d), text = x.off ? "" : x.open === false ? "Closed" : move === null ? "" : (move >= 0 ? "\u25B2 " : "\u25BC ") + fxPips(c, Math.abs(move)) + " pips";
+        b.setAttribute("aria-pressed", c === fx.code);
+        b.disabled = x.off;
+        if (b.children[1].textContent !== price) b.children[1].textContent = price;
+        if (b.children[2].textContent !== text) b.children[2].textContent = text;
+        b.children[2].className = x.open === false || !move ? "muted" : move > 0 ? "pos" : "neg";
+      });
+      const code = fx.code, x = fx.info[code], days = x.days, day = days[days.length - 1], f = (v) => v.toFixed(x.d), now = Date.now();
+      fxSet("fx-name", FX[code][0]);
+      fxSet("fx-price", x.q === null ? "..." : f(x.q));
+      fxSet("fx-open", x.off ? "Your Deriv does not offer this market" : x.open === null ? "Checking..." : x.open ? "Market open" : "Market closed");
+      $("fx-open").className = "fx-state " + (x.open ? "is-open" : "is-shut");
+      $("fx-shut").hidden = x.open !== false || x.off;
+      fxSet("fx-note", fx.note);
+      $("fx-note").hidden = !fx.note;
+      const move = day && x.q !== null ? x.q - day.o : null, past = days.slice(0, -1).slice(-14), usual = past.length > 4 ? past.reduce((s, d) => s + d.h - d.l, 0) / past.length : null;
+      const which = x.open === false ? "on the last day" : "today";
+      fxSet("fx-w1", "Moved " + which); fxSet("fx-w2", "Size of the day so far"); if (x.open === false) fxSet("fx-w2", "Size of the last day");
+      fxSet("fx-today", move === null ? "..." : (move >= 0 ? "\u25B2 " : "\u25BC ") + fxPips(code, Math.abs(move)) + " pips");
+      $("fx-today").className = !move ? "" : move > 0 ? "pos" : "neg";
+      fxSet("fx-range", !day ? "..." : fxPips(code, day.h - day.l) + " pips");
+      fxSet("fx-low", !day ? "..." : f(day.l) + " and " + f(day.h));
+      fxSet("fx-usual", usual === null ? "..." : fxPips(code, usual) + " pips");
+      $("fx-spread-row").hidden = x.spread === null;
+      if (x.spread !== null) fxSet("fx-spread", fxPips(code, x.spread) + " pips");
+      const cities = FX_CITIES.map((c) => { const y = fxCity(c, now); if (x.open === false) y.open = false; return y; }), busy = cities[1].open && cities[2].open;
+      const key = cities.map((c) => c.a + "" + c.open).join();
+      if ($("fx-cities").dataset.key !== key) {
+        $("fx-cities").dataset.key = key;
+        $("fx-cities").innerHTML = cities.map((c) => '<li class="' + (c.open ? "is-open" : "") + '"><b>' + c.name + "</b><span>" + fxClock(c.a) + " to " + fxClock(c.b) + "</span><em>" + (c.open ? "Open" : "Closed") + "</em></li>").join("");
+      }
+      const a = Math.max(cities[1].a, cities[2].a), b = Math.min(cities[1].b, cities[2].b);
+      fxSet("fx-busy", (busy ? "London and New York are both open now. This is the busiest time." : "Busiest time: " + fxClock(a) + " to " + fxClock(b) + ", when London and New York are both open."));
+      fxCount();
+    }
+    // Money for each pip, in dollars. For pairs that end in USD the pip is already in dollars.
+    function fxPipMoney(code, lots, price) { const v = lots * FX[code][2] * FX[code][1]; return /USD$/.test(code) ? v : price > 0 ? v / price : null; }
+    function fxCount() {
+      const lots = Number($("fx-lots").value), pips = Number($("fx-pips").value), x = fx.info[fx.code], one = lots > 0 && x.q !== null ? fxPipMoney(fx.code, lots, x.q) : null;
+      fxSet("fx-one", one === null ? "..." : "$" + one.toFixed(one < 1 ? 3 : 2));
+      fxSet("fx-all", one === null || !(pips > 0) ? "..." : "$" + (one * pips).toFixed(2));
+      fxSet("fx-calc-pip", fx.code === "frxXAUUSD" ? "For gold, 1 pip is counted here as 0.10. Some brokers count 0.01." : "For " + FX[fx.code][0] + ", 1 pip is " + FX[fx.code][1] + ".");
+    }
+    function fxButtons() {
+      $("fx-frame").value = fx.frame;
+      $("fx-line").setAttribute("aria-pressed", fx.line);
+      [["lines", "fx-lines"], ["shapes", "fx-shapes"], ["poc", "fx-poc"]].forEach(([k, id]) => $(id).setAttribute("aria-pressed", fx.on[k]));
+      document.querySelectorAll("#fx-tabs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.tab === fx.tab));
+      ["now", "lessons", "count"].forEach((t) => { $("fx-" + t).hidden = t !== fx.tab; });
+    }
+    (function setUpForex() {
+      $("fx-markets").innerHTML = Object.keys(FX).map((c) => '<button type="button" data-fx="' + c + '"><b>' + FX[c][0] + "</b><span>...</span><em></em></button>").join("");
+      $("fx-markets").onclick = (e) => { const b = e.target.closest("button"); if (!b || b.dataset.fx === fx.code) return; fx.code = b.dataset.fx; fxSave(); fxCandles(); fxDraw(true); };
+      FX_FRAMES.forEach(([g, name]) => $("fx-frame").add(new Option(name, g)));
+      $("fx-frame").onchange = (e) => { fx.frame = Number(e.target.value); fxSave(); fxCandles(); fxDraw(true); };
+      $("fx-line").onclick = () => { fx.line = !fx.line; fxSave(); fxDraw(false); };
+      [["lines", "fx-lines"], ["shapes", "fx-shapes"], ["poc", "fx-poc"]].forEach(([k, id]) => { $(id).onclick = () => { fx.on[k] = !fx.on[k]; fxSave(); if (k === "poc") fxPocAsk(); fxButtons(); fxSay(); fxRedraw(); }; });
+      $("fx-tabs").onclick = (e) => { const b = e.target.closest("button"); if (b) { fx.tab = b.dataset.tab; fxButtons(); } };
+      $("fx-lots").oninput = $("fx-pips").oninput = fxCount;
+      setInterval(() => { if (fx.ws && fx.ws.readyState === 1) fx.ws.send(JSON.stringify({ ping: 1 })); }, 30000);
+      // Every minute: is it open? A market that has just opened gets its prices again.
+      setInterval(() => {
+        if (!fxShown() || document.hidden || !fx.ws || fx.ws.readyState !== 1) return;
+        fxAsk({ active_symbols: "brief" }, "list");
+        fxPocAsk();
+        Object.keys(FX).forEach((c) => { const x = fx.info[c]; if (x.open && Date.now() / 1000 - x.t > 90) fxAsk({ ticks: c, subscribe: 1 }, "tick", c); });
+      }, 60000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden && fxShown() && fx.ws && fx.ws.readyState === 1) { fxCandles(); fxDaily(); } });      // the phone was asleep
     })();
 
     // ===================== COMMUNITY =====================
