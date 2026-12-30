@@ -701,6 +701,14 @@
     #bb-markets { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 0.3rem; padding: 0 0.5rem 0.5rem; } #bb-markets button { font: inherit; font-weight: 700; font-size: 0.8rem; min-height: 40px; padding: 0 0.1rem; color: var(--text); background: var(--sunk); border: 1px solid var(--line); border-radius: 7px; cursor: pointer; } #bb-markets button[aria-pressed="true"] { background: var(--step); border-color: var(--step); color: #fff; }
     .bb-small { font: 800 1.1rem/1 system-ui, sans-serif; width: 38px; height: 38px; color: var(--text); background: var(--panel); border: 1px solid var(--muted); border-radius: 8px; cursor: pointer; } .bb-small:disabled { opacity: 0.4; cursor: not-allowed; } .bb-seq, .bb-digits { display: flex; flex-wrap: wrap; gap: 0.25rem; }
     .bb-digits button { font: inherit; font-weight: 800; width: 36px; height: 38px; color: var(--text); background: var(--panel); border: 1px solid var(--muted); border-radius: 7px; cursor: pointer; } .bb-digits button[aria-pressed="true"] { background: var(--k); border-color: var(--k); color: #fff; } .phone .bb-small { width: 44px; height: 44px; } .phone .bb-digits { display: grid; grid-template-columns: repeat(5, 1fr); flex: 1 1 100%; } .phone .bb-digits button { width: auto; height: 44px; }
+    #dna-box[hidden] { display: none !important; } #dna-box { position: fixed; z-index: 30; right: 12px; top: 112px; bottom: 34px; width: 425px; overflow-y: auto; background: var(--panel); color: var(--text); border: 2px solid var(--ink); border-radius: 12px; padding: 0.8rem 0.9rem; box-shadow: 0 8px 30px #0004; }
+    #dna-box h4 { margin: 0.9rem 0 0.3rem; } .dna-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; } .dna-line { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.5rem 0; } .dna-g { color: var(--up); } .dna-r { color: var(--down); }
+    #dna-next { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; } #dna-next div { background: #101A46; color: #fff; border-radius: 10px; padding: 0.55rem 0.65rem; } #dna-next div.up { background: #0A6B41; } #dna-next div.down { background: #A81B36; } #dna-next span, #dna-next small { display: block; font-size: 0.78rem; } #dna-next b { font-size: 1rem; line-height: 1.25; }
+    .dna-table { width: 100%; border-collapse: collapse; } .dna-table th, .dna-table td { text-align: left; padding: 0.3rem 0.35rem; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 0.85rem; white-space: normal; } .dna-table small { display: block; font-size: 0.74rem; font-weight: 400; color: var(--muted); } .dna-table thead th { font-size: 0.75rem; color: var(--muted); } .dna-table td.dna-lg { background: #BFE8D2; color: #06351F; } .dna-table td.dna-lr { background: #F8CDD4; color: #56101D; } .dna-table td.dna-lg small, .dna-table td.dna-lr small { color: inherit; }
+    .phone #dna-box, #dna-box.low { left: 6px; right: 6px; width: auto; top: auto; bottom: 0; height: 56vh; border-radius: 12px 12px 0 0; }
+    @media (max-width: 760px) { #dna-box { left: 6px; right: 6px; width: auto; top: auto; bottom: 0; height: 56vh; } }
+    .dna-table th { min-width: 4.2rem; }
+    @media (min-width: 761px) { body:not(.phone).dna-on .page[data-page="charts"] { padding-right: 440px !important; } }
     #heat-panel[hidden] { display: none !important; } .lap #heat-panel { height: 100%; overflow-y: auto; } #heat-panel h4 { margin: 1.1rem 0 0.4rem; } .heat-wide { overflow-x: auto; }
     .heat { width: 100%; border-collapse: separate; border-spacing: 3px; } .heat th, .heat td { padding: 0.35rem 0.5rem; text-align: center; white-space: nowrap; border: 0; font-variant-numeric: tabular-nums; } .heat th { font-size: 0.82rem; font-weight: 600; } .heat tr > th:first-child { text-align: left; } .heat td { background: var(--line); border-radius: 5px; } .heat small { display: block; font-size: 0.72rem; }
     .heat td.g1 { background: #BFE8D2; color: #06351F; } .heat td.g2 { background: #0B7F4C; color: #fff; } .heat td.r1 { background: #F8CDD4; color: #56101D; } .heat td.r2 { background: #B91F3C; color: #fff; } .heat td.few { background: transparent; } .heat td.held { outline: 3px solid #FFC23C; outline-offset: -3px; }
@@ -1444,6 +1452,27 @@
 
       <section class="page" data-page="charts" hidden>
         <h1>Charts</h1>
+        <aside id="dna-box" aria-label="Tick DNA" hidden>
+          <div class="dna-head"><h3>TICK DNA, <span id="dna-name"></span></h3><button type="button" class="btn btn-line" id="dna-close">Close</button></div>
+          <div class="dna-line"><div class="seg" id="dna-times" role="group" aria-label="Candle time"><button type="button" data-g="60">1 min</button><button type="button" data-g="120">2 min</button><button type="button" data-g="300">5 min</button></div><button type="button" class="btn btn-line" id="dna-latest" hidden>Latest candle</button></div>
+          <p class="small" id="dna-live"></p>
+          <h4 id="dna-title">Candle</h4>
+          <p id="dna-why"></p>
+          <h4>What to expect after it</h4>
+          <div id="dna-next"></div>
+          <h4>Its DNA, and what followed</h4>
+          <div class="dna-line"><div class="seg" id="dna-steps" role="group" aria-label="Which candle after it"><button type="button" data-k="1">Candle 1</button><button type="button" data-k="2">Candle 2</button></div><div class="seg" id="dna-pools" role="group" aria-label="Markets counted"><button type="button" data-p="one">This market</button><button type="button" data-p="all">All</button></div></div>
+          <table class="dna-table"><thead><tr><th>Reason</th><th>Seen</th><th>Then green</th><th>Influence</th></tr></thead><tbody id="dna-rows"></tbody></table>
+          <h4>Second check, this market</h4>
+          <table class="dna-table"><thead><tr><th>Tool</th><th>Seen</th><th>Then green</th><th>Influence</th></tr></thead><tbody id="dna-tools"></tbody></table>
+          <h4>Score</h4>
+          <table class="dna-table"><tbody id="dna-score"></tbody></table>
+          <p class="small muted">Each one is written when a candle closes and marked when the next one closes, while the site is open. A prediction passed the test. A guess is only the side with more similar candles, written even when there is no edge. To earn you need more than about 51.3% when $1 pays back $1.95.</p>
+          <h4>Old ticks</h4>
+          <div class="dna-line"><button type="button" class="btn btn-line" id="dna-load1">Load 24 hours (about 40 MB)</button><button type="button" class="btn btn-line" id="dna-load3">Load 3 days (about 120 MB)</button><button type="button" class="btn btn-line" id="dna-stop" hidden>Stop loading</button></div>
+          <p class="small muted" id="dna-say" role="status"></p>
+          <p class="small muted">Tap a candle on the chart to read it. The DNA explains how a candle was made. It cannot promise the next one.</p>
+        </aside>
         <div id="charts-slot"><div class="panel chart-box" id="chart-box">
           <div class="chart-tools">
             <select id="frame-select" aria-label="Time frame"></select>
@@ -1454,6 +1483,7 @@
             <button type="button" class="btn btn-line" id="pat-btn" aria-pressed="true" title="Chart patterns: reversal, continuation and ranging">Patterns</button>
             <button type="button" class="btn btn-line" id="poc-btn" aria-pressed="false" title="Point of control: the price where the market spent the most time">POC</button>
             <button type="button" class="btn btn-line" id="setup-btn" aria-pressed="true" title="Two BOS setup: a big break, a small break, the sweep, then the zone">2 BOS</button>
+            <button type="button" class="btn btn-line" id="dna-btn" aria-pressed="false" title="Tick DNA: why a candle became green or red, and what followed">Tick DNA</button>
             <button type="button" class="btn btn-line" id="move-btn" aria-pressed="false" title="How far the price usually goes in one day">Day move</button>
             <button type="button" class="btn btn-line" id="tools-btn" aria-expanded="false" aria-controls="chart-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4v6M9 14v6"/></svg>Tools</button>
             <button type="button" class="btn btn-line" id="full-btn" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Full screen</span></button>
@@ -1685,6 +1715,10 @@
             <p>Copy, delete, locks, the recycle bin and backups are in <b>Manage</b>. A locked bot runs but cannot be changed. Deleted bots can be restored for 30 days. Bots under "Free bots" can be run and changed, and Put back the original undoes your changes.</p>
             <p>On the right you set the markets, stake, limits, recovery and speed. They work as on the Bots page. Only one bot runs at a time, a built one or one from the Bots page.</p>
             <p>Your bots are saved in this browser only. Save a backup file in Manage, so that you can put them back if you clear its data, or open them on another device.</p></details>
+          <details class="panel"><summary>Tick DNA</summary>
+            <p>Open <b>Charts</b> and press <b>Tick DNA</b>. Tap a candle of 1, 2 or 5 minutes to see why it became green or red: twelve reasons read from its own ticks, then the usual tools as a second check.</p>
+            <p>The site then finds past candles with the same color and at least 10 of the 12 reasons the same, and counts what the next 1 and 2 candles were. It names a color only when that passed a test on newer candles. Otherwise it says <b>No edge, do not trade</b>.</p>
+            <p>The score is written while the site is open. Load 24 hours or 3 days of ticks first.</p></details>
           <details class="panel"><summary>Heat map</summary>
             <p>Open <b>Analysis</b> and press <b>Heat map</b>. <b>Now</b> shows for every market which side is dominating, equal or very weak at this moment.</p>
             <p><b>History</b> looks back at each percentage level and shows what the next 1, 5 or 10 ticks did. Load 24 hours or 3 days of old ticks first.</p>
@@ -1746,7 +1780,7 @@
         <p>No strategy or bot on this site guarantees a profit. Only trade with money you can afford to lose.</p>
         <p>Dollar Heist is an independent site built on the Deriv API. It is not owned or run by Deriv. It may earn a commission on trades made here, which can lower your payout.</p>
         <p>Lightweight Charts™. Copyright © 2026 TradingView, Inc.</p></details>
-      <span>Version 73. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
+      <span>Version 74. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
     </div>
   </footer>
 
@@ -9319,6 +9353,7 @@
         askCandles(bars[0].t - 1);
       });
       bigChart.subscribeCrosshairMove((e) => drawLegend(e && e.time));
+      bigChart.subscribeClick(dnaTap);
     }
 
     function styleChart() {
@@ -9369,7 +9404,7 @@
       if (view.levels.zones || view.levels.trends || view.levels.channel) { findLevels(); mainSeries.attachPrimitive(levelsLayer); }
       if (best.on) mainSeries.attachPrimitive(bestLayer);
       mainSeries.attachPrimitive(touchLayer);
-      mainSeries.attachPrimitive(whyLayer); mainSeries.attachPrimitive(pocLayer); mainSeries.attachPrimitive(setupLayer); mainSeries.attachPrimitive(moveLayer);
+      mainSeries.attachPrimitive(whyLayer); mainSeries.attachPrimitive(pocLayer); mainSeries.attachPrimitive(dnaLayer); mainSeries.attachPrimitive(setupLayer); mainSeries.attachPrimitive(moveLayer);
       mainSeries.attachPrimitive(drawLayer);
       bigChart.panes().forEach((p, i) => p.setStretchFactor(i ? 1 : 3));
       if (fit && bars.length) {
@@ -10723,16 +10758,16 @@
       }
       return to - start > 60 && !(G.end && to <= G.end) ? to : 0;
     }
-    const gapMiss = (code) => gapSet.src === "heat" ? heatHole(code, gapSet.days) : gapHole(code);
+    const gapMiss = (code) => gapSet.src !== "gap" ? heatHole(code, gapSet.days, gapSet.src === "dna") : gapHole(code);
     // How much of the wanted time is there, from 0 to 1.
     function gapDone() {
-      const codes = openMarkets().filter((c) => scanBook[c] && scanBook[c].ready), long = (gapSet.src === "heat" ? gapSet.days : 1) * GAP_DAY;
+      const codes = openMarkets().filter((c) => scanBook[c] && scanBook[c].ready), long = (gapSet.src !== "gap" ? gapSet.days : 1) * GAP_DAY;
       return codes.reduce((s, c) => { const hole = gapMiss(c); return s + (hole ? Math.min(1, Math.max(0, 1 - (hole - (Date.now() / 1000 - long)) / long)) : 1); }, 0) / Math.max(1, codes.length);
     }
     let heatSaved = 0;
     function heatSoon() { if (Date.now() - heatSaved > 20000) { heatSaved = Date.now(); heatSave(); } }
     function gapStart(src, days) {
-      gapSet.src = src; if (src === "heat") gapSet.days = days;
+      gapSet.src = src; if (src !== "gap") gapSet.days = days;
       gapSet.load = true; gapFails = 0; gapSay = "";
       openMarkets().forEach((c) => { delete gapOf(c).end; });
       gapSaveSet(); gapNext(); gapShow();
@@ -10744,7 +10779,7 @@
       const ready = openMarkets().filter((c) => gapDecimals(c) !== null && scanBook[c].list.length > 50), todo = ready.map((c) => [c, gapMiss(c)]).filter((x) => x[1]).sort((a, b) => b[1] - a[1])[0];
       if (!todo) {
         if (!ready.length || ready.length < openMarkets().length) { gapWait = setTimeout(gapNext, 3000); return; }
-        gapStop("The last " + (gapSet.src === "heat" && gapSet.days === 3 ? "3 days" : "24 hours") + " are " + (gapSet.src === "heat" ? "loaded" : "checked") + " in every market.");
+        gapStop("The last " + (gapSet.src !== "gap" && gapSet.days === 3 ? "3 days" : "24 hours") + " are " + (gapSet.src !== "gap" ? "loaded" : "checked") + " in every market.");
         return;
       }
       if (!gapWs || gapWs.readyState > 1) {
@@ -10774,7 +10809,7 @@
       gapFails = 0; gapSay = "";
       const D = gapDecimals(A.code), G = gapOf(A.code), list = D === null ? [] : msg.history.prices.map((q, i) => makePoint(msg.history.times[i], q, D));
       if (list.length > 1) gapAdd(A.code, list);
-      if (gapSet.src === "heat" && D !== null) { if (heatHole(A.code, gapSet.days) >= A.to) heatOf(A.code).known.add(A.to); heatSoon(); }
+      if (gapSet.src !== "gap" && D !== null) { const price = gapSet.src === "dna"; if (heatHole(A.code, gapSet.days, price) >= A.to) heatOf(A.code)[price ? "knownQ" : "known"].add(A.to); heatSoon(); }
       // Deriv has nothing older, or a break in its prices: this place is not asked again.
       if (gapSet.src === "gap" && D !== null && gapHole(A.code) >= A.to) { if (list.length > 1 && list[0].t < A.to - 60) gapSpan(G, list[0].t, A.to); else G.end = A.to; }
       gapSave();
@@ -10882,7 +10917,7 @@
         if (GAP_SIZES.includes(x.n)) gapSet.n = x.n;
         if (Number.isInteger(x.d) && x.d >= 0 && x.d <= 8) gapSet.d = x.d;
         if (x.at >= 50 && x.at <= 100) gapSet.at = x.at;
-        gapSet.alert = x.alert === true; gapSet.load = x.load === true; if (x.src === "heat") gapSet.src = "heat"; if (x.days === 3) gapSet.days = 3; if (["even", "over", "rise"].includes(x.pair)) gapSet.pair = x.pair;
+        gapSet.alert = x.alert === true; gapSet.load = x.load === true; if (x.src === "heat" || x.src === "dna") gapSet.src = x.src; if (x.days === 3) gapSet.days = 3; if (["even", "over", "rise"].includes(x.pair)) gapSet.pair = x.pair;
         gapMerge(JSON.parse(localStorage.getItem("gap-records") || "{}"));
       } catch (e) { /* start fresh */ }
       const change = () => { gapSaveSet(); gapShow(); };
@@ -10908,60 +10943,68 @@
     const HEAT_ROWS = 20, HEAT_KEEP = 3.2 * 86400, HEAT_BLOCK = 21600, HEAT_LEAST = 100;
     const HEAT_STEP = { 50: 2, 100: 2, 500: 5, 1000: 5 };      // the size of one level, in ticks
     let heatSet = { h: 1, market: "all" }, heatReady = false, heatDb = null, heatDirty = new Set(), heatRun = 0, heatMap = null, heatAt = 0, heatBusy = false;
-    const heatOf = (code) => heatTicks[code] = heatTicks[code] || { t: new Uint32Array(4096), v: new Uint8Array(4096), n: 0, seg: [], known: new Set() };
+    const heatOf = (code) => heatTicks[code] = heatTicks[code] || { t: new Uint32Array(4096), v: new Uint8Array(4096), q: new Int32Array(4096), n: 0, ver: 0, dec: 2, seg: [], sq: [], known: new Set(), knownQ: new Set() };
     const heatByte = (p, was) => p.d + (!was ? 48 : p.q > was.q ? 16 : p.q < was.q ? 32 : 0);
 
     function heatSegs(H) {
       const seg = [];
       for (let i = 0, from = 0; i < H.n; i++) if (i === H.n - 1 || H.t[i + 1] - H.t[i] > GAP_BREAK) { seg.push([from, i + 1]); from = i + 1; }
       H.seg = seg;
+      const sq = [];                    // the same, only where the price is known too
+      for (let i = 0, from = -1; i <= H.n; i++) { const good = i < H.n && H.q[i] > 0; if (from >= 0 && (!good || H.t[i] - H.t[i - 1] > GAP_BREAK)) { sq.push([from, i]); from = -1; } if (good && from < 0) from = i; }
+      H.sq = sq;
+      H.ver++;
     }
     function heatDirt(code, from, to) { for (let b = Math.floor(from / HEAT_BLOCK); b <= Math.floor(to / HEAT_BLOCK); b++) heatDirty.add(code + "/" + b); }
     // Two lists in order of time become one. The same tick is kept once.
-    function heatJoin(t1, v1, n1, t2, v2, n2) {
-      const t = new Uint32Array(n1 + n2 + 4096), v = new Uint8Array(n1 + n2 + 4096);
+    function heatJoin(t1, v1, n1, t2, v2, n2, q1, q2) {
+      const t = new Uint32Array(n1 + n2 + 4096), v = new Uint8Array(n1 + n2 + 4096), q = new Int32Array(n1 + n2 + 4096);
       let i = 0, j = 0, n = 0;
       while (i < n1 || j < n2) {
-        if (j >= n2 || (i < n1 && t1[i] < t2[j])) { t[n] = t1[i]; v[n++] = v1[i++]; }
-        else if (i >= n1 || t2[j] < t1[i]) { t[n] = t2[j]; v[n++] = v2[j++]; }
-        else { t[n] = t1[i]; v[n++] = v1[i] < 48 ? v1[i] : v2[j]; i++; j++; }
+        if (j >= n2 || (i < n1 && t1[i] < t2[j])) { t[n] = t1[i]; q[n] = q1[i]; v[n++] = v1[i++]; }
+        else if (i >= n1 || t2[j] < t1[i]) { t[n] = t2[j]; q[n] = q2[j]; v[n++] = v2[j++]; }
+        else { t[n] = t1[i]; q[n] = q1[i] || q2[j]; v[n++] = v1[i] < 48 ? v1[i] : v2[j]; i++; j++; }
       }
-      return { t: t, v: v, n: n };
+      return { t: t, v: v, q: q, n: n };
     }
-    function heatMerge(code, t, v, n) {
+    function heatMerge(code, t, v, n, q) {
       if (!n) return;
-      const H = heatOf(code), J = heatJoin(H.t, H.v, H.n, t, v, n), old = Date.now() / 1000 - HEAT_KEEP;
+      const H = heatOf(code), J = heatJoin(H.t, H.v, H.n, t, v, n, H.q, q), old = Date.now() / 1000 - HEAT_KEEP;
       let k = 0;
       while (k < J.n && J.t[k] < old) k++;
-      H.t = k ? J.t.slice(k) : J.t; H.v = k ? J.v.slice(k) : J.v; H.n = J.n - k;
+      H.t = k ? J.t.slice(k) : J.t; H.v = k ? J.v.slice(k) : J.v; H.q = k ? J.q.slice(k) : J.q; H.n = J.n - k;
       heatSegs(H);
     }
+    const heatPoints = (q, by) => { const x = Math.round(q * by); return x > 0 && x < 2147483647 ? x : 0; };
     // A list of prices without a break in it.
     function heatPut(code, list) {
-      const n = list.length, t = new Uint32Array(n), v = new Uint8Array(n);
-      for (let i = 0; i < n; i++) { t[i] = list[i].t; v[i] = heatByte(list[i], list[i - 1]); }
-      heatMerge(code, t, v, n);
+      const n = list.length, t = new Uint32Array(n), v = new Uint8Array(n), q = new Int32Array(n), dec = gapDecimals(code), by = dec === null ? 0 : Math.pow(10, dec);
+      if (dec !== null) heatOf(code).dec = dec;
+      for (let i = 0; i < n; i++) { q[i] = heatPoints(list[i].q, by); t[i] = list[i].t; v[i] = heatByte(list[i], list[i - 1]); }
+      heatMerge(code, t, v, n, q);
       heatDirt(code, t[0], t[n - 1]);
     }
     function heatTick(code, p, was) {
       const H = heatOf(code), last = H.n ? H.t[H.n - 1] : 0;
       if (p.t <= last) return;
-      if (H.n === H.t.length) { const t = new Uint32Array(H.n * 2), v = new Uint8Array(H.n * 2); t.set(H.t); v.set(H.v); H.t = t; H.v = v; }
+      if (H.n === H.t.length) { const t = new Uint32Array(H.n * 2), v = new Uint8Array(H.n * 2), q = new Int32Array(H.n * 2); t.set(H.t); v.set(H.v); q.set(H.q); H.t = t; H.v = v; H.q = q; }
       const near = was && p.t - was.t <= GAP_BREAK;
-      H.t[H.n] = p.t; H.v[H.n++] = heatByte(p, near ? was : null);
+      const dec = gapDecimals(code); if (dec !== null) H.dec = dec;
+      H.t[H.n] = p.t; H.q[H.n] = dec === null ? 0 : heatPoints(p.q, Math.pow(10, dec)); H.v[H.n++] = heatByte(p, near ? was : null);
+      if (H.q[H.n - 1]) { const z = H.sq[H.sq.length - 1]; if (z && z[1] === H.n - 1 && p.t - last <= GAP_BREAK) z[1] = H.n; else H.sq.push([H.n - 1, H.n]); }
       if (H.seg.length && p.t - last <= GAP_BREAK) H.seg[H.seg.length - 1][1] = H.n; else H.seg.push([H.n - 1, H.n]);
       heatDirty.add(code + "/" + Math.floor(p.t / HEAT_BLOCK));
     }
     // The newest part of the last days that is missing, as the time where it ends.
-    function heatHole(code, days) {
-      const H = heatOf(code), now = Math.floor(Date.now() / 1000), start = now - days * 86400;
+    function heatHole(code, days, price) {
+      const H = heatOf(code), seg = price ? H.sq : H.seg, known = price ? H.knownQ : H.known, now = Math.floor(Date.now() / 1000), start = now - days * 86400;
       let to = now;
-      for (let j = H.seg.length - 1; j >= 0; j--) {
-        const a = H.t[H.seg[j][0]], b = H.t[H.seg[j][1] - 1];
-        if (to - b > 60 && !H.known.has(to)) break;
+      for (let j = seg.length - 1; j >= 0; j--) {
+        const a = H.t[seg[j][0]], b = H.t[seg[j][1] - 1];
+        if (to - b > 60 && !known.has(to)) break;
         to = Math.min(to, a);
       }
-      return to - start > 60 && !H.known.has(to) ? to : 0;
+      return to - start > 60 && !known.has(to) ? to : 0;
     }
     const heatHours = (code) => { const H = heatTicks[code]; return H ? H.seg.reduce((s, x) => s + H.t[x[1] - 1] - H.t[x[0]], 0) / 3600 : 0; };
 
@@ -10986,10 +11029,10 @@
           };
           tx.oncomplete = () => {
             Object.keys(parts).forEach((code) => {
-              const all = parts[code].sort((a, b) => a[0] - b[0]), n = all.reduce((s, x) => s + x[1].t.length, 0), t = new Uint32Array(n), v = new Uint8Array(n);
+              const all = parts[code].sort((a, b) => a[0] - b[0]), n = all.reduce((s, x) => s + x[1].t.length, 0), t = new Uint32Array(n), v = new Uint8Array(n), q = new Int32Array(n);
               let at = 0;
-              all.forEach(([, x]) => { t.set(x.t, at); v.set(x.v, at); at += x.t.length; });
-              heatMerge(code, t, v, n);
+              all.forEach(([, x]) => { t.set(x.t, at); v.set(x.v, at); if (x.q instanceof Int32Array && x.q.length === x.t.length) q.set(x.q, at); at += x.t.length; });
+              heatMerge(code, t, v, n, q);
             });
             done();
           };
@@ -11008,10 +11051,10 @@
           if (!H) return;
           const find = (x) => { let lo = 0, hi = H.n; while (lo < hi) { const m = (lo + hi) >> 1; if (H.t[m] < x) lo = m + 1; else hi = m; } return lo; }, i = find(from), k = find(from + HEAT_BLOCK);
           if (k <= i) return;
-          const t = H.t.slice(i, k), v = H.v.slice(i, k), had = store.get(key);
+          const t = H.t.slice(i, k), v = H.v.slice(i, k), q = H.q.slice(i, k), had = store.get(key);
           had.onsuccess = () => {                       // another tab may have saved ticks that this one does not have
-            const x = had.result, good = x && x.t instanceof Uint32Array && x.v instanceof Uint8Array, J = good ? heatJoin(x.t, x.v, x.t.length, t, v, t.length) : null;
-            store.put(J ? { t: J.t.slice(0, J.n), v: J.v.slice(0, J.n) } : { t: t, v: v }, key);
+            const x = had.result, good = x && x.t instanceof Uint32Array && x.v instanceof Uint8Array, J = good ? heatJoin(x.t, x.v, x.t.length, t, v, t.length, x.q instanceof Int32Array && x.q.length === x.t.length ? x.q : new Int32Array(x.t.length), q) : null;
+            store.put(J ? { t: J.t.slice(0, J.n), v: J.v.slice(0, J.n), q: J.q.slice(0, J.n) } : { t: t, v: v, q: q }, key);
           };
         });
       } catch (e) { /* kept only while the page is open */ }
@@ -11122,7 +11165,7 @@
       const on = gapSet.load && gapSet.src === "heat", other = gapSet.load && !on;
       $("heat-stop").hidden = !on; $("heat-load1").hidden = $("heat-load3").hidden = on;
       $("heat-load1").disabled = $("heat-load3").disabled = other;
-      $("heat-say").textContent = other ? "Records is loading ticks now. They are used here too." : on ? (gapSay || "Loading old ticks: " + Math.floor(gapDone() * 100) + "% done. You can use the other pages while it works.") : gapSay || "The ticks are kept in this browser for 3 days.";
+      $("heat-say").textContent = other ? "Another page loads ticks now. They are used here too." : on ? (gapSay || "Loading old ticks: " + Math.floor(gapDone() * 100) + "% done. You can use the other pages while it works.") : gapSay || "The ticks are kept in this browser for 3 days.";
     }
     function heatFill() {
       const list = $("heat-market"), codes = openMarkets();
@@ -11153,6 +11196,378 @@
       window.addEventListener("pagehide", heatSave);
       heatOpen();
       gapShow();
+    })();
+
+    // ===================== TICK DNA =====================
+    // Our own method. A candle is opened up and its ticks are read: twelve reasons that made it green or red.
+    // Then the past candles with a similar DNA are found, to see if one or two candles later one color came more often.
+    const DNA_TIMES = [60, 120, 300], DNA_NEED = 300, DNA_LEAST = 40, DNA_NEAR = 2, DNA_PAY = 0.513;
+    const DNA = [
+      ["Votes", ["Votes against", "Votes for"]], ["Punch", ["Punch against", "Punch for"]], ["Burst", ["No burst", "Burst"]], ["First push", ["First push against", "First push for"]],
+      ["Late turn", ["No late turn", "Late turn"]], ["Control", ["Low control", "Some control", "High control"]], ["Fight", ["Few crosses", "Many crosses"]], ["Give back", ["Kept its move", "High give back"]],
+      ["Speed", ["Slowed down", "Steady speed", "Got faster"]], ["Straightness", ["Wasted movement", "Straight"]], ["Longest run", ["Longest run against", "Longest run for"]], ["Handover", ["Handover against", "Handover for"]]
+    ];
+    const DNA_MORE = ["RSI", "Average", "Trend", "Supply and demand", "POC", "Wicks"];
+    const dna = { on: false, g: 60, pick: 0, step: 1, pool: "one", marks: {}, asked: [], score: {}, key: "" };
+    const dnaKept = {};               // market/time -> all closed candles that are whole, in small lists
+
+    // Reads the ticks a to b - 1 of one candle. Prices are whole numbers here (points).
+    function dnaOf(H, a, b) {
+      const q = H.q, o = q[a], c = q[b - 1], s = Math.sign(c - o), n = b - a;
+      let up = 0, down = 0, sumUp = 0, sumDown = 0, b1 = 0, b2 = 0, b3 = 0, best = 0, side = 0, cross = 0, last = 0, runUp = 0, runDown = 0, mostUp = 0, mostDown = 0, first = 0, second = 0, h = o, l = o;
+      const mid = a + (n >> 1);
+      for (let i = a + 1; i < b; i++) {
+        const x = q[i] - q[i - 1], z = x < 0 ? -x : x, w = Math.sign(q[i] - o);
+        if (x > 0) { up++; sumUp += x; runUp++; runDown = 0; if (runUp > mostUp) mostUp = runUp; } else if (x < 0) { down++; sumDown -= x; runDown++; runUp = 0; if (runDown > mostDown) mostDown = runDown; } else runUp = runDown = 0;
+        if (z > Math.abs(b1)) { b3 = b2; b2 = b1; b1 = x; } else if (z > Math.abs(b2)) { b3 = b2; b2 = x; } else if (z > Math.abs(b3)) b3 = x;
+        if (w && w === s) side++;
+        if (w && last && w !== last) cross++;
+        if (w) last = w;
+        if ((q[i] - o) * s > best) best = (q[i] - o) * s;
+        if (q[i] > h) h = q[i]; else if (q[i] < l) l = q[i];
+        if (i <= mid) first += z; else second += z;
+      }
+      const all = sumUp + sumDown, body = Math.abs(c - o), au = up ? sumUp / up : 0, ad = down ? sumDown / down : 0, at = (f) => Math.sign(q[a + Math.round((n - 1) * f)] - o), root = Math.sqrt(Math.max(1, n - 1));
+      let before = 0;
+      if (a >= 6 && H.t[a] - H.t[a - 6] <= 6 * GAP_BREAK && H.q[a - 6] > 0) before = Math.sign(q[a - 1] - q[a - 6]);
+      const speed = first > 0 ? second / first * (mid - a) / Math.max(1, b - 1 - mid) : 1, control = side / Math.max(1, n - 1), back = best > 0 ? 1 - body / best : 0, straight = all > 0 ? body / all * root : 0;
+      return {
+        s: s, o: o, c: c, h: h, l: l, n: n, up: up, down: down, au: au, ad: ad, burst: (b1 + b2 + b3) * s, body: body, cross: cross, control: control, back: back, speed: speed, straight: all > 0 ? body / all : 0, mostUp: mostUp, mostDown: mostDown, q1: at(0.25), q3: at(0.75), before: before,
+        votes: (up - down) * (au + ad) / 2, punch: (up + down) * (au - ad) / 2,       // together they are exactly the body
+        g: [(up - down) * s > 0 ? 1 : 0, (au - ad) * s > 0 ? 1 : 0, (b1 + b2 + b3) * s >= body && body > 0 ? 1 : 0, at(0.25) === s ? 1 : 0, at(0.75) === -s ? 1 : 0, control >= 0.75 ? 2 : control >= 0.4 ? 1 : 0, cross / root >= 0.65 ? 1 : 0, back >= 0.5 ? 1 : 0, speed > 1.15 ? 2 : speed < 0.87 ? 0 : 1, straight >= 1.2 ? 1 : 0, (mostUp - mostDown) * s > 0 ? 1 : 0, before === s ? 1 : 0]
+      };
+    }
+    const dnaBits = (g) => g.reduce((x, v, i) => x | (v << (2 * i)), 0);
+    // All whole closed candles of a market. Only new ticks are read again.
+    function dnaBars(code, g) {
+      const H = heatTicks[code], key = code + "/" + g;
+      if (!H || H.n < 60) return null;
+      let D = dnaKept[key];
+      if (!D || D.ver !== H.ver) D = dnaKept[key] = { ver: H.ver, at: 0, n: 0, t: new Uint32Array(512), from: new Uint32Array(512), len: new Uint16Array(512), col: new Int8Array(512), bits: new Uint32Array(512), p: new Float64Array(2048) };
+      const tick = heatTickLong(H), least = 0.9 * g / tick, now = Date.now() / 1000;
+      let a = D.at;
+      while (a < H.n) {
+        const T = Math.floor(H.t[a] / g) * g;
+        let b = a + 1, whole = H.q[a] > 0;
+        while (b < H.n && H.t[b] < T + g) { if (H.t[b] - H.t[b - 1] > GAP_BREAK || !H.q[b]) whole = false; b++; }
+        if (b === H.n && now < T + g + 2) break;
+        if (whole && b - a >= least && H.t[a] - T <= 2 * tick + 1 && T + g - H.t[b - 1] <= 3 * tick + 1) {
+          if (D.n === D.t.length) { const big = (x, k) => { const y = new x.constructor(x.length * k); y.set(x); return y; }; ["t", "from", "len", "col", "bits", "p"].forEach((f) => { D[f] = big(D[f], 2); }); }
+          const x = dnaOf(H, a, b), i = D.n++;
+          D.t[i] = T; D.from[i] = a; D.len[i] = b - a; D.col[i] = x.s; D.bits[i] = dnaBits(x.g); D.p[4 * i] = x.o; D.p[4 * i + 1] = x.h; D.p[4 * i + 2] = x.l; D.p[4 * i + 3] = x.c;
+        }
+        a = b;
+        D.at = a;
+      }
+      return D;
+    }
+    const heatTickLong = (H) => { const x = H.seg[H.seg.length - 1]; return x && x[1] - x[0] > 20 ? (H.t[x[1] - 1] - H.t[x[0]]) / (x[1] - x[0] - 1) : 1; };
+    // The color of the candle k places after candle i: 1 green, -1 red, 0 not known or no color.
+    const dnaNext = (D, i, k, g) => i + k < D.n && D.t[i + k] === D.t[i] + k * g ? D.col[i + k] : 0;
+    const dnaCut = (D) => D.n ? D.t[0] + (D.t[D.n - 1] - D.t[0]) * 2 / 3 : 0;
+    // x: [green older, red older, green newer, red newer]. Found in the older part, tested on the newer part.
+    function dnaJudge(x) {
+      const z = (a, b) => a + b ? (a - b) / Math.sqrt(a + b) : 0, zo = z(x[0], x[1]), zn = z(x[2], x[3]), green = x[0] + x[2], seen = green + x[1] + x[3], za = z(green, seen - green), enough = x[0] + x[1] >= DNA_LEAST && x[2] + x[3] >= DNA_LEAST, found = enough && Math.abs(zo) >= 2, same = zn * Math.sign(zo);
+      return { seen: seen, green: seen ? green / seen : 0.5, enough: enough, found: found, held: found && same >= 2.5, firm: found && Math.abs(zo) >= 2.5 && same >= 3, maybe: found && same >= 1 && same < 2.5, lead: enough && Math.abs(za) >= 2 ? Math.sign(za) : 0 };
+    }
+    // Candles with the same color and at least ten of the twelve reasons the same.
+    function dnaLike(list, g, bits, col, skip) {
+      const out = [[0, 0, 0, 0], [0, 0, 0, 0]];
+      list.forEach(([code, D]) => {
+        const cut = dnaCut(D);
+        for (let i = 0; i < D.n; i++) {
+          if (D.col[i] !== col) continue;
+          let x = D.bits[i] ^ bits;
+          x = (x | (x >>> 1)) & 0x555555;
+          let k = 0;
+          while (x && k <= DNA_NEAR) { x &= x - 1; k++; }
+          if (k > DNA_NEAR || (skip && skip[0] === code && skip[1] === D.t[i])) continue;
+          const part = D.t[i] >= cut ? 2 : 0, one = dnaNext(D, i, 1, g), two = dnaNext(D, i, 2, g);
+          if (one) out[0][part + (one < 0 ? 1 : 0)]++;
+          if (two) out[1][part + (two < 0 ? 1 : 0)]++;
+        }
+      });
+      return out;
+    }
+    // What to expect after one candle. This market and all markets are both asked. A side is only given when it passed the test and can pay.
+    function dnaGuess(code, g, D, i, all) {
+      const skip = [code, D.t[i]], own = dnaLike([[code, D]], g, D.bits[i], D.col[i], skip), wide = dnaLike(all, g, D.bits[i], D.col[i], skip);
+      const c = D.col[i] > 0 ? 0 : 1, key = g + "/" + all.map((z) => z[0] + z[1].n + "v" + z[1].ver).join();
+      if (!dnaWide || dnaWide.key !== key) dnaWide = { key: key, sum: dnaCounted(all, g) };
+      const sums = [[dnaCounted([[code, D]], g), "this market"], [dnaWide.sum, "all markets"]], pays = (x) => Math.max(x.green, 1 - x.green) >= DNA_PAY;
+      return [0, 1].map((k) => {
+        const a = dnaJudge(wide[k]), b = dnaJudge(own[k]), found = [];
+        [[b, "this market"], [a, "all markets"]].forEach(([x, from]) => { if (x.held) found.push({ x: x, from: from, why: "" }); });
+        // One reason alone can do it too. There are many of them, so its test is harder.
+        sums.forEach(([S, from]) => { for (let r = 0; r < 12; r++) { const v = (D.bits[i] >>> (2 * r)) & 3, x = dnaJudge(S[c][r][v][k]); if (x.firm) found.push({ x: x, from: from, why: DNA[r][1][v] }); } });
+        const good = found.filter((f) => pays(f.x)).sort((p, q) => Math.abs(q.x.green - 0.5) - Math.abs(p.x.green - 0.5)), use = good[0] || { x: a, from: "all markets", why: "" }, split = good.some((f) => (f.x.green > 0.5) !== (use.x.green > 0.5));
+        const x = use.x, side = good.length && !split ? (x.green > 0.5 ? 1 : -1) : 0;
+        return { seen: x.seen, green: x.green, from: use.from, why: use.why, ready: a.seen >= DNA_NEED && a.enough, side: side, split: split, lean: side || (a.green > 0.5 ? 1 : a.green < 0.5 ? -1 : 0), small: found.length > 0 && !good.length };
+      });
+    }
+    const dnaAll = (g) => openMarkets().map((c) => [c, dnaKept[c + "/" + g]]).filter((x) => x[1] && x[1].n);
+
+    // The counts of one market are kept until it has a new candle.
+    function dnaCounted(list, g) {
+      const each = list.map(([code, D]) => { if (!D.sum || D.sumN !== D.n) { D.sum = dnaCount([[code, D]], g); D.sumN = D.n; } return D.sum; });
+      if (each.length === 1) return each[0];
+      const out = dnaCount([], g);
+      each.forEach((S) => S.forEach((a, i) => a.forEach((b, j) => b.forEach((c, k) => c.forEach((d, m) => d.forEach((v, n) => { out[i][j][k][m][n] += v; }))))));
+      return out;
+    }
+    // How each reason was followed: [color][reason][state][1 or 2 candles later] = [green older, red older, green newer, red newer]
+    function dnaCount(list, g) {
+      const out = [0, 1].map(() => DNA.map((r) => r[1].map(() => [[0, 0, 0, 0], [0, 0, 0, 0]])));
+      list.forEach(([, D]) => {
+        const cut = dnaCut(D);
+        for (let i = 0; i < D.n; i++) {
+          if (!D.col[i]) continue;
+          const one = dnaNext(D, i, 1, g), two = dnaNext(D, i, 2, g), part = D.t[i] >= cut ? 2 : 0, row = out[D.col[i] > 0 ? 0 : 1], bits = D.bits[i];
+          for (let r = 0; r < 12; r++) { const x = row[r][(bits >>> (2 * r)) & 3]; if (one) x[0][part + (one < 0 ? 1 : 0)]++; if (two) x[1][part + (two < 0 ? 1 : 0)]++; }
+        }
+      });
+      return out;
+    }
+
+    // ---------- Second check: the usual tools ----------
+    // For each candle: 0 says nothing, 1 points to green, 2 points to red. Only candles without a break before them are used.
+    function dnaTools(D, g) {
+      const out = DNA_MORE.map(() => new Uint8Array(D.n)), val = DNA_MORE.map(() => new Float64Array(D.n)), P = D.p;
+      let from = 0, ema = 0, gain = 0, loss = 0;
+      const emas = new Float64Array(D.n);
+      for (let i = 0; i < D.n; i++) {
+        const o = P[4 * i], h = P[4 * i + 1], l = P[4 * i + 2], c = P[4 * i + 3];
+        if (!i || D.t[i] !== D.t[i - 1] + g) { from = i; ema = c; gain = loss = 0; }
+        const k = i - from, d = k ? c - P[4 * i - 1] : 0;
+        ema = k ? ema + (c - ema) * 2 / 21 : c; emas[i] = ema;
+        if (k && k <= 14) { gain += Math.max(0, d) / 14; loss += Math.max(0, -d) / 14; } else if (k) { gain = (gain * 13 + Math.max(0, d)) / 14; loss = (loss * 13 + Math.max(0, -d)) / 14; }
+        const body = Math.abs(c - o), top = h - Math.max(o, c), low = Math.min(o, c) - l;
+        out[5][i] = low >= 2 * body && low > top ? 1 : top >= 2 * body && top > low ? 2 : 0;
+        if (k >= 14) { const r = gain + loss > 0 ? 100 * gain / (gain + loss) : 50; val[0][i] = r; out[0][i] = r <= 30 ? 1 : r >= 70 ? 2 : 0; }
+        if (k >= 25) { val[1][i] = ema; out[1][i] = c > ema ? 1 : c < ema ? 2 : 0; const e = emas[i - 5]; out[2][i] = ema > e ? 1 : ema < e ? 2 : 0; }
+        if (k >= 49) {
+          let hi = -Infinity, lo = Infinity;
+          const C = [];
+          for (let j = i - 49; j <= i; j++) { hi = Math.max(hi, P[4 * j + 1]); lo = Math.min(lo, P[4 * j + 2]); C.push({ h: P[4 * j + 1], l: P[4 * j + 2], t: D.t[j] }); }
+          const f = hi > lo ? (c - lo) / (hi - lo) : 0.5, X = pocOf(C);
+          val[3][i] = f; out[3][i] = f <= 0.1 ? 1 : f >= 0.9 ? 2 : 0;
+          if (X) { val[4][i] = X.price; out[4][i] = c < X.val ? 1 : c > X.vah ? 2 : 0; }
+        }
+      }
+      const cut = dnaCut(D), sum = DNA_MORE.map(() => [0, 1, 2].map(() => [[0, 0, 0, 0], [0, 0, 0, 0]]));
+      for (let i = 0; i < D.n; i++) {
+        const one = dnaNext(D, i, 1, g), two = dnaNext(D, i, 2, g), part = D.t[i] >= cut ? 2 : 0;
+        for (let r = 0; r < 6; r++) { const x = sum[r][out[r][i]]; if (one) x[0][part + (one < 0 ? 1 : 0)]++; if (two) x[1][part + (two < 0 ? 1 : 0)]++; }
+      }
+      return { out: out, val: val, sum: sum };
+    }
+
+    // ---------- The score ----------
+    // Each guess is written as soon as a candle has closed. It is marked when the guessed candle closes.
+    const dnaRow = (key) => dna.score[key] = dna.score[key] || { last: 0, lean: [0, 0], side: [0, 0], from: 0 };
+    function dnaLoad() { try { const x = JSON.parse(localStorage.getItem("dna-score") || "{}"); dna.score = {}; Object.keys(x || {}).forEach((k) => { const r = x[k]; if (r && Number.isFinite(r.last) && [r.lean, r.side].every((p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite))) dna.score[k] = { last: r.last, lean: r.lean, side: r.side, from: Number(r.from) || 0 }; }); } catch (e) { dna.score = {}; } }
+    let dnaBusy = false;
+    let dnaWide = null;
+    function dnaClosed(g, T) {                 // T: the start of the candle that has just closed
+      if (dnaBusy) return false;
+      dnaBusy = true;
+      const codes = openMarkets(), made = [];
+      let i = 0;
+      const step = () => {
+        try {
+          if (i < codes.length) { dnaBars(codes[i], g); i++; setTimeout(step, 0); return; }
+          if (i < 2 * codes.length) {
+            const code = codes[i - codes.length], D = dnaKept[code + "/" + g], j = D ? D.n - 1 : -1;
+            i++;
+            if (j >= 0 && D.t[j] === T && D.col[j]) dnaGuess(code, g, D, j, dnaAll(g)).forEach((x, k) => { if (x.ready && (x.lean || x.side)) made.push({ code: code, g: g, k: k + 1, t: T + (k + 1) * g, lean: x.lean, side: x.side }); });
+            setTimeout(step, 0);
+            return;
+          }
+          dnaMark(g, T);
+          dna.asked.push(...made);
+        } catch (e) { console.error(e); }
+        dnaBusy = false;
+        dna.key = "";
+        dnaDraw();
+      };
+      step();
+      return true;
+    }
+    function dnaMark(g, T) {
+      const due = dna.asked.filter((x) => x.g === g && x.t <= T);
+      dna.asked = dna.asked.filter((x) => x.g !== g || x.t > T);
+      if (!due.length) return;
+      dnaLoad();                               // another tab may have marked these candles already
+      due.forEach((x) => {
+        const D = dnaKept[x.code + "/" + g], R = dnaRow([x.code, g, x.k].join("/"));
+        if (!D || x.t <= R.last) return;
+        let j = D.n - 1;
+        while (j >= 0 && D.t[j] > x.t) j--;
+        if (j < 0 || D.t[j] !== x.t || !D.col[j]) return;
+        R.last = x.t; R.from = R.from || x.t;
+        if (x.lean) { R.lean[1]++; if (x.lean === D.col[j]) R.lean[0]++; }
+        if (x.side) { R.side[1]++; if (x.side === D.col[j]) R.side[0]++; }
+      });
+      try { localStorage.setItem("dna-score", JSON.stringify(dna.score)); } catch (e) { /* not saved */ }
+    }
+    function dnaSum(code, g, k) {
+      const out = { lean: [0, 0], side: [0, 0], from: 0 };
+      Object.keys(dna.score).forEach((key) => { const [c, a, b] = key.split("/"), R = dna.score[key]; if ((code && c !== code) || Number(a) !== g || Number(b) !== k) return; ["lean", "side"].forEach((f) => { out[f][0] += R[f][0]; out[f][1] += R[f][1]; }); if (R.from && (!out.from || R.from < out.from)) out.from = R.from; });
+      return out;
+    }
+
+    // ---------- The panel ----------
+    const dnaColor = (s) => s > 0 ? "green" : "red";
+    const dnaWord = (s) => '<b class="' + (s > 0 ? "dna-g" : "dna-r") + '">' + (s > 0 ? "GREEN" : "RED") + "</b>";
+    const dnaClock = (t) => new Date(t * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    const dnaPc = (v) => (v * 100).toFixed(1) + "%";
+    // Why this candle has its color, in one or two sentences.
+    function dnaWhy(x) {
+      if (!x.s) return "It closed where it opened, so it has no color.";
+      const me = dnaColor(x.s), other = dnaColor(-x.s), mine = x.s > 0 ? x.up : x.down, his = x.s > 0 ? x.down : x.up, v = x.votes * x.s, p = x.punch * x.s, lot = (a) => Math.round(a / x.body * 100) + "%";
+      let say = x.g[2] ? "Burst: its 3 biggest ticks made the whole candle. " : "";
+      if (v > 0 && p > 0) say += v >= p ? "Mostly Votes: " + mine + " " + me + " ticks against " + his + " " + other + ". They gave " + lot(v) + " of the body, and bigger ticks gave the rest." : "Mostly Punch: the " + me + " ticks were bigger. That gave " + lot(p) + " of the body, and more ticks gave the rest.";
+      else if (v > 0) say += "Votes: " + mine + " " + me + " ticks against " + his + " " + other + (p < 0 ? ", even though the " + other + " ticks were bigger." : ".");
+      else say += "Punch: the " + me + " ticks were bigger" + (v < 0 ? ", even though there were fewer of them (" + mine + " against " + his + ")." : ".");
+      return say + (x.g[4] ? " It was " + other + " until the last quarter, then it turned." : "");
+    }
+    function dnaFacts(x) {
+      const me = x.s > 0, n = (v) => v.toFixed(1);
+      return [x.up + " up, " + x.down + " down", "Up " + n(x.au) + ", down " + n(x.ad) + " points", "3 biggest: " + Math.round(x.burst / Math.max(1, x.body) * 100) + "% of the body", "First quarter: " + (x.q1 ? dnaColor(x.q1) : "at the open"), "Third quarter: " + (x.q3 ? dnaColor(x.q3) : "at the open"),
+        Math.round(x.control * 100) + "% of the time on its side", x.cross + (x.cross === 1 ? " cross" : " crosses") + " of the open", "Gave back " + Math.round(x.back * 100) + "% of its best move", "Second half " + x.speed.toFixed(2) + " times the first", Math.round(x.straight * 100) + "% of the movement was useful", (me ? x.mostUp : x.mostDown) + " for, " + (me ? x.mostDown : x.mostUp) + " against", "Before it: " + (x.before ? dnaColor(x.before) : "flat")];
+    }
+    const dnaCell = (x) => {
+      const J = dnaJudge(x);
+      if (!J.enough) return "<td>" + J.seen.toLocaleString("en-US") + '</td><td colspan="2">Too few</td>';
+      return "<td>" + J.seen.toLocaleString("en-US") + '</td><td class="' + (J.lead > 0 ? "dna-lg" : J.lead < 0 ? "dna-lr" : "") + '">' + dnaPc(J.green) + "<small>" + dnaPc(1 - J.green) + " red</small></td><td>" + (J.lead ? "To " + dnaColor(J.lead) : "None") + (J.found ? "<small>" + (J.held ? '<b class="heat-held">Held up</b>' : J.maybe ? "Not sure yet" : "Did not hold") + "</small>" : "") + "</td>";
+    };
+    let dnaStats = null, dnaMaking = 0;
+    // The numbers for the panel, made in steps so that prices and orders do not wait.
+    function dnaMake(key, code, g) {
+      const run = ++dnaMaking, codes = openMarkets();
+      let i = 0;
+      const step = () => {
+        if (run !== dnaMaking) return;
+        if (i < codes.length) { dnaBars(codes[i], g); i++; setTimeout(step, 0); return; }
+        const D = dnaBars(code, g);
+        dnaStats = { key: key, one: D ? dnaCounted([[code, D]], g) : null, all: dnaCounted(dnaAll(g), g), tools: D ? dnaTools(D, g) : null, n: D ? D.n : 0, wide: dnaAll(g).reduce((s, x) => s + x[1].n, 0), at: Date.now() };
+        dna.key = "";
+        dnaDraw();
+      };
+      step();
+    }
+    // The candle that forms now. The chance comes from how far it is ahead, the size of the ticks and how many are left.
+    function dnaLive(H, g) {
+      const n = H.n, T = Math.floor(Date.now() / 1000 / g) * g;
+      let a = n;
+      while (a > 0 && H.t[a - 1] >= T) a--;
+      if (n - a < 2 || !H.q[a]) return null;
+      let sum = 0, k = 0;
+      for (let i = n - 1; i > 0 && k < 1000 && H.t[i] - H.t[i - 1] <= GAP_BREAK && H.q[i - 1]; i--, k++) { const x = H.q[i] - H.q[i - 1]; sum += x * x; }
+      const tick = heatTickLong(H), left = Math.max(0, Math.floor((T + g - 1 - H.t[n - 1]) / tick)), far = H.q[n - 1] - H.q[a], size = Math.sqrt(sum / Math.max(1, k));
+      return { T: T, far: far, gone: Math.round(Date.now() / 1000 - T), keep: left && size ? dnaNormal(Math.abs(far) / (size * Math.sqrt(left))) : 1, enough: k > 100 };
+    }
+    const dnaNormal = (x) => { const t = 1 / (1 + 0.2316419 * x); return 1 - Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI) * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); };
+
+    function dnaDraw() {
+      if (!dna.on || page !== "charts" || document.hidden || !loggedIn) return;
+      const code = $("market-select").value, g = dna.g, H = heatTicks[code], put = (id, html) => { const el = $(id); if (el.dataset.was !== html) { el.dataset.was = html; el.innerHTML = html; } };
+      $("dna-times").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.g) === g));
+      $("dna-steps").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.k) === dna.step));
+      $("dna-pools").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.p === dna.pool));
+      put("dna-name", MARKETS[code]);
+      const live = H && dnaLive(H, g);
+      put("dna-live", !live ? "Waiting for ticks." : "The candle of " + dnaClock(live.T) + " is " + (live.far ? dnaWord(live.far) : "even") + " now, " + Math.min(g, live.gone) + " of " + g + " seconds." + (live.far && live.enough ? " With this lead a candle keeps its color about <b>" + Math.min(99, Math.round(live.keep * 100)) + "%</b> of the time. A trade starts at the price now, not at the open, so this is not your chance to win." : ""));
+      const load = gapSet.load, mine = load && gapSet.src === "dna", hours = H ? dnaHours(H) : 0;
+      $("dna-stop").hidden = !mine; $("dna-load1").hidden = $("dna-load3").hidden = mine;
+      $("dna-load1").disabled = $("dna-load3").disabled = load && !mine;
+      put("dna-say", mine ? (gapSay || "Loading old ticks: " + Math.floor(gapDone() * 100) + "% done. You can use the other pages while it works.") : load ? "Another page loads ticks now. They are used here too." : gapLong(hours) + " of ticks with prices in this market." + (hours < 20 ? " Load more for a fair test." : ""));
+      const D = heatReady ? dnaBars(code, g) : null, stats = [code, g, D ? D.ver : 0, D ? D.n : 0].join("/");
+      if (D && (!dnaStats || dnaStats.key !== stats) && dna.making !== stats && !(load && dnaStats && dnaStats.key.startsWith(code + "/" + g + "/") && Date.now() - dnaStats.at < 15000)) { dna.making = stats; dnaMake(stats, code, g); }
+      const S = dnaStats && dnaStats.key.startsWith(code + "/" + g + "/") ? dnaStats : null;
+      let i = D ? D.n - 1 : -1;
+      if (D && dna.pick) { while (i >= 0 && D.t[i] > dna.pick) i--; if (i >= 0 && D.t[i] !== dna.pick) i = -2; }
+      const key = [S ? S.key : "", dna.pick, i, dna.step, dna.pool, code, g].join("|");
+      if (key === dna.key) return;
+      dna.key = key;
+      $("dna-latest").hidden = !dna.pick;
+      if (i < 0) { put("dna-why", i === -2 ? "This candle is not in the loaded ticks. Load more, or choose a newer candle." : "No whole candle yet. Load ticks, or wait for one to close."); ["dna-next", "dna-rows", "dna-tools", "dna-score"].forEach((x) => put(x, "")); put("dna-title", "Candle"); dnaMarkChart(0); return; }
+      const x = dnaOf(H, D.from[i], D.from[i] + D.len[i]), T = D.t[i];
+      put("dna-title", (dna.pick ? "Candle of " : "Last closed candle, ") + dnaClock(T) + (x.s ? ": " + dnaWord(x.s) : ""));
+      put("dna-why", dnaWhy(x));
+      dnaMarkChart(T);
+      if (!S || !x.s) { put("dna-next", x.s ? "Counting..." : ""); put("dna-rows", ""); put("dna-tools", ""); return; }
+      const G = dnaGuess(code, g, D, i, dnaAll(g));
+      put("dna-next", G.map((p, k) => {
+        const t = T + (k + 1) * g, came = dnaNext(D, i, k + 1, g);
+        return '<div class="' + (p.side ? (p.side > 0 ? "up" : "down") : "") + '"><span>Candle ' + (k + 1) + ", " + dnaClock(t) + "</span><b>" + (!p.ready ? "Load more ticks" : p.side ? "Expect " + dnaColor(p.side).toUpperCase() + ", " + dnaPc(Math.max(p.green, 1 - p.green)) : "No edge, do not trade") + "</b><small>" + (p.seen ? "After " + p.seen.toLocaleString("en-US") + (p.why ? " " + dnaColor(x.s) + " candles with " + p.why : " similar candles") + " in " + p.from + ": " + dnaPc(p.green) + " green, " + dnaPc(1 - p.green) + " red." + (p.side ? " Held up." : p.split ? " The reasons point both ways." : p.small ? " It held up, but it is too small to earn." : "") : "") + (came ? " It became " + dnaColor(came) + "." : "") + "</small></div>";
+      }).join(""));
+      const from = dna.pool === "all" ? S.all : S.one, facts = dnaFacts(x), row = from[x.s > 0 ? 0 : 1];
+      put("dna-rows", DNA.map((r, j) => "<tr><th>" + r[1][x.g[j]] + "<small>" + facts[j] + "</small></th>" + dnaCell(row[j][x.g[j]][dna.step - 1]) + "</tr>").join(""));
+      const W = S.tools, f = (v) => (v / Math.pow(10, H.dec)).toFixed(H.dec), lean = G[dna.step - 1].side || G[dna.step - 1].lean;
+      put("dna-tools", i >= W.out[0].length ? "" : DNA_MORE.map((name, j) => {
+        const v = W.out[j][i], a = W.val[j][i], what = j === 0 ? (a ? a.toFixed(0) : "not enough candles") : j === 1 ? (a ? "20 candles, at " + f(a) : "not enough candles") : j === 3 ? (a ? Math.round(a * 100) + "% of the last 50 candles" : "") : j === 4 ? (a ? "at " + f(a) : "not enough candles") : "";
+        return "<tr><th>" + name + "<small>" + what + (what ? ". " : "") + (v ? "Points to " + dnaColor(v === 1 ? 1 : -1) + (lean ? (v === 1) === (lean > 0) ? ", agrees" : ", disagrees" : "") : "Says nothing") + "</small></th>" + dnaCell(W.sum[j][v][dna.step - 1]) + "</tr>";
+      }).join(""));
+      const line = (k) => { const a = dnaSum(code, g, k), b = dnaSum("", g, k), w = (p) => p[1] ? p[0].toLocaleString("en-US") + " of " + p[1].toLocaleString("en-US") + " right (" + dnaPc(p[0] / p[1]) + ")" : "none yet"; return "<tr><th>Candle " + k + "</th><td>" + w(b.side) + "</td><td>" + w(b.lean) + "</td><td>" + w(a.lean) + "</td></tr>"; };
+      put("dna-score", "<tr><th></th><th>Predictions, all markets</th><th>Guesses, all markets</th><th>Guesses, this market</th></tr>" + line(1) + line(2));
+    }
+    const dnaHours = (H) => H.sq.reduce((s, x) => s + H.t[x[1] - 1] - H.t[x[0]], 0) / 3600;
+    function dnaMarkChart(t) { if (dna.mark !== t) { dna.mark = t; if (dnaLayer.redraw) dnaLayer.redraw(); } }
+    // A band behind the candle that is read.
+    const dnaLayer = {
+      attached: (p) => { dnaLayer.chart = p.chart; dnaLayer.redraw = p.requestUpdate; },
+      detached: () => { dnaLayer.chart = dnaLayer.redraw = null; },
+      updateAllViews: () => {},
+      paneViews: () => [{ zOrder: () => "bottom", renderer: () => ({ draw: (target) => target.useMediaCoordinateSpace((scope) => {
+        if (!dna.on || !dna.mark || view.frame !== dna.g || page !== "charts" || !dnaLayer.chart) return;
+        const time = dnaLayer.chart.timeScale(), x = time.timeToCoordinate(localTime(dna.mark)), w = Math.max(6, time.options().barSpacing);
+        if (x === null) return;
+        const g = scope.context;
+        g.save(); g.fillStyle = cssColor("--k-poc"); g.globalAlpha = 0.28; g.fillRect(x - w / 2, 0, w, scope.mediaSize.height); g.restore();
+      }) }) }]
+    };
+    function dnaTap(e) {
+      if (!dna.on || page !== "charts" || !e || !e.time || draw.tool || view.frame !== dna.g) return;
+      const b = bars.find((c) => localTime(c.t) === e.time);
+      if (!b) return;
+      dna.pick = b.t + dna.g > Date.now() / 1000 ? 0 : b.t;       // the candle that forms now has no DNA yet
+      dnaDraw();
+    }
+    function dnaFrame(g) {
+      dna.g = g; dna.pick = 0; dna.key = "";
+      if (view.frame !== g) { $("frame-select").value = String(g); $("frame-select").dispatchEvent(new Event("change", { bubbles: true })); }
+      dnaDraw();
+    }
+    function dnaPlace() { const on = dna.on && page === "charts" && loggedIn; $("dna-box").hidden = !on; document.body.classList.toggle("dna-on", on); }
+    function dnaShow(on) {
+      dna.on = on;
+      dnaPlace();
+      $("dna-btn").setAttribute("aria-pressed", on);
+      dna.key = "";
+      if (on) dnaFrame(DNA_TIMES.includes(view.frame) ? view.frame : dna.g); else dnaMarkChart(0);
+    }
+    (function setUpDna() {
+      dnaLoad();
+      $("dna-btn").onclick = () => dnaShow(!dna.on);
+      $("dna-close").onclick = () => dnaShow(false);
+      $("dna-times").onclick = (e) => { const b = e.target.closest("button"); if (b) dnaFrame(Number(b.dataset.g)); };
+      $("dna-steps").onclick = (e) => { const b = e.target.closest("button"); if (b) { dna.step = Number(b.dataset.k); dnaDraw(); } };
+      $("dna-pools").onclick = (e) => { const b = e.target.closest("button"); if (b) { dna.pool = b.dataset.p; dnaDraw(); } };
+      $("dna-latest").onclick = () => { dna.pick = 0; dnaDraw(); };
+      $("dna-load1").onclick = () => { gapStart("dna", 1); dnaDraw(); };
+      $("dna-load3").onclick = () => { gapStart("dna", 3); dnaDraw(); };
+      $("dna-stop").onclick = () => { gapStop("Stopped. What was loaded is kept."); dnaDraw(); };
+      $("market-select").addEventListener("change", () => { dna.pick = 0; dna.key = ""; });
+      $("frame-select").addEventListener("change", () => { const g = Number($("frame-select").value); if (dna.on && DNA_TIMES.includes(g) && g !== dna.g) { dna.g = g; dna.pick = 0; dna.key = ""; } });
+      const done = {};
+      setInterval(() => {
+        dnaPlace();
+        if (!loggedIn || !heatReady) return;
+        const now = Date.now() / 1000;
+        DNA_TIMES.forEach((g) => { const T = Math.floor((now - 2.5) / g) * g - g; if (done[g] === undefined) { done[g] = T; return; } if (done[g] !== T && dnaClosed(g, T)) done[g] = T; });
+        dnaDraw();
+      }, 1000);
     })();
 
     // ===================== POINT OF CONTROL =====================
