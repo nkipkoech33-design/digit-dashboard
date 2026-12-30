@@ -701,6 +701,11 @@
     #bb-markets { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 0.3rem; padding: 0 0.5rem 0.5rem; } #bb-markets button { font: inherit; font-weight: 700; font-size: 0.8rem; min-height: 40px; padding: 0 0.1rem; color: var(--text); background: var(--sunk); border: 1px solid var(--line); border-radius: 7px; cursor: pointer; } #bb-markets button[aria-pressed="true"] { background: var(--step); border-color: var(--step); color: #fff; }
     .bb-small { font: 800 1.1rem/1 system-ui, sans-serif; width: 38px; height: 38px; color: var(--text); background: var(--panel); border: 1px solid var(--muted); border-radius: 8px; cursor: pointer; } .bb-small:disabled { opacity: 0.4; cursor: not-allowed; } .bb-seq, .bb-digits { display: flex; flex-wrap: wrap; gap: 0.25rem; }
     .bb-digits button { font: inherit; font-weight: 800; width: 36px; height: 38px; color: var(--text); background: var(--panel); border: 1px solid var(--muted); border-radius: 7px; cursor: pointer; } .bb-digits button[aria-pressed="true"] { background: var(--k); border-color: var(--k); color: #fff; } .phone .bb-small { width: 44px; height: 44px; } .phone .bb-digits { display: grid; grid-template-columns: repeat(5, 1fr); flex: 1 1 100%; } .phone .bb-digits button { width: auto; height: 44px; }
+    #heat-panel[hidden] { display: none !important; } .lap #heat-panel { height: 100%; overflow-y: auto; } #heat-panel h4 { margin: 1.1rem 0 0.4rem; } .heat-wide { overflow-x: auto; }
+    .heat { width: 100%; border-collapse: separate; border-spacing: 3px; } .heat th, .heat td { padding: 0.35rem 0.5rem; text-align: center; white-space: nowrap; border: 0; font-variant-numeric: tabular-nums; } .heat th { font-size: 0.82rem; font-weight: 600; } .heat tr > th:first-child { text-align: left; } .heat td { background: var(--line); border-radius: 5px; } .heat small { display: block; font-size: 0.72rem; }
+    .heat td.g1 { background: #BFE8D2; color: #06351F; } .heat td.g2 { background: #0B7F4C; color: #fff; } .heat td.r1 { background: #F8CDD4; color: #56101D; } .heat td.r2 { background: #B91F3C; color: #fff; } .heat td.few { background: transparent; } .heat td.held { outline: 3px solid #FFC23C; outline-offset: -3px; }
+    #heat-grid td { cursor: pointer; padding: 0.25rem 0.3rem; min-width: 2.6rem; font-size: 0.85rem; } #heat-grid th { font-size: 0.72rem; } #heat-grid tr > th:first-child, #heat-now-table tr > th:first-child { position: sticky; left: 0; background: var(--panel); z-index: 1; } .heat-held { background: #FFC23C; color: #1B1400; padding: 0 0.4rem; border-radius: 5px; }
+    #heat-sum { font-weight: 600; margin: 0.5rem 0; }
     #gap-panel[hidden], #gap-tools[hidden] { display: none !important; } .gap-set { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; margin-bottom: 0.7rem; } .gap-set select { width: auto; } .gap-set label { display: flex; align-items: center; gap: 0.4rem; margin: 0; } .gap-set input[type="number"] { width: 4.8rem; }
     #gap-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; margin: 0.6rem 0; } #gap-top div { background: #101A46; color: #fff; border-radius: 10px; padding: 0.6rem 0.8rem; border-top: 4px solid #FFC23C; } #gap-top span, #gap-top small { display: block; font-size: 0.8rem; color: #DCE3FF; } #gap-top b { font-size: 1.45rem; font-variant-numeric: tabular-nums; }
     #gap-table { width: 100%; border-collapse: collapse; } #gap-table th, #gap-table td { padding: 0.45rem 0.6rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; white-space: normal; } #gap-table th { position: sticky; top: 0; background: var(--panel); z-index: 1; } #gap-table small { display: block; color: var(--muted); font-size: 0.78rem; } #gap-table td:not(:first-child) { width: 27%; }
@@ -1568,8 +1573,27 @@
 
       <section class="page" data-page="analysis" hidden>
         <h1>Analysis</h1>
+        <div class="panel" id="heat-panel" hidden>
+          <div class="panel-head"><h3>Heat map</h3><span><button type="button" class="btn btn-line" id="heat-gap">Records</button> <button type="button" class="btn btn-line" id="heat-back">Back to digits</button></span></div>
+          <div class="gap-set"><div class="seg" id="heat-sizes" role="group" aria-label="Number of ticks"><button type="button" data-n="50">50</button><button type="button" data-n="100">100</button><button type="button" data-n="500">500</button><button type="button" data-n="1000">1000</button></div><span>ticks</span><label>Over / Under <select id="heat-digit"></select></label></div>
+          <h4>Now</h4>
+          <div class="heat-wide"><table class="heat" id="heat-now-table"><thead><tr id="heat-now-head"></tr></thead><tbody id="heat-now"></tbody></table></div>
+          <p class="small muted" id="heat-now-key"></p>
+          <h4>History: what came next</h4>
+          <div class="gap-set"><div class="seg" id="heat-pairs" role="group" aria-label="Pair"><button type="button" data-p="even">Even / Odd</button><button type="button" data-p="over">Over / Under</button><button type="button" data-p="rise">Rise / Fall</button></div>
+            <label>Look at the next <select id="heat-next"><option value="1">1 tick</option><option value="5">5 ticks</option><option value="10">10 ticks</option></select></label>
+            <label>Use <select id="heat-days"><option value="1">the last 24 hours</option><option value="3">the last 3 days</option></select></label></div>
+          <div class="gap-set"><button type="button" class="btn btn-line" id="heat-load1">Load 24 hours (about 40 MB)</button><button type="button" class="btn btn-line" id="heat-load3">Load 3 days (about 120 MB)</button><button type="button" class="btn btn-line" id="heat-stop" hidden>Stop loading</button><span class="small muted" id="heat-say" role="status"></span></div>
+          <p id="heat-sum" role="status"></p>
+          <div class="gap-set"><b id="heat-title">All markets together</b><select id="heat-market" aria-label="Market of the table"></select></div>
+          <div class="heat-wide"><table class="heat"><thead><tr id="heat-head"></tr></thead><tbody id="heat-rows"></tbody></table></div>
+          <h4>Every market</h4>
+          <p class="small muted">Each number is how often the next ticks were the first side, in percent. Tap a square to see that market in the table above.</p>
+          <div class="heat-wide"><table class="heat" id="heat-grid"></table></div>
+          <p class="small muted">Colored squares are further from normal than luck usually gives, but with many squares some are colored by luck. A square is found in the older two thirds of the ticks and tested on the newest third. Only <b class="heat-held">Held up</b> passed that test. Not sure yet means the same side led again, but not strongly enough. If you try many settings, a few can still pass by luck. Even / Odd needs more than about 51.3% wins to earn when $1 pays back $1.95.</p>
+        </div>
         <div class="panel" id="gap-panel" hidden>
-          <div class="panel-head"><h3>Record difference</h3><button type="button" class="btn btn-line" id="gap-back">Back to digits</button></div>
+          <div class="panel-head"><h3>Record difference</h3><span><button type="button" class="btn btn-line" id="gap-heat">Heat map</button> <button type="button" class="btn btn-line" id="gap-back">Back to digits</button></span></div>
           <div class="gap-set"><div class="seg" id="gap-sizes" role="group" aria-label="Number of ticks"><button type="button" data-n="50">50</button><button type="button" data-n="100">100</button><button type="button" data-n="500">500</button><button type="button" data-n="1000">1000</button></div><span>ticks</span>
             <label>Over / Under <select id="gap-digit"><option value="0">Over 0 / Under 1</option><option value="1">Over 1 / Under 2</option><option value="2">Over 2 / Under 3</option><option value="3">Over 3 / Under 4</option><option value="4">Over 4 / Under 5</option><option value="5">Over 5 / Under 6</option><option value="6">Over 6 / Under 7</option><option value="7">Over 7 / Under 8</option><option value="8">Over 8 / Under 9</option></select></label>
             <label><input type="checkbox" id="gap-alert"> Alert me at</label><label><input type="number" id="gap-at" min="50" max="100" step="1" inputmode="numeric" aria-label="Percent of the record">% of a record</label></div>
@@ -1581,7 +1605,7 @@
         </div>
         <div class="cols cols-tools" id="gap-tools">
           <div class="panel" id="tool-analysis"><div id="tool-box">
-            <div class="panel-head"><div class="seg" id="tool-tabs" role="group" aria-label="Analysis tool"></div><h3 id="tool-title" hidden></h3><button type="button" class="btn btn-line" id="wheel-btn">Wheel</button><button type="button" class="btn btn-line" id="gap-open">Records</button>
+            <div class="panel-head"><div class="seg" id="tool-tabs" role="group" aria-label="Analysis tool"></div><h3 id="tool-title" hidden></h3><button type="button" class="btn btn-line" id="wheel-btn">Wheel</button><button type="button" class="btn btn-line" id="gap-open">Records</button><button type="button" class="btn btn-line" id="heat-open">Heat map</button>
               <div class="win-pick"><label for="col-window">Last ticks</label><input type="number" id="col-window" value="30" min="10" max="1000" step="1" inputmode="numeric"><select id="pair-window" aria-label="Last ticks" hidden></select></div></div>
             <p class="small muted" id="col-note" role="status"></p>
             <div id="tool-ou"><div class="ocharts"><div><h4>Over</h4><div class="ocols o0" id="ouc-0" role="group" aria-label="Over 0 to 9"></div></div><div><h4>Under</h4><div class="ocols o1" id="ouc-1" role="group" aria-label="Under 0 to 9"></div></div></div>
@@ -1661,6 +1685,10 @@
             <p>Copy, delete, locks, the recycle bin and backups are in <b>Manage</b>. A locked bot runs but cannot be changed. Deleted bots can be restored for 30 days. Bots under "Free bots" can be run and changed, and Put back the original undoes your changes.</p>
             <p>On the right you set the markets, stake, limits, recovery and speed. They work as on the Bots page. Only one bot runs at a time, a built one or one from the Bots page.</p>
             <p>Your bots are saved in this browser only. Save a backup file in Manage, so that you can put them back if you clear its data, or open them on another device.</p></details>
+          <details class="panel"><summary>Heat map</summary>
+            <p>Open <b>Analysis</b> and press <b>Heat map</b>. <b>Now</b> shows for every market which side is dominating, equal or very weak at this moment.</p>
+            <p><b>History</b> looks back at each percentage level and shows what the next 1, 5 or 10 ticks did. Load 24 hours or 3 days of old ticks first.</p>
+            <p>Every strong square is found in the older ticks and then tested on newer ticks. Squares that pass say <b>Held up</b>. Most colored squares are luck and do not hold.</p></details>
           <details class="panel"><summary>Record difference</summary>
             <p>Open <b>Analysis</b> and press <b>Records</b>. For each market it shows the biggest gap ever seen by this site between Even and Odd, Over and Under, and Rise and Fall, beside the gap now. Choose 50, 100, 500 or 1000 ticks.</p>
             <p>Press <b>Check the last 24 hours</b> to load old ticks from Deriv. After that, new ticks are added while the site is open. The records are kept in this browser.</p>
@@ -1718,7 +1746,7 @@
         <p>No strategy or bot on this site guarantees a profit. Only trade with money you can afford to lose.</p>
         <p>Dollar Heist is an independent site built on the Deriv API. It is not owned or run by Deriv. It may earn a commission on trades made here, which can lower your payout.</p>
         <p>Lightweight Charts™. Copyright © 2026 TradingView, Inc.</p></details>
-      <span>Version 72. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
+      <span>Version 73. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
     </div>
   </footer>
 
@@ -2961,6 +2989,7 @@
           if (scansAll()) ordersFirst(() => onBotTick(code, book.list), p.at);
           if (flowFrame) ordersFirst(() => flowTell("tick", code), p.at);
           gapNow(code);
+          heatTick(code, p, book.list[book.list.length - 2]);
           soon(() => rangeWatch(code, p), 0);
         }
       };
@@ -10592,7 +10621,7 @@
     // How far the first side is from normal. A price that did not move is neither Rise nor Fall.
     const gapFar = (i, a, b, n) => i === 1 ? (a - b) / (2 * n) : a / n - gapUsual(i);
     const gapBook = {};               // market -> { r: [size][place] = [far, first side, second side, time], spans: [[from, to]], old: seconds }
-    let gapDirty = false, gapSet = { n: 100, d: 4, alert: false, at: 90, load: false, view: false };
+    let gapDirty = false, gapSet = { n: 100, d: 4, alert: false, at: 90, load: false, view: "", src: "gap", days: 1, pair: "even" };
     const gapOf = (code) => gapBook[code] = gapBook[code] || { r: GAP_SIZES.map(() => []), spans: [], old: 0 };
     const gapHours = (code) => { const G = gapBook[code]; return G ? (G.old + G.spans.reduce((s, x) => s + x[1] - x[0], 0)) / 3600 : 0; };
 
@@ -10635,7 +10664,7 @@
       for (let j = 1; j <= list.length; j++) {
         if (j < list.length && list[j].t - list[j - 1].t <= GAP_BREAK) continue;
         const part = list.slice(from, j);
-        if (part.length > 1) { gapScan(code, part); gapSpan(gapOf(code), part[0].t, part[part.length - 1].t); }
+        if (part.length > 1) { heatPut(code, part); gapScan(code, part); gapSpan(gapOf(code), part[0].t, part[part.length - 1].t); }
         from = j;
       }
     }
@@ -10694,14 +10723,28 @@
       }
       return to - start > 60 && !(G.end && to <= G.end) ? to : 0;
     }
+    const gapMiss = (code) => gapSet.src === "heat" ? heatHole(code, gapSet.days) : gapHole(code);
+    // How much of the wanted time is there, from 0 to 1.
+    function gapDone() {
+      const codes = openMarkets().filter((c) => scanBook[c] && scanBook[c].ready), long = (gapSet.src === "heat" ? gapSet.days : 1) * GAP_DAY;
+      return codes.reduce((s, c) => { const hole = gapMiss(c); return s + (hole ? Math.min(1, Math.max(0, 1 - (hole - (Date.now() / 1000 - long)) / long)) : 1); }, 0) / Math.max(1, codes.length);
+    }
+    let heatSaved = 0;
+    function heatSoon() { if (Date.now() - heatSaved > 20000) { heatSaved = Date.now(); heatSave(); } }
+    function gapStart(src, days) {
+      gapSet.src = src; if (src === "heat") gapSet.days = days;
+      gapSet.load = true; gapFails = 0; gapSay = "";
+      openMarkets().forEach((c) => { delete gapOf(c).end; });
+      gapSaveSet(); gapNext(); gapShow();
+    }
     const gapStep = (code) => { const l = scanBook[code].list; return l.length > 50 ? Math.max(1, (l[l.length - 1].t - l[l.length - 51].t) / 50) : 1; };
     function gapNext() {
       clearTimeout(gapWait);
-      if (!gapSet.load || !loggedIn || gapAsk) return;
-      const ready = openMarkets().filter((c) => gapDecimals(c) !== null && scanBook[c].list.length > 50), todo = ready.map((c) => [c, gapHole(c)]).filter((x) => x[1]).sort((a, b) => b[1] - a[1])[0];
+      if (!gapSet.load || !loggedIn || gapAsk || !heatReady) return;
+      const ready = openMarkets().filter((c) => gapDecimals(c) !== null && scanBook[c].list.length > 50), todo = ready.map((c) => [c, gapMiss(c)]).filter((x) => x[1]).sort((a, b) => b[1] - a[1])[0];
       if (!todo) {
         if (!ready.length || ready.length < openMarkets().length) { gapWait = setTimeout(gapNext, 3000); return; }
-        gapStop("The last 24 hours are checked in every market.");
+        gapStop("The last " + (gapSet.src === "heat" && gapSet.days === 3 ? "3 days" : "24 hours") + " are " + (gapSet.src === "heat" ? "loaded" : "checked") + " in every market.");
         return;
       }
       if (!gapWs || gapWs.readyState > 1) {
@@ -10731,8 +10774,9 @@
       gapFails = 0; gapSay = "";
       const D = gapDecimals(A.code), G = gapOf(A.code), list = D === null ? [] : msg.history.prices.map((q, i) => makePoint(msg.history.times[i], q, D));
       if (list.length > 1) gapAdd(A.code, list);
+      if (gapSet.src === "heat" && D !== null) { if (heatHole(A.code, gapSet.days) >= A.to) heatOf(A.code).known.add(A.to); heatSoon(); }
       // Deriv has nothing older, or a break in its prices: this place is not asked again.
-      if (D !== null && gapHole(A.code) >= A.to) { if (list.length > 1 && list[0].t < A.to - 60) gapSpan(G, list[0].t, A.to); else G.end = A.to; }
+      if (gapSet.src === "gap" && D !== null && gapHole(A.code) >= A.to) { if (list.length > 1 && list[0].t < A.to - 60) gapSpan(G, list[0].t, A.to); else G.end = A.to; }
       gapSave();
       gapWait = setTimeout(gapNext, botRunning ? 2500 : 700);
     }
@@ -10746,7 +10790,9 @@
       if (old) old.close();
       gapSaveSet();
       gapSave();
+      heatSave(); heatAt = 0;
       gapDraw(true);
+      heatDraw();
     }
 
     // ---------- Kept in this browser ----------
@@ -10777,7 +10823,7 @@
     const gapPlaces = () => [0, 2 + gapSet.d, 1];
     let gapOrder = [], gapSorted = 0;
     function gapDraw(now) {
-      if (page !== "analysis" || !gapSet.view || document.hidden || !loggedIn) return;
+      if (page !== "analysis" || gapSet.view !== "gap" || document.hidden || !loggedIn) return;
       const places = gapPlaces(), codes = openMarkets().filter((c) => scanBook[c] && scanBook[c].ready), all = {};
       codes.forEach((c) => { all[c] = places.map((i) => gapRead(c, i, gapSet.n)); });
       const most = (c) => Math.max(...all[c].map((x) => x ? x.pct : -1));
@@ -10794,9 +10840,9 @@
         const names = gapNames(places[k]), full = Math.floor(x.pct + 1e-9);
         return '<td data-name="' + names.join(" / ") + '"><span class="gap-now">' + gapPair(x.a, x.b) + '</span> <em class="' + (full >= 90 ? "hot" : full >= 70 ? "warm" : "") + '">' + full + '%</em><i class="gap-bar"><i style="width:' + full + '%"></i></i><small title="' + gapWhen(x.best[3]) + '">Record ' + gapPair(x.best[1], x.best[2]) + ", " + names[x.best[0] >= 0 ? 0 : 1] + "</small></td>";
       }).join("") + "</tr>").join("") || '<tr><td colspan="4">Loading the markets...</td></tr>';
-      const done = codes.reduce((s, c) => { const hole = gapHole(c); return s + (hole ? Math.min(1, Math.max(0, 1 - (hole - (Date.now() / 1000 - GAP_DAY)) / GAP_DAY)) : 1); }, 0) / Math.max(1, codes.length);
+      const done = codes.length && codes.every((c) => !gapHole(c)) ? 1 : 0;
       $("gap-load").textContent = gapSet.load ? "Stop checking" : "Check the last 24 hours";
-      $("gap-say").textContent = gapSet.load ? (gapSay || "Checking old ticks: " + Math.floor(done * 100) + "% done. You can use the other pages while it works.") : gapSay || (done > 0.98 ? "The last 24 hours are checked. New ticks are added while the site is open." : "Records are only from the ticks checked so far. The button loads the rest of the last 24 hours. It takes several minutes and about 40 MB of data.");
+      $("gap-say").textContent = gapSet.load ? (gapSay || "Checking old ticks: " + Math.floor(gapDone() * 100) + "% done. You can use the other pages while it works.") : gapSay || (done > 0.98 ? "The last 24 hours are checked. New ticks are added while the site is open." : "Records are only from the ticks checked so far. The button loads the rest of the last 24 hours. It takes several minutes and about 40 MB of data.");
     }
 
     // ---------- Alert ----------
@@ -10823,11 +10869,12 @@
     }
     function gapShow() {
       const v = gapSet.view;
-      $("gap-panel").hidden = !v;
-      $("gap-tools").hidden = v;
+      $("gap-panel").hidden = v !== "gap"; $("heat-panel").hidden = v !== "heat";
+      $("gap-tools").hidden = !!v;
       $("gap-sizes").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.n) === gapSet.n));
       $("gap-digit").value = gapSet.d; $("gap-alert").checked = gapSet.alert; $("gap-at").value = gapSet.at;
       gapDraw(true);
+      if (v === "heat") { heatFill(); heatDraw(); }
     }
     (function setUpGap() {
       try {
@@ -10835,21 +10882,276 @@
         if (GAP_SIZES.includes(x.n)) gapSet.n = x.n;
         if (Number.isInteger(x.d) && x.d >= 0 && x.d <= 8) gapSet.d = x.d;
         if (x.at >= 50 && x.at <= 100) gapSet.at = x.at;
-        gapSet.alert = x.alert === true; gapSet.load = x.load === true;
+        gapSet.alert = x.alert === true; gapSet.load = x.load === true; if (x.src === "heat") gapSet.src = "heat"; if (x.days === 3) gapSet.days = 3; if (["even", "over", "rise"].includes(x.pair)) gapSet.pair = x.pair;
         gapMerge(JSON.parse(localStorage.getItem("gap-records") || "{}"));
       } catch (e) { /* start fresh */ }
       const change = () => { gapSaveSet(); gapShow(); };
-      $("gap-open").onclick = () => { gapSet.view = true; gapShow(); };
-      $("gap-back").onclick = () => { gapSet.view = false; gapShow(); };
-      $("phone-tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && page === "analysis" && gapSet.view && b.dataset.ph !== "Tool") { gapSet.view = false; gapShow(); } });
+      const view = (v) => () => { gapSet.view = v; gapShow(); };
+      $("gap-open").onclick = $("heat-gap").onclick = view("gap");
+      $("heat-open").onclick = $("gap-heat").onclick = view("heat");
+      $("gap-back").onclick = $("heat-back").onclick = view("");
+      $("phone-tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && page === "analysis" && gapSet.view && b.dataset.ph !== "Tool") { gapSet.view = ""; gapShow(); } });
       $("gap-sizes").onclick = (e) => { const b = e.target.closest("button"); if (b) { gapSet.n = Number(b.dataset.n); change(); } };
       $("gap-digit").onchange = (e) => { gapSet.d = Number(e.target.value); change(); };
       $("gap-alert").onchange = (e) => { gapSet.alert = e.target.checked; if (gapSet.alert) askSound(true); change(); };
       $("gap-at").onchange = (e) => { const v = Math.round(Number(e.target.value)); if (v >= 50 && v <= 100) gapSet.at = v; change(); };
-      $("gap-load").onclick = () => { if (gapSet.load) { gapStop("Stopped. What was checked is kept."); return; } gapSet.load = true; gapFails = 0; gapSay = ""; openMarkets().forEach((c) => { delete gapOf(c).end; }); gapSaveSet(); gapNext(); gapDraw(true); };
+      $("gap-load").onclick = () => { if (gapSet.load) gapStop("Stopped. What was checked is kept."); else gapStart("gap"); };
       setInterval(() => { gapWatch(); gapDraw(); if (gapSet.load && !gapAsk && !gapWs && loggedIn) gapNext(); }, 1000);
       setInterval(gapSave, 30000);
       window.addEventListener("pagehide", gapSave);
+    })();
+
+    // ===================== HEAT MAP =====================
+    // Now map: who leads in each market at this moment. History map: what the next ticks did at each percentage level.
+    // Every tick is kept as its time and one small number: the digit, and 16 for up, 32 for down, 48 when the tick before is not known.
+    const heatTicks = {};             // market -> { t, v, n, seg: [[from, to]], known: times where Deriv has a break }
+    const HEAT_ROWS = 20, HEAT_KEEP = 3.2 * 86400, HEAT_BLOCK = 21600, HEAT_LEAST = 100;
+    const HEAT_STEP = { 50: 2, 100: 2, 500: 5, 1000: 5 };      // the size of one level, in ticks
+    let heatSet = { h: 1, market: "all" }, heatReady = false, heatDb = null, heatDirty = new Set(), heatRun = 0, heatMap = null, heatAt = 0, heatBusy = false;
+    const heatOf = (code) => heatTicks[code] = heatTicks[code] || { t: new Uint32Array(4096), v: new Uint8Array(4096), n: 0, seg: [], known: new Set() };
+    const heatByte = (p, was) => p.d + (!was ? 48 : p.q > was.q ? 16 : p.q < was.q ? 32 : 0);
+
+    function heatSegs(H) {
+      const seg = [];
+      for (let i = 0, from = 0; i < H.n; i++) if (i === H.n - 1 || H.t[i + 1] - H.t[i] > GAP_BREAK) { seg.push([from, i + 1]); from = i + 1; }
+      H.seg = seg;
+    }
+    function heatDirt(code, from, to) { for (let b = Math.floor(from / HEAT_BLOCK); b <= Math.floor(to / HEAT_BLOCK); b++) heatDirty.add(code + "/" + b); }
+    // Two lists in order of time become one. The same tick is kept once.
+    function heatJoin(t1, v1, n1, t2, v2, n2) {
+      const t = new Uint32Array(n1 + n2 + 4096), v = new Uint8Array(n1 + n2 + 4096);
+      let i = 0, j = 0, n = 0;
+      while (i < n1 || j < n2) {
+        if (j >= n2 || (i < n1 && t1[i] < t2[j])) { t[n] = t1[i]; v[n++] = v1[i++]; }
+        else if (i >= n1 || t2[j] < t1[i]) { t[n] = t2[j]; v[n++] = v2[j++]; }
+        else { t[n] = t1[i]; v[n++] = v1[i] < 48 ? v1[i] : v2[j]; i++; j++; }
+      }
+      return { t: t, v: v, n: n };
+    }
+    function heatMerge(code, t, v, n) {
+      if (!n) return;
+      const H = heatOf(code), J = heatJoin(H.t, H.v, H.n, t, v, n), old = Date.now() / 1000 - HEAT_KEEP;
+      let k = 0;
+      while (k < J.n && J.t[k] < old) k++;
+      H.t = k ? J.t.slice(k) : J.t; H.v = k ? J.v.slice(k) : J.v; H.n = J.n - k;
+      heatSegs(H);
+    }
+    // A list of prices without a break in it.
+    function heatPut(code, list) {
+      const n = list.length, t = new Uint32Array(n), v = new Uint8Array(n);
+      for (let i = 0; i < n; i++) { t[i] = list[i].t; v[i] = heatByte(list[i], list[i - 1]); }
+      heatMerge(code, t, v, n);
+      heatDirt(code, t[0], t[n - 1]);
+    }
+    function heatTick(code, p, was) {
+      const H = heatOf(code), last = H.n ? H.t[H.n - 1] : 0;
+      if (p.t <= last) return;
+      if (H.n === H.t.length) { const t = new Uint32Array(H.n * 2), v = new Uint8Array(H.n * 2); t.set(H.t); v.set(H.v); H.t = t; H.v = v; }
+      const near = was && p.t - was.t <= GAP_BREAK;
+      H.t[H.n] = p.t; H.v[H.n++] = heatByte(p, near ? was : null);
+      if (H.seg.length && p.t - last <= GAP_BREAK) H.seg[H.seg.length - 1][1] = H.n; else H.seg.push([H.n - 1, H.n]);
+      heatDirty.add(code + "/" + Math.floor(p.t / HEAT_BLOCK));
+    }
+    // The newest part of the last days that is missing, as the time where it ends.
+    function heatHole(code, days) {
+      const H = heatOf(code), now = Math.floor(Date.now() / 1000), start = now - days * 86400;
+      let to = now;
+      for (let j = H.seg.length - 1; j >= 0; j--) {
+        const a = H.t[H.seg[j][0]], b = H.t[H.seg[j][1] - 1];
+        if (to - b > 60 && !H.known.has(to)) break;
+        to = Math.min(to, a);
+      }
+      return to - start > 60 && !H.known.has(to) ? to : 0;
+    }
+    const heatHours = (code) => { const H = heatTicks[code]; return H ? H.seg.reduce((s, x) => s + H.t[x[1] - 1] - H.t[x[0]], 0) / 3600 : 0; };
+
+    // ---------- Kept in this browser, in blocks of 6 hours ----------
+    function heatOpen() {
+      const done = () => { heatReady = true; heatAt = 0; if (gapSet.load) gapNext(); };
+      try {
+        const ask = indexedDB.open("dollar-heist-ticks", 1);
+        ask.onupgradeneeded = () => { ask.result.createObjectStore("blocks"); };
+        ask.onerror = done;
+        ask.onsuccess = () => {
+          heatDb = ask.result;
+          heatDb.onversionchange = () => { heatDb.close(); heatDb = null; };
+          const old = Math.floor((Date.now() / 1000 - HEAT_KEEP) / HEAT_BLOCK), parts = {}, tx = heatDb.transaction("blocks", "readwrite"), store = tx.objectStore("blocks"), walk = store.openCursor();
+          walk.onsuccess = () => {
+            const c = walk.result;
+            if (!c) return;
+            const [code, b] = String(c.key).split("/"), x = c.value;
+            if (Number(b) < old || !MARKETS[code]) c.delete();
+            else if (x && x.t instanceof Uint32Array && x.v instanceof Uint8Array && x.t.length === x.v.length) (parts[code] = parts[code] || []).push([Number(b), x]);
+            c.continue();
+          };
+          tx.oncomplete = () => {
+            Object.keys(parts).forEach((code) => {
+              const all = parts[code].sort((a, b) => a[0] - b[0]), n = all.reduce((s, x) => s + x[1].t.length, 0), t = new Uint32Array(n), v = new Uint8Array(n);
+              let at = 0;
+              all.forEach(([, x]) => { t.set(x.t, at); v.set(x.v, at); at += x.t.length; });
+              heatMerge(code, t, v, n);
+            });
+            done();
+          };
+          tx.onerror = tx.onabort = done;
+        };
+      } catch (e) { done(); }
+    }
+    function heatSave() {
+      if (!heatDb || !heatReady || !heatDirty.size) return;
+      const keys = [...heatDirty];
+      heatDirty = new Set();
+      try {
+        const store = heatDb.transaction("blocks", "readwrite").objectStore("blocks");
+        keys.forEach((key) => {
+          const [code, b] = key.split("/"), H = heatTicks[code], from = b * HEAT_BLOCK;
+          if (!H) return;
+          const find = (x) => { let lo = 0, hi = H.n; while (lo < hi) { const m = (lo + hi) >> 1; if (H.t[m] < x) lo = m + 1; else hi = m; } return lo; }, i = find(from), k = find(from + HEAT_BLOCK);
+          if (k <= i) return;
+          const t = H.t.slice(i, k), v = H.v.slice(i, k), had = store.get(key);
+          had.onsuccess = () => {                       // another tab may have saved ticks that this one does not have
+            const x = had.result, good = x && x.t instanceof Uint32Array && x.v instanceof Uint8Array, J = good ? heatJoin(x.t, x.v, x.t.length, t, v, t.length) : null;
+            store.put(J ? { t: J.t.slice(0, J.n), v: J.v.slice(0, J.n) } : { t: t, v: v }, key);
+          };
+        });
+      } catch (e) { /* kept only while the page is open */ }
+    }
+
+    // ---------- Counting ----------
+    // For each level: how often the market was there, and what the next h ticks were. Part 0 is the older two thirds, part 1 the newest third.
+    // Next ticks of neighbouring moments overlap, so each tick counts with its weight. cc makes the test for luck fair.
+    const heatEmpty = () => [0, 1].map(() => ({ seen: new Float64Array(HEAT_ROWS), c: new Float64Array(HEAT_ROWS), cy: new Float64Array(HEAT_ROWS), cc: new Float64Array(HEAT_ROWS) }));
+    function heatCount(code, place, n, h, days) {
+      const H = heatTicks[code], out = heatEmpty();
+      if (!H || !H.n) return out;
+      const start = H.t[H.n - 1] - days * 86400, begin = Math.max(start, H.t[0]), cut = begin + (H.t[H.n - 1] - begin) * 2 / 3, rf = place === 1, over = place - 2, W = HEAT_STEP[n], mid = Math.round(gapUsual(place) * n), v = H.v, t = H.t, half = HEAT_ROWS / 2;
+      const side = new Int8Array(64);                   // 1 first side, 0 second side, -1 neither
+      for (let x = 0; x < 64; x++) side[x] = rf ? (x >> 4 === 1 ? 1 : x >> 4 === 2 ? 0 : -1) : place === 0 ? ((x & 15) % 2 === 0 ? 1 : 0) : (x & 15) > over ? 1 : 0;
+      H.seg.forEach(([a, b]) => {
+        while (a < b && t[a] < start) a++;
+        if (rf && a < b && v[a] >= 48) a++;
+        if (b - a < n + 1) return;
+        const ring = new Int8Array(h).fill(-1), have = new Int32Array(HEAT_ROWS);
+        let sum = 0;
+        for (let i = a; i < a + n; i++) { const s = side[v[i]]; sum += rf ? (s < 0 ? 0 : s ? 0.5 : -0.5) : s; }
+        for (let e = a + n - 1; e < b - 1; e++) {
+          if (e > a + n - 1) { const s = side[v[e]], g = side[v[e - n]]; sum += rf ? (s < 0 ? 0 : s ? 0.5 : -0.5) - (g < 0 ? 0 : g ? 0.5 : -0.5) : s - g; }
+          let k = Math.floor((rf ? sum : sum - mid) / W) + half;
+          k = k < 0 ? 0 : k >= HEAT_ROWS ? HEAT_ROWS - 1 : k;
+          const P = out[t[e + 1] >= cut ? 1 : 0], at = e % h, gone = ring[at], y = side[v[e + 1]];
+          if (gone >= 0) have[gone]--;
+          ring[at] = k; have[k]++;
+          P.seen[k]++;
+          if (y < 0) continue;
+          if (h === 1) { P.c[k]++; P.cc[k]++; P.cy[k] += y; }
+          else for (let r = 0; r < HEAT_ROWS; r++) if (have[r]) { const c = have[r] / h; P.c[r] += c; P.cc[r] += c * c; if (y) P.cy[r] += c; }
+        }
+      });
+      return out;
+    }
+    const heatAdd = (A, B) => A.forEach((p, i) => { ["seen", "c", "cy", "cc"].forEach((f) => { for (let r = 0; r < HEAT_ROWS; r++) p[f][r] += B[i][f][r]; }); });
+    // How strong each level is, and if it passed the test on ticks that were not used to find it.
+    function heatJudge(S, place) {
+      const p = gapUsual(place), z = (c, cy, cc) => cc > 0 ? (cy - p * c) / Math.sqrt(p * (1 - p) * cc) : 0;
+      return Array.from({ length: HEAT_ROWS }, (none, r) => {
+        const [O, N] = S, seen = O.seen[r] + N.seen[r], c = O.c[r] + N.c[r], zo = z(O.c[r], O.cy[r], O.cc[r]), zn = z(N.c[r], N.cy[r], N.cc[r]), za = z(c, O.cy[r] + N.cy[r], O.cc[r] + N.cc[r]), enough = O.seen[r] >= HEAT_LEAST && N.seen[r] >= HEAT_LEAST;
+        const found = enough && Math.abs(zo) >= 2, held = found && zn * Math.sign(zo) >= 2.5;
+        return { seen: seen, share: c ? (O.cy[r] + N.cy[r]) / c : null, older: O.c[r] ? O.cy[r] / O.c[r] : null, newer: N.c[r] ? N.cy[r] / N.c[r] : null, z: za, enough: enough, found: found, held: held, maybe: found && !held && zn * Math.sign(zo) >= 1, lead: !enough || Math.abs(za) < 2 ? 0 : Math.sign(za) };
+      });
+    }
+    const heatPlace = () => gapPlace(gapSet.pair, gapSet.d);
+    // One market at a time, with room in between, so prices and orders do not wait.
+    function heatMake() {
+      const key = [heatPlace(), gapSet.n, heatSet.h, heatDays()].join("/"), run = ++heatRun, place = heatPlace(), n = gapSet.n, h = heatSet.h, days = heatDays(), codes = openMarkets(), all = heatEmpty(), by = {};
+      heatBusy = true; heatAt = Date.now();
+      let i = 0;
+      const step = () => {
+        if (run !== heatRun) return;
+        if (i < codes.length) { const S = heatCount(codes[i], place, n, h, days); heatAdd(all, S); by[codes[i]] = heatJudge(S, place); i++; setTimeout(step, 0); return; }
+        heatBusy = false;
+        heatMap = { key: key, place: place, n: n, h: h, all: heatJudge(all, place), by: by, codes: codes, hours: codes.reduce((s, c) => s + Math.min(days * 24, heatHours(c)), 0) / Math.max(1, codes.length) };
+        heatDraw();
+      };
+      step();
+    }
+    const heatDays = () => gapSet.days;
+
+    // ---------- Drawing ----------
+    // How far a share is from normal now, in usual steps. With 100 ticks one step is 5 percent.
+    function heatWord(far, usual, n) {
+      const s = far / Math.sqrt(usual * (1 - usual) / n) + (far > 0 ? 1e-9 : -1e-9);
+      return s >= 2 ? ["g2", "Dominating"] : s >= 1 ? ["g1", "Leading"] : s <= -2 ? ["r2", "Very weak"] : s <= -1 ? ["r1", "Behind"] : ["", "Equal"];
+    }
+    function heatNow() {
+      const places = gapPlaces(), n = gapSet.n, codes = openMarkets().filter((c) => gapNow(c)), one = 50 / Math.sqrt(n);
+      $("heat-now-head").innerHTML = "<th>Market</th>" + places.flatMap((i) => gapNames(i)).map((x) => "<th>" + x + "</th>").join("");
+      $("heat-now").innerHTML = codes.map((c) => "<tr><th>" + shortName(c) + "</th>" + places.map((i) => {
+        const x = gapRead(c, i, n), u = gapUsual(i);
+        if (!x) return "<td>--</td><td>--</td>";
+        const A = heatWord(x.far, u, n), B = heatWord(-x.far, u, n);
+        return '<td class="' + A[0] + '"><b>' + gapPct(x.a) + "%</b><small>" + A[1] + '</small></td><td class="' + B[0] + '"><b>' + gapPct(x.b) + "%</b><small>" + B[1] + "</small></td>";
+      }).join("") + "</tr>").join("") || '<tr><td colspan="7">Loading the markets...</td></tr>';
+      $("heat-now-key").textContent = "With " + n + " ticks, a 50/50 side is Leading from " + (50 + one).toFixed(1).replace(".0", "") + "% and Dominating from " + (50 + 2 * one).toFixed(1).replace(".0", "") + "%. Random digits also reach Dominating about 1 time in 40 on each side.";
+    }
+    const heatLevel = (place, n, r) => {
+      const lo = (Math.round(gapUsual(place) * n) + (r - HEAT_ROWS / 2) * HEAT_STEP[n]) / n * 100, hi = lo + (HEAT_STEP[n] - (place === 1 ? 0.5 : 1)) / n * 100, f = (v) => String(Number(v.toFixed(2)));
+      return r === 0 ? "up to " + f(hi) + "%" : r === HEAT_ROWS - 1 ? f(lo) + "% or more" : f(lo) + " to " + f(hi) + "%";
+    };
+    const heatTone = (x, place) => { if (!x.lead) return ""; const u = gapUsual(place), far = Math.abs(x.share - u) * 100; return (x.lead > 0 ? "g" : "r") + (far >= 3 ? "2" : "1"); };
+    function heatHistory() {
+      const M = heatMap, key = [heatPlace(), gapSet.n, heatSet.h, heatDays()].join("/");
+      if (!heatBusy && (!M || M.key !== key || Date.now() - heatAt > (gapSet.load ? 15000 : 60000)) && heatReady) heatMake();
+      if (!M || M.key !== key) { $("heat-sum").textContent = "Counting..."; return; }
+      if (M.drawn === heatSet.market) return;
+      M.drawn = heatSet.market;
+      const names = gapNames(M.place), next = M.h === 1 ? "Next tick " : "Next " + M.h + " ticks ", list = heatSet.market === "all" || !M.by[heatSet.market] ? M.all : M.by[heatSet.market], pc = (v) => v === null ? "--" : (v * 100).toFixed(1) + "%", rows = M.all.map((x, r) => r).filter((r) => M.all[r].seen > 0).reverse();
+      const cells = M.codes.flatMap((c) => M.by[c]).filter((x) => x.enough), found = cells.filter((x) => x.found).length, held = cells.filter((x) => x.held).length + M.all.filter((x) => x.held).length;
+      $("heat-sum").textContent = !cells.length ? "Not enough ticks yet. Load 24 hours first." : "About " + gapLong(M.hours) + " of ticks in each market. " + found + " of " + cells.length + " squares looked strong in the older ticks. Luck alone gives about " + Math.round(cells.length * 0.0455) + ". Held up on the newer ticks: " + held + ".";
+      $("heat-head").innerHTML = "<th>" + names[0] + " was at</th><th>Times seen</th><th>" + next + names[0] + "</th><th>" + next + names[1] + "</th><th>Result</th><th>Test</th>";
+      $("heat-rows").innerHTML = rows.map((r) => {
+        const x = list[r], tone = heatTone(x, M.place), other = tone.replace(/^./, (a) => a === "g" ? "r" : "g");
+        return "<tr><th>" + heatLevel(M.place, M.n, r) + "</th><td>" + x.seen.toLocaleString("en-US") + '</td><td class="' + tone + '"><b>' + pc(x.share) + '</b></td><td class="' + other + '"><b>' + pc(x.share === null ? null : 1 - x.share) + "</b></td><td>" + (!x.enough ? "Too few" : !x.lead ? "Equal" : names[x.lead > 0 ? 0 : 1] + " dominating") + "</td><td>" + (!x.enough || !x.found ? "" : (x.held ? '<b class="heat-held">Held up</b>' : x.maybe ? "Not sure yet" : "Did not hold") + "<small>older " + pc(x.older) + ", newer " + pc(x.newer) + "</small>") + "</td></tr>";
+      }).join("") || '<tr><td colspan="6">No ticks yet.</td></tr>';
+      $("heat-grid").innerHTML = "<tr><th>" + names[0] + " at</th>" + M.codes.map((c) => "<th>" + shortName(c) + "</th>").join("") + "</tr>" + rows.map((r) => "<tr><th>" + heatLevel(M.place, M.n, r) + "</th>" + M.codes.map((c) => { const x = M.by[c][r]; return '<td class="' + (x.enough ? heatTone(x, M.place) : "few") + (x.held ? " held" : "") + '" data-code="' + c + '" title="' + x.seen + ' times">' + (x.enough ? (x.share * 100).toFixed(0) : "") + "</td>"; }).join("") + "</tr>").join("");
+      $("heat-title").textContent = heatSet.market === "all" ? "All markets together" : MARKETS[heatSet.market];
+    }
+    function heatDraw() {
+      if (page !== "analysis" || gapSet.view !== "heat" || document.hidden || !loggedIn) return;
+      heatNow();
+      heatHistory();
+      const on = gapSet.load && gapSet.src === "heat", other = gapSet.load && !on;
+      $("heat-stop").hidden = !on; $("heat-load1").hidden = $("heat-load3").hidden = on;
+      $("heat-load1").disabled = $("heat-load3").disabled = other;
+      $("heat-say").textContent = other ? "Records is loading ticks now. They are used here too." : on ? (gapSay || "Loading old ticks: " + Math.floor(gapDone() * 100) + "% done. You can use the other pages while it works.") : gapSay || "The ticks are kept in this browser for 3 days.";
+    }
+    function heatFill() {
+      const list = $("heat-market"), codes = openMarkets();
+      if (list.options.length !== codes.length + 1) { list.innerHTML = ""; list.add(new Option("All markets together", "all")); codes.forEach((c) => list.add(new Option(MARKETS[c], c))); }
+      if (heatSet.market !== "all" && !codes.includes(heatSet.market)) heatSet.market = "all";
+      list.value = heatSet.market;
+      $("heat-sizes").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.n) === gapSet.n));
+      $("heat-pairs").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.p === gapSet.pair));
+      $("heat-next").value = heatSet.h; $("heat-digit").value = gapSet.d; $("heat-days").value = gapSet.days;
+      if (heatMap) heatMap.drawn = null;
+    }
+    (function setUpHeat() {
+      try { const x = JSON.parse(localStorage.getItem("heat-set") || "{}") || {}; if ([1, 5, 10].includes(x.h)) heatSet.h = x.h; if (typeof x.market === "string") heatSet.market = x.market; } catch (e) { /* start fresh */ }
+      const change = () => { try { localStorage.setItem("heat-set", JSON.stringify(heatSet)); } catch (e) { /* not saved */ } gapSaveSet(); gapShow(); };
+      $("heat-digit").innerHTML = $("gap-digit").innerHTML;
+      $("heat-sizes").onclick = (e) => { const b = e.target.closest("button"); if (b) { gapSet.n = Number(b.dataset.n); change(); } };
+      $("heat-pairs").onclick = (e) => { const b = e.target.closest("button"); if (b) { gapSet.pair = b.dataset.p; change(); } };
+      $("heat-digit").onchange = (e) => { gapSet.d = Number(e.target.value); change(); };
+      $("heat-next").onchange = (e) => { heatSet.h = Number(e.target.value); change(); };
+      $("heat-days").onchange = (e) => { gapSet.days = Number(e.target.value); change(); };
+      $("heat-market").onchange = (e) => { heatSet.market = e.target.value; change(); };
+      $("heat-grid").onclick = (e) => { const c = e.target.closest("td[data-code]"); if (c) { heatSet.market = c.dataset.code; change(); $("heat-title").scrollIntoView({ block: "nearest" }); } };
+      $("heat-load1").onclick = () => { gapStart("heat", 1); };
+      $("heat-load3").onclick = () => { gapStart("heat", 3); };
+      $("heat-stop").onclick = () => { gapStop("Stopped. What was loaded is kept."); };
+      setInterval(heatDraw, 1000);
+      setInterval(heatSave, 60000);
+      window.addEventListener("pagehide", heatSave);
+      heatOpen();
       gapShow();
     })();
 
