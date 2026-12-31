@@ -15,14 +15,14 @@
       --even: #6A45DD; --odd: #D9660B; --win: #087A4F; --loss: #C22745; --info: #1F5FC9;
       --gold: #FFC43D; --on-gold: #171C46;
       --violet: #6A45DD; --teal: #0B7A6B; --pink: #C2286A; --blue: #1F62D0;
-      --up: #0E8F5F; --down: #D63352; --c-pink: #C2286A; --c-teal: #0B7A6B; --c-blue: #1F62D0; --k-sup: #0E9F4F; --k-res: #E8143F; --k-trend: #1650CC; --k-chan: #04809F; --k-rev: #7A0CF5; --k-con: #96570F; --k-ran: #E822CC; --k-bsup: #074A23; --k-bres: #680427; --k-btrend: #0A1F5C; --k-ob: #1F62D0; --k-fib: #8A5A00; --k-move: #00708F; --k-gap: #0B7A6B; --k-liq: #A84700; --k-day: #6A45DD; --k-tok: #C2286A; --k-lon: #1F62D0; --k-ny: #A84700; --k-poc: #F26A00; --on-poc: #171C46;
+      --up: #0E8F5F; --down: #D63352; --c-pink: #C2286A; --c-teal: #0B7A6B; --c-blue: #1F62D0; --k-sup: #0E9F4F; --k-res: #E8143F; --k-trend: #1650CC; --k-chan: #04809F; --k-rev: #7A0CF5; --k-con: #96570F; --k-ran: #E822CC; --k-bsup: #074A23; --k-bres: #680427; --k-btrend: #0A1F5C; --k-ob: #1F62D0; --k-fib: #8A5A00; --k-move: #00708F; --k-gap: #0B7A6B; --k-liq: #A84700; --g-bos: #B4157E; --g-pocket: #8F6400; --g-move: #2F62D9; --k-day: #6A45DD; --k-tok: #C2286A; --k-lon: #1F62D0; --k-ny: #A84700; --k-poc: #F26A00; --on-poc: #171C46;
       --ink: var(--violet); --dial-a: #E6DFFC; --dial-b: #FFE3CC; --hub: #171C46;
     }
     [data-theme="dark"] {
       --bg: #12163A; --panel: #1E2452; --sunk: #171C46; --line: #353D77; --text: #F2F4FF; --muted: #AEB6E2;
       --even: #8F74F5; --odd: #D9772B; --win: #4CD69B; --loss: #FF8A9E; --info: #86B5FF;
       --ink-violet: #B5A2FF; --ink-teal: #4FD3C1; --ink-pink: #FF8DBB; --ink-blue: #86B5FF; --ink-orange: #FFB27A;
-      --up: #35C486; --down: #FF6F87; --c-pink: #FF8DBB; --c-teal: #4FD3C1; --c-blue: #86B5FF; --k-sup: #35D07F; --k-res: #FF3F66; --k-trend: #3F86F5; --k-chan: #1FE0F5; --k-rev: #AE45FF; --k-con: #D58445; --k-ran: #FF7BE9; --k-bsup: #DDFBEA; --k-bres: #FFA9B8; --k-btrend: #A9B4FF; --k-ob: #86B5FF; --k-fib: #E9C46A; --k-move: #6FD6F2; --k-gap: #4FD3C1; --k-liq: #FFB169; --k-day: #C3AEFF; --k-tok: #FF8DBB; --k-lon: #86B5FF; --k-ny: #FFB169; --k-poc: #D4FF3A; --on-poc: #171C46;
+      --up: #35C486; --down: #FF6F87; --c-pink: #FF8DBB; --c-teal: #4FD3C1; --c-blue: #86B5FF; --k-sup: #35D07F; --k-res: #FF3F66; --k-trend: #3F86F5; --k-chan: #1FE0F5; --k-rev: #AE45FF; --k-con: #D58445; --k-ran: #FF7BE9; --k-bsup: #DDFBEA; --k-bres: #FFA9B8; --k-btrend: #A9B4FF; --k-ob: #86B5FF; --k-fib: #E9C46A; --k-move: #6FD6F2; --k-gap: #4FD3C1; --k-liq: #FFB169; --g-bos: #FF85D2; --g-pocket: #F2C230; --g-move: #7FA6FF; --k-day: #C3AEFF; --k-tok: #FF8DBB; --k-lon: #86B5FF; --k-ny: #FFB169; --k-poc: #D4FF3A; --on-poc: #171C46;
       --dial-a: #3A3080; --dial-b: #6B3D22; --hub: #0D1030;
     }
     body[data-page="dashboard"] { --ink: var(--ink-violet, #6A45DD); }
@@ -384,7 +384,7 @@
     #free-box { margin: auto; border: 0; border-radius: 12px; background: var(--panel); color: var(--text); padding: 1.25rem; width: min(620px, 94vw); max-height: 88vh; } #free-box::backdrop { background: #0009; } .free-head, .free-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; } .free-foot { margin-top: 1rem; justify-content: flex-start; } #free-owner[hidden] { display: none; } .free-foot .btn { text-decoration: none; } #free-box h2 { margin: 0; } #free-box p { margin: 0.4rem 0; } #free-box p:empty { display: none; } #free-say { font-weight: 600; } #free-list { list-style: none; margin: 0.6rem 0 0; padding: 0; } #free-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-top: 1px solid var(--line); } #free-list li div { min-width: 0; overflow-wrap: anywhere; } #free-list p { margin: 0.15rem 0; } #free-list .btn { flex: none; min-height: 40px; } .desk-go #dash-free { grid-column: 1 / -1; }
     /* Two BOS setup */
     .setup-row { display: none; } .setup-row.on { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.9rem; margin-bottom: 0.35rem; flex: none; font-size: 0.875rem; } .setup-row p { margin: 0; } #setup-past { color: var(--muted); } .setup-row label { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; } .setup-row input { width: 18px; height: 18px; min-height: 0; margin: 0; } .setup-row select { width: auto; min-height: 34px; padding-block: 0.1rem; } .setup-row select[hidden] { display: none; }
-    #chart-box:not(.tools-open) :is(#setup-btn, #setup-row) { display: none !important; } .phone #chart-box.tools-open .chart-tools > #setup-btn { order: 9; flex: 1 1 17%; min-width: 0; padding-inline: 0.2rem; } #setup-btn[aria-pressed=true] { background: var(--text); color: var(--panel); }
+    #chart-box:not(.tools-open) :is(#setup-btn, #setup-row, #gold-btn, #gold-row .more, #gold-row .gold-key, #gold-row [data-g="past"]) { display: none !important; } #chart-box:not(.tools-open) #gold-row.on { justify-content: space-between; } .phone .gold-row.on { gap: 0.2rem 0.6rem; font-size: 0.82rem; } .phone .gold-row .btn { padding: 0.1rem 0.5rem; } .phone #chart-box.tools-open .chart-tools > #gold-btn { order: 9; flex: 1 1 30%; min-width: 0; padding-inline: 0.2rem; } #gold-btn[aria-pressed=true] { background: var(--text); color: var(--panel); } .gold-row > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.8rem; } .gold-row .btn { min-height: 34px; padding: 0.1rem 0.7rem; font-size: 0.85rem; } .gold-row [data-g="past"] { color: var(--muted); } .gold-key { font-weight: 700; font-size: 0.8rem; } .gold-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin: 0 0.25rem 0 0.5rem; vertical-align: -1px; } .gold-key i:first-child { margin-left: 0; } .phone #chart-box.tools-open .chart-tools > #setup-btn { order: 9; flex: 1 1 17%; min-width: 0; padding-inline: 0.2rem; } #setup-btn[aria-pressed=true] { background: var(--text); color: var(--panel); }
 
     /* Chart desk */
     body[data-page="charts"] .page, body[data-page="trade"] .page { padding-top: 0.75rem; }
@@ -1537,6 +1537,7 @@
             <button type="button" class="btn btn-line" id="best-btn" aria-pressed="true" title="The support, resistance and trend line that price respected most" aria-label="Best lines"><span class="wide-word">Best lines</span><span class="thin-word">Lines</span></button>
             <button type="button" class="btn btn-line" id="pat-btn" aria-pressed="true" title="Chart patterns: reversal, continuation and ranging">Patterns</button>
             <button type="button" class="btn btn-line" id="poc-btn" aria-pressed="false" title="Point of control: the price where the market spent the most time">POC</button>
+            <button type="button" class="btn btn-line" id="gold-btn" aria-pressed="true" title="Liquidity sweep, break of structure, fair value gap and golden pocket">Golden pocket</button>
             <button type="button" class="btn btn-line" id="setup-btn" aria-pressed="true" title="Two BOS setup: a big break, a small break, the sweep, then the zone">2 BOS</button>
             <button type="button" class="btn btn-line" id="move-btn" aria-pressed="false" title="How far the price usually goes in one day">Day move</button>
             <button type="button" class="btn btn-line" id="tools-btn" aria-expanded="false" aria-controls="chart-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4v6M9 14v6"/></svg>Tools</button>
@@ -1546,6 +1547,7 @@
           <div class="legend-row"><p class="small" id="chart-legend"></p><b class="small" id="chart-score" role="status"></b><b class="small" id="chart-closes"></b></div>
           <div class="expect-row" id="expect-row"><div class="seg" id="expect-kinds" role="group" aria-label="Patterns to show"><button type="button" data-kind="all">All</button><button type="button" data-kind="rev">Reversal</button><button type="button" data-kind="con">Continuation</button><button type="button" data-kind="ran">Ranging</button></div><p id="expect-text" title="What the pattern means in trading books. Prices are random, so it can fail."><b></b> <span></span></p></div>
           <div class="setup-row" id="move-row"><p><b id="move-text"></b> <span id="move-more"></span></p></div>
+          <div class="setup-row gold-row" id="gold-row"></div>
           <div class="setup-row" id="setup-row"><p><b id="setup-now"></b> <span id="setup-past"></span></p><label><input type="checkbox" id="setup-alert"> Alert me at the zone</label><select id="setup-all" aria-label="Markets for the alert"><option value="one">This chart</option><option value="all">All markets</option></select><select id="setup-time" aria-label="Candle time for the alert"></select></div>
           <div class="poc-row" id="poc-row"><label>Count<select id="poc-span"><option value="screen">Candles on screen</option><option value="50">Last 50 candles</option><option value="100">Last 100 candles</option><option value="day">Today</option></select></label><p id="poc-text"></p><div id="poc-times" role="group" aria-label="POC of other time frames, last 50 candles of each"><label><input type="checkbox" value="60"> 1 min <b data-g="60"></b></label><label><input type="checkbox" value="300"> 5 min <b data-g="300"></b></label><label><input type="checkbox" value="900"> 15 min <b data-g="900"></b></label><label><input type="checkbox" value="3600"> 1 hour <b data-g="3600"></b></label><label><input type="checkbox" value="14400"> 4 hours <b data-g="14400"></b></label></div></div>
           <ul class="color-key" id="color-key" aria-label="Colors on the chart"><li><i style="background:var(--k-rev)"></i>Reversal</li><li><i style="background:var(--k-con)"></i>Continuation</li><li><i style="background:var(--k-ran)"></i>Ranging</li><li><i style="background:var(--k-trend)"></i>Trend line</li><li><i style="background:var(--k-chan)"></i>Channel</li><li><i style="background:var(--k-sup)"></i>Support</li><li><i style="background:var(--k-res)"></i>Resistance</li><li><i style="background:var(--k-btrend)"></i>Best trend line</li><li><i style="background:var(--k-bsup)"></i>Best support</li><li><i style="background:var(--k-bres)"></i>Best resistance</li><li><i style="background:var(--k-poc)"></i>Point of control</li><li><i style="background:var(--gold)"></i>Range alert</li></ul>
@@ -1604,6 +1606,7 @@
             <div class="fx-markets" id="fx-markets" role="group" aria-label="Choose a forex market"></div>
             <div class="fx-tools"><select id="fx-frame" aria-label="Time of each candle"></select><button type="button" class="btn btn-line" id="fx-line" aria-pressed="false">Line</button><button type="button" class="btn btn-line" id="fx-tools" aria-expanded="false" aria-controls="fx-list">Tools</button><button type="button" class="btn btn-gold" id="fx-practise">Practice</button></div>
             <div class="fx-list" id="fx-list" hidden></div>
+            <div class="setup-row gold-row" id="fx-gold-row"></div>
             <p id="fx-say"><b></b> <span></span></p>
             <div class="fx-area"><div id="fx-chart"></div><p id="fx-note" role="status" hidden></p></div>
           </div>
@@ -1739,7 +1742,7 @@
           <details class="panel"><summary>Day move: how far the price usually goes</summary>
             <p>On Trader and Charts, open <b>Tools</b> and tap <b>Day move</b>. About 2 of 3 days end between the two lines, but the price touches one of them on more than half of the days. The lines do not say up or down.</p></details>
           <details class="panel"><summary>Forex: learning the major pairs and gold</summary>
-            <p>Choose a pair, then the time of each candle. <b>Tools</b> has 15 drawings, such as the two BOS setup, order blocks and liquidity. Tap <b>?</b> beside one to see what it means. <b>Practice</b> takes you through a trade without money, on a past day or with today&#39;s prices, and counts which reasons work for you. Your results stay on this device. <b>Strength</b> shows which currency moved most. <b>News</b> is the calendar of TradingView. Now shows how far the price moved today and when London and New York are open. Pip money shows what a move is worth. Lessons explains the words, one at a time.</p>
+            <p>Choose a pair, then the time of each candle. <b>Tools</b> has 16 drawings, such as the golden pocket setup, the two BOS setup, order blocks and liquidity. Tap <b>?</b> beside one to see what it means. <b>Practice</b> takes you through a trade without money, on a past day or with today&#39;s prices, and counts which reasons work for you. Your results stay on this device. <b>Strength</b> shows which currency moved most. <b>News</b> is the calendar of TradingView. Now shows how far the price moved today and when London and New York are open. Pip money shows what a move is worth. Lessons explains the words, one at a time.</p>
             <p>This page does not trade, and no bot trades these markets. Forex prices move with news, so a pattern can fail in one second.</p></details>
           <details class="panel"><summary>Bots: automatic and manual</summary>
             <p>Set it from top to bottom: market, trade type, contract type, stake, take profit, stop loss, recovery, other settings, then the bot. The bot only trades what you chose in steps 1 to 3.</p>
@@ -1786,6 +1789,11 @@
             <p>Each rule works alone. Set <b>THEN buy</b> to <b>Even or Odd</b>, <b>Over or Under</b> or <b>Rise or Fall</b>, and one rule watches both sides. Put several such rules in one bot: the one that gets its signal buys its own trade type. One trade is made at a time, runs included. When two signal on the same tick, the higher one goes first.</p>
             <p>Move blocks and rules with the arrows. At the edge of its rule, a block goes on to the next rule. In the Block Builder, stack <b>Signal</b> blocks under Purchase conditions, or put them on the empty space. Settings and recovery blocks work in any of the four main blocks. A purchase or a condition alone on the empty space does nothing.</p></details>
           <details class="panel"><summary>How rules work</summary><p>The bot checks every market you chose, on every price. The first rule that is true buys its contract. While a signal is being traded, no new signal is taken.</p><p>A <b>Do not trade</b> rule comes before all others. While it is true, the bot opens no new trade on that market and ends a set early. Runs that have started are still finished, and so are recovery trades.</p><p>A digit <b>gains</b> when it is picked and its percentage goes up, such as 10%, 11%, 12%. It <b>falls</b> when an old pick leaves the window. The <b>hottest</b> digits are those picked most, with extra points for a percentage that rose over the last fifth of the window.</p><p>The <b>momentum score</b> counts RSI, MACD, Stochastic, Awesome Oscillator, rate of change and CCI, each above or below its middle. MACD is compared with its signal line.</p><p><b>Digit ranking</b> reads four places in one block: the most, second most, second least and least appearing digit. Every place that you use must be true. Choose "not used" for a place you do not need. Digits with the same percentage share a place.</p><p>A candle <b>opens without a wick</b> when the price never went to the other side of its open. A normal candle is the average height of the last candles, wicks included. Choose "new candle that is starting" to get the signal in its first ticks, with no move needed.</p><p>To join a line touch with a new candle, set the touch to the last 10 ticks or so. The two hardly ever happen on the same tick.</p><p>A candle pattern, a candle without a wick, a cross or a Supertrend turn gives one signal for each candle. The other blocks can give a new signal as soon as the last one is finished.</p><p>Rules follow the past prices exactly. They do not make the next price easier to guess, so test every bot on Demo first.</p></details>
+          <details class="panel"><summary>Golden pocket setup</summary>
+            <p>It shows four things on the Trader, Charts and Forex pages, for buys and for sells:</p>
+            <p><b>1 Liquidity sweep.</b> The price goes past the last swing low (or high), takes the stops there and closes back within 3 candles.<br><b>2 BOS.</b> A candle closes past the last swing high (or low).<br><b>3 Fair value gap.</b> The fast move leaves a space between candles, at least half a usual candle tall. A setup without it is marked "no gap".<br><b>4 Golden pocket.</b> The price comes back to 61.8% to 78.6% of the move. The stop is just past the sweep, the target is the end of the move.</p>
+            <p><b>Past setups</b> shows the old ones too. <b>Older</b> and <b>Newer</b> take you through them one by one, and older candles are loaded when they are needed. Switch it off to see only the present one.</p>
+            <p>"Luck alone" is how many of them would reach the target if the price only moved at random. On synthetic markets the prices are random, so the two numbers are usually close.</p></details>
           <details class="panel" id="ti-help"><summary>Trade symbols</summary><ul id="ti-list"></ul></details>
           <details class="panel"><summary>Cloud check</summary>
             <p>It is a guard, not a signal. The other blocks of the rule find the trade first. Then the bot looks at the last ticks, 20 to start with. If your side came more often than the enemy side, it buys. If not, there is no trade and it waits for the next signal.</p>
@@ -1873,7 +1881,7 @@
         <p>No strategy or bot on this site guarantees a profit. Only trade with money you can afford to lose.</p>
         <p>Dollar Heist is an independent site built on the Deriv API. It is not owned or run by Deriv. It may earn a commission on trades made here, which can lower your payout.</p>
         <p>Lightweight Charts™. Copyright © 2026 TradingView, Inc.</p></details>
-      <span>Version 87. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
+      <span>Version 88. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
     </div>
   </footer>
 
@@ -2200,6 +2208,7 @@
       clearTimeout(feedTimer);
       lastTickAt = 0;
       series = [];
+      if (view.frame && bars.length && barsFor === chartKey()) keepBars = { key: barsFor, bars: bars, range: bigChart ? bigChart.timeScale().getVisibleLogicalRange() : null };
       bars = [];
       barsFor = chartKey();
       olderState = "";
@@ -8288,6 +8297,12 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
     let bars = [];              // {t, o, h, l, c}
     let barsFor = "";           // market and time frame that the bars belong to
     let olderState = "";        // "" ready, "asked", or "end"
+    let keepBars = null;        // the candles before a lost connection
+    // Old candles that fit just before the new ones. None if there would be a hole between them.
+    function keepOlder(before, now) {
+      const start = now.length ? now[0].t : 0;
+      return now.length && before.some((b) => b.t === start) ? before.filter((b) => b.t < start) : [];
+    }
     let targetLine = null;
     let entryLines = [];
     let entryKey = "";
@@ -8332,9 +8347,14 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
       const got = (msg.candles || []).map((c) => ({ t: Number(c.epoch), o: Number(c.open), h: Number(c.high), l: Number(c.low), c: Number(c.close) }));
       if (asked.end === "latest") {
         const end = got.length ? got[got.length - 1].t : 0;
-        bars = got.concat(bars.filter((b) => b.t > end));
+        // After a lost connection: put back the older candles that were already loaded, and stay where the user is looking.
+        const back = keepBars && keepBars.key === chartKey() ? keepBars : null, old = back ? keepOlder(back.bars, got) : [];
+        keepBars = null;
+        bars = old.concat(got, bars.filter((b) => b.t > end));
+        olderState = "";
         $("chart-note-big").textContent = bars.length ? "" : "No prices for this time frame yet.";
         drawBig(true);
+        if (old.length && back.range && back.range.to < back.bars.length - 1) bigChart.timeScale().setVisibleLogicalRange(back.range);
       } else {
         const first = bars.length ? bars[0].t : Infinity, older = got.filter((b) => b.t < first);
         olderState = older.length ? "" : "end";
@@ -10178,7 +10198,7 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
       if (view.levels.zones || view.levels.trends || view.levels.channel) { findLevels(); mainSeries.attachPrimitive(levelsLayer); }
       if (best.on) mainSeries.attachPrimitive(bestLayer);
       mainSeries.attachPrimitive(touchLayer);
-      mainSeries.attachPrimitive(whyLayer); mainSeries.attachPrimitive(pocLayer); mainSeries.attachPrimitive(dnaLayer); mainSeries.attachPrimitive(setupLayer); mainSeries.attachPrimitive(moveLayer);
+      mainSeries.attachPrimitive(whyLayer); mainSeries.attachPrimitive(pocLayer); mainSeries.attachPrimitive(dnaLayer); mainSeries.attachPrimitive(setupLayer); mainSeries.attachPrimitive(goldLayer); mainSeries.attachPrimitive(moveLayer);
       mainSeries.attachPrimitive(drawLayer);
       bigChart.panes().forEach((p, i) => p.setStretchFactor(i ? 1 : 3));
       if (fit && bars.length) {
@@ -12804,7 +12824,7 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
     const FX = { frxEURUSD: ["EUR/USD", 0.0001, 100000, 5], frxGBPUSD: ["GBP/USD", 0.0001, 100000, 5], frxUSDJPY: ["USD/JPY", 0.01, 100000, 3], frxUSDCHF: ["USD/CHF", 0.0001, 100000, 5], frxAUDUSD: ["AUD/USD", 0.0001, 100000, 5], frxUSDCAD: ["USD/CAD", 0.0001, 100000, 5], frxNZDUSD: ["NZD/USD", 0.0001, 100000, 5], frxXAUUSD: ["Gold", 0.1, 100, 2] };
     const FX_FRAMES = [[60, "1 min"], [300, "5 min"], [900, "15 min"], [1800, "30 min"], [3600, "1 hour"], [14400, "4 hours"], [86400, "1 day"]], FX_POC = [[900, "15 min", [6, 4]], [3600, "1 hour", [12, 5]], [14400, "4 hours", [20, 5]], [86400, "1 day", []]];
     const FX_DAYS = 20, FX_MANY = 1000, FX_CITIES = [["Tokyo", "Asia/Tokyo", 9, 18], ["London", "Europe/London", 8, 17], ["New York", "America/New_York", 8, 17]];
-    const fx = { code: "frxEURUSD", frame: 3600, line: false, on: { setup: true, move: false, bos: true, pd: true, ob: false, sd: false, fvg: false, liq: false, poc: false, days: false, ses: false, lines: false, shapes: false, fib: false, atr: false }, replay: null, span: "day", news: { pair: true, high: true }, atHours: 0, ws: null, again: 0, asks: new Map(), next: 1, queue: [], sending: 0, info: {}, bars: [], barsFor: "", note: "", chart: null, main: null, drawn: "", kept: { key: "" }, poc: {}, listed: false, fit: false, tab: "now" };
+    const fx = { code: "frxEURUSD", frame: 3600, line: false, on: { gold: true, setup: true, move: false, bos: true, pd: true, ob: false, sd: false, fvg: false, liq: false, poc: false, days: false, ses: false, lines: false, shapes: false, fib: false, atr: false }, replay: null, span: "day", news: { pair: true, high: true }, atHours: 0, ws: null, again: 0, asks: new Map(), next: 1, queue: [], sending: 0, info: {}, bars: [], barsFor: "", note: "", chart: null, main: null, drawn: "", kept: { key: "" }, poc: {}, listed: false, fit: false, tab: "now" };
     Object.keys(FX).forEach((c) => { fx.info[c] = { d: FX[c][3], q: null, t: 0, spread: null, days: [], hours: [], open: null, off: false }; });
     try {
       const x = JSON.parse(localStorage.getItem("forex") || "{}");
@@ -12836,6 +12856,7 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
     function fxOpen() {
       clearTimeout(fx.again);
       const ws = new WebSocket(PUBLIC_WS_URL);
+      if (!fx.replay && fx.bars.length && fx.barsFor === fxKey()) fx.keep = { key: fx.barsFor, bars: fx.bars, range: fx.chart ? fx.chart.timeScale().getVisibleLogicalRange() : null };
       fx.ws = ws; fx.queue = []; fx.asks.clear(); fx.barsFor = ""; fx.poc = {};
       fx.note = "Loading prices from Deriv...";
       ws.onopen = () => {
@@ -12877,6 +12898,15 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
       fxAsk({ ticks_history: fx.code, end: "latest", count: FX_MANY, style: "candles", granularity: fx.frame }, "bars", fx.code, fx.frame);
       fxPocAsk();
     }
+    // Candles before the first one on the chart.
+    function fxOlder() {
+      if (fx.replay || fx.older || fx.barsFor !== fxKey() || !fx.bars.length || !fx.ws || fx.ws.readyState !== 1 || fx.bars.length > 9000) return false;
+      fx.older = "asked";
+      const first = fx.bars[0].t;
+      fxAsk({ ticks_history: fx.code, end: String(first - 1), count: FX_MANY, style: "candles", granularity: fx.frame }, "older", fx.code, { key: fxKey(), first: first });
+      setTimeout(() => { if (fx.older === "asked" && fx.bars.length && fx.bars[0].t === first) fx.older = ""; }, 8000);
+      return true;
+    }
     function fxPocAsk() {
       if (fx.on.poc && !fx.replay) FX_POC.forEach(([g]) => fxAsk({ ticks_history: fx.code, end: "latest", count: 50, style: "candles", granularity: g }, "poc", fx.code, g));
     }
@@ -12893,13 +12923,26 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
       else if (kind === "replay") pracGot(a.code, msg.error ? [] : fxRead(msg), msg.error && msg.error.message);
       else if (kind === "prac") pracChecked(a, fxRead(msg), msg.error);
       else if (kind === "poc") { if (!msg.error && !fx.replay && a.code === fx.code) { const C = fxRead(msg), P = C.length >= 10 ? pocOf(C) : null; fx.poc[a.g] = P ? P.price : null; fxRedraw(); } }
+      else if (kind === "older") {
+        if (a.g.key !== fxKey() || fx.replay || fx.barsFor !== a.g.key || !fx.bars.length || fx.bars[0].t !== a.g.first) return;
+        const C = msg.error ? [] : fxRead(msg).filter((c) => c.t < a.g.first);
+        fx.older = C.length ? "" : "end";
+        if (!C.length) return;
+        const seen = fx.chart && fx.chart.timeScale().getVisibleLogicalRange();
+        fx.bars = C.concat(fx.bars);
+        fxDraw(false);
+        if (seen) fx.chart.timeScale().setVisibleLogicalRange({ from: seen.from + C.length, to: seen.to + C.length });
+      }
       else if (kind === "bars" && !fx.replay && a.code === fx.code && a.g === fx.frame) {
         const C = fxRead(msg);
         if (msg.error || !C.length) { fx.note = msg.error ? "Deriv says: " + msg.error.message : "Deriv sent no candles for this market."; fxTell(); return; }
-        fx.bars = C; fx.barsFor = fxKey(); fx.note = "";
+        const back = fx.keep && fx.keep.key === fxKey() ? fx.keep : null, old = back ? keepOlder(back.bars, C) : [];
+        fx.keep = null;
+        fx.bars = old.concat(C); fx.barsFor = fxKey(); fx.note = ""; fx.older = "";
         const x = fx.info[a.code];
         if (x.q === null) x.q = C[C.length - 1].c;
         fxDraw(true);
+        if (old.length && back.range && back.range.to < back.bars.length - 1) fx.chart.timeScale().setVisibleLogicalRange(back.range);
       }
     }
     function fxList(list) {
@@ -13042,6 +13085,7 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
 
     // [key, name, button for its picture, text]. The pictures are drawn from a few closing prices.
     const FX_TOOLS = [
+      ["gold", "Golden pocket setup", "1. <b>Liquidity sweep</b>: the price goes past the last swing low, takes the stops there and comes back.</p><p>2. <b>BOS</b>: a candle closes above the last swing high.</p><p>3. <b>Fair value gap</b>: the fast move may leave a space between candles. A setup without a gap is weaker.</p><p>4. <b>Golden pocket</b>: the price comes back to 61.8% to 78.6% of the move. That is the entry.</p><p>Stop loss: just past the sweep. Target: the end of the move. For a sell, turn it upside down. Many setups fail, so look at the count of the past ones."],
       ["setup", "Two BOS setup", "1. A <b>big BOS</b>: the trend is clear, and the low that started the move is the <b>protected low</b>.</p><p>2. A <b>smaller BOS</b> after the pullback. It breaks a small high, or goes a little past the last high. Early buyers put their stops under its low: that is the <b>liquidity</b>.</p><p>3. The price takes those stops and reaches the <b>demand zone</b>: buy there. A gap left behind is a plus.</p><p>Stop loss: just past the protected low. Target: the last high. For a sell, turn it upside down. If a candle closes past the protected low, the idea is wrong."],
       ["bos", "BOS and CHoCH", "<b>BOS</b> (break of structure): a candle closes past the last high or low, <b>with</b> the trend. The trend goes on.</p><p><b>CHoCH</b> (change of character): the first close past a high or low <b>against</b> the trend. It can be the start of a turn, or only a rest.</p><p><b>Use:</b> look for buys while the breaks are \u25B2 and for sells while they are \u25BC."],
       ["pd", "Premium and discount", "The present move is cut in two halves. The upper half is <b>premium</b> (expensive), the lower half is <b>discount</b> (cheap). The line in the middle is the 50% level.</p><p><b>Use:</b> many traders buy only in discount when the trend is up, and sell only in premium when it is down. That puts the stop loss closer."],
@@ -13068,6 +13112,7 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
       const box = (x, y, w, h, c) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="var(' + c + ')" opacity="0.28"/>', line = (x1, y1, x2, y2, c, dash) => '<path d="M' + x1 + " " + y1 + "L" + x2 + " " + y2 + '" stroke="var(' + c + ')" stroke-width="1.6"' + (dash ? ' stroke-dasharray="4 3"' : "") + "/>", say = (x, y, t) => '<text x="' + x + '" y="' + y + '">' + t + "</text>";
       const trend = [20, 34, 46, 40, 32, 44, 60, 72, 64, 56, 66, 78, 70, 54, 44, 50];
       return {
+        gold: draw([52, 38, 30, 46, 60, 44, 24, 36, 52, 70, 84, 92, 78, 62, 50, 66, 80], { wick: { 7: [2, 8], 6: [2, 8] }, under: (X, Y) => box(X(8), Y(66), 200 - X(8) - 6, 11, "--k-gap") + box(X(11), Y(51), 200 - X(11) - 6, 12, "--g-pocket"), over: (X, Y) => line(X(2), Y(29), X(7), Y(29), "--k-liq", true) + say(X(5) - 10, Y(6), "1 Sweep") + line(X(4), Y(62), X(9), Y(62), "--g-bos", true) + say(X(4) - 6, Y(68), "2 BOS") + say(X(12) + 4, Y(58), "3 Gap") + say(X(11) - 4, Y(33), "4 Pocket") }),
         setup: draw([14, 30, 46, 40, 28, 48, 68, 88, 74, 62, 70, 58, 52, 64, 74, 60, 44, 32, 52, 74, 90], { under: (X, Y) => box(X(3), Y(36), 200 - X(3) - 6, 10, "--up"), over: (X, Y) => line(X(1), Y(48), X(5), Y(48), "--up") + say(X(1) - 8, Y(52), "Big BOS") + line(X(9), Y(72), X(14), Y(72), "--k-day") + say(X(9), Y(77), "Small BOS") + line(X(11), Y(50), X(16), Y(50), "--k-liq", true) + say(X(8), Y(43), "Liquidity") + say(X(16) - 8, Y(18), "Buy") + say(X(3) - 14, Y(18), "Protected low") }),
         bos: draw(trend, { over: (X, Y) => line(X(1), Y(48), X(5), Y(48), "--up") + say(X(1) - 2, Y(51), "BOS \u25B2") + line(X(8), Y(54), X(13), Y(54), "--down") + say(X(8), Y(44), "CHoCH \u25BC") }),
         pd: draw([15, 30, 45, 38, 55, 70, 85, 76, 62, 50, 40, 48], { under: () => box(6, 13, 188, 37, "--down") + box(6, 50, 188, 37, "--up"), over: () => line(6, 50, 194, 50, "--text", true) + say(8, 22, "Premium") + say(140, 82, "Discount") }),
@@ -13137,7 +13182,7 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
       fxTell();
       const LW = window.LightweightCharts;
       if (!LW) return;
-      if (!fx.chart) { fx.chart = LW.createChart($("fx-chart"), { autoSize: true }); fx.chart.subscribeClick(pracTap); }
+      if (!fx.chart) { fx.chart = LW.createChart($("fx-chart"), { autoSize: true }); fx.chart.subscribeClick(pracTap); fx.chart.timeScale().subscribeVisibleLogicalRangeChange((v) => { if (v && v.from < 10) fxOlder(); }); }
       const line = cssColor("--line"), d = fx.info[fx.code].d;
       fx.chart.applyOptions({ layout: { background: { type: "solid", color: cssColor("--panel") }, textColor: cssColor("--muted"), fontFamily: "Hanken Grotesk, sans-serif", fontSize: 12, attributionLogo: true }, grid: { vertLines: { color: line }, horzLines: { color: line } }, rightPriceScale: { borderColor: line }, timeScale: { borderColor: line, timeVisible: fx.frame < 86400, secondsVisible: false, rightOffset: 4 } });
       if (fx.main) { fx.chart.removeSeries(fx.main); fx.main = null; }
@@ -13172,6 +13217,7 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
         };
         g.save();
         g.font = "700 11px Hanken Grotesk, sans-serif";
+        if (fx.on.gold) { const R = goldFx(); if (R && R.S) goldDraw(g, W, H, y, (i) => time.logicalToCoordinate(i), R.S, f, cssColor, used, gold.pick.fx, prac.step >= 2); }
         if (S.setup && fx.on.setup) setupDraw(g, W, H, y, (i) => time.logicalToCoordinate(i), S.setup, f, cssColor, used, prac.step >= 2);
         if (fx.on.move) { const D = moveForex(); if (D) moveDraw(g, W, H, y, B[0].t >= D.t ? 0 : x(D.t), D, f, cssColor, used); }
         const K = S.smc, X = (i) => time.logicalToCoordinate(i), q = B[B.length - 1].c, near = (list, many) => [true, false].flatMap((up) => list.filter((z) => z.up === up && !z.dead).sort((a, b) => Math.abs((a.low + a.high) / 2 - q) - Math.abs((b.low + b.high) / 2 - q)).slice(0, many));
@@ -13755,11 +13801,11 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
       $("fx-frame").onchange = (e) => { fx.frame = Number(e.target.value); fxSave(); fxCandles(); fxDraw(true); };
       $("fx-line").onclick = () => { fx.line = !fx.line; fxSave(); fxDraw(false); };
       $("fx-list").innerHTML = FX_TOOLS.map(([k, name]) => '<div><label><input type="checkbox" value="' + k + '"> ' + name + '</label><button type="button" data-help="' + k + '" aria-label="What is ' + name + '?">?</button></div>').join("") + '<button type="button" class="btn btn-line" id="fx-none">All off</button>';
-      $("fx-list").onchange = (e) => { const k = e.target.value; fx.on[k] = e.target.checked; fxSave(); if (k === "poc") fxPocAsk(); fxButtons(); fxSay(); fxRedraw(); };
+      $("fx-list").onchange = (e) => { const k = e.target.value; fx.on[k] = e.target.checked; if (k === "gold") goldShow(); fxSave(); if (k === "poc") fxPocAsk(); fxButtons(); fxSay(); fxRedraw(); };
       $("fx-list").onclick = (e) => {
         const b = e.target.closest("button");
         if (!b) return;
-        if (b.id === "fx-none") { Object.keys(fx.on).forEach((k) => { fx.on[k] = false; }); fxSave(); fxButtons(); fxSay(); fxRedraw(); return; }
+        if (b.id === "fx-none") { Object.keys(fx.on).forEach((k) => { fx.on[k] = false; }); goldShow(); fxSave(); fxButtons(); fxSay(); fxRedraw(); return; }
         const tool = FX_TOOLS.find((t) => t[0] === b.dataset.help);
         $("fx-help-title").textContent = tool[1];
         $("fx-help-body").innerHTML = FX_PICS[tool[0]] + "<p>" + tool[2] + "</p>";
@@ -14022,6 +14068,309 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
       $("best-toast").onclick = (e) => { const L = setup.last; hide(e); if (!L || !L.shown) return; L.shown = false; if (FX[L.code]) goTo("forex"); else showOnChart(L.code, L.g); };
       setupShow();
       setInterval(setupWatch, 2000);
+    })();
+
+    // ===================== GOLDEN POCKET SETUP: liquidity sweep, BOS, fair value gap, golden pocket =====================
+    // Buy: the price goes under the last swing low and takes the stops there (1). A candle closes back above it, and later one closes above
+    // the swing high (2). The fast move may leave a gap (3). The price comes back to 61.8% to 78.6% of the move: the golden pocket (4).
+    // Sell: all of it upside down. Each candle is read in its turn, so nothing found here uses a later candle.
+    const GOLD_BACK = 3, GOLD_BREAK = 80;          // candles: how long the price may stay past the liquidity, and how long until the BOS
+    function goldSide(C, s) {
+      const D = s > 0 ? C : C.map((c) => ({ t: c.t, o: -c.o, h: -c.l, l: -c.h, c: -c.c })), n = D.length, done = [], sum = [0];
+      let lows = [], hunt = null, wait = null;
+      if (n < 30) return { done: done, hunt: null, wait: null };
+      for (let i = 1; i < n; i++) sum[i] = sum[i - 1] + Math.max(D[i].h, D[i - 1].c) - Math.min(D[i].l, D[i - 1].c);
+      const usual = (i) => { const a = Math.max(0, i - 50); return (sum[i] - sum[a]) / Math.max(1, i - a) || 1e-9; };
+      const highest = (a, b) => { let k = a; for (let j = a; j <= b; j++) if (D[j].h > D[k].h) k = j; return k; };
+      const isLow = (p) => { for (let j = p - 3; j <= p + 3; j++) { if (j === p) continue; const d = D[j].l - D[p].l; if (d < 0 || (d === 0 && j < p)) return false; } return true; };
+      const pocket = (w) => { const size = D[w.top].h - w.low; w.a = D[w.top].h - 0.618 * size; w.b = D[w.top].h - 0.786 * size; };
+      // The biggest gap of the move up: the candle before and the candle after do not meet. Smaller than half a usual candle does not count.
+      const gapOf = (m, top, now, r) => {
+        let best = null;
+        for (let k = m + 1; k <= Math.min(top, now - 1); k++) { const low = D[k - 1].h, high = D[k + 1].l; if (high - low > 0.5 * r && (!best || high - low > best.high - best.low)) best = { i: k, low: low, high: high }; }
+        return best;
+      };
+      for (let i = 6; i < n; i++) {
+        if (isLow(i - 3)) lows.push({ i: i - 3, p: D[i - 3].l });
+        if (wait) {
+          if (D[i].l <= wait.a) {                                   // the price is in the golden pocket: this is the entry
+            const x = Object.assign({}, wait, { at: i, gap: gapOf(wait.m, wait.top, i - 1, wait.r), target: D[wait.top].h }), r = { kind: "live", side: 1, from: D[i - 1].c, entry: x.a, sl: x.stop, tp: x.target, state: "waiting" };
+            let j = i;
+            while (j < n && j - i < SETUP_RUN && !pracWalk(r, D[j])) j++;
+            x.state = pracDone(r) || r.state === "missed" ? r.state : j - i >= SETUP_RUN ? "slow" : "on";
+            x.fill = r.fill; x.end = Math.min(j, n - 1);
+            x.luck = r.fill > x.stop && x.target > r.fill ? (r.fill - x.stop) / (x.target - x.stop) : null;
+            done.push(x);
+            wait = null;
+          } else if (i - wait.bos > SETUP_WAIT) wait = null;
+          else if (D[i].h > D[wait.top].h) { wait.top = i; pocket(wait); }
+        }
+        if (hunt) {
+          if (D[i].l < hunt.low) { hunt.low = D[i].l; hunt.m = i; }
+          hunt.out = D[i].c < hunt.liq.p ? hunt.out + 1 : 0;
+          if (D[i].c >= hunt.liq.p) hunt.back = true;
+          if (hunt.out > GOLD_BACK || i - hunt.from > GOLD_BREAK) hunt = null;      // a real break, or too slow
+          else if (D[i].c > hunt.high.p) {
+            const top = highest(hunt.m, i), r = usual(hunt.m);
+            if (D[top].h - hunt.low >= 3 * r) { wait = { liq: hunt.liq, high: hunt.high, from: hunt.from, m: hunt.m, low: hunt.low, r: r, bos: i, top: top, stop: hunt.low - 0.2 * r }; pocket(wait); }
+            hunt = null;
+          }
+        }
+        // Which swing low is taken now? The newest one that has a clear swing high after it.
+        const hit = lows.filter((x) => D[i].l < x.p);
+        if (!hit.length) continue;
+        lows = lows.filter((x) => D[i].l >= x.p);
+        if (hunt) continue;
+        for (const x of hit.reverse()) {
+          if (i - x.i < 5 || i - x.i > 150) continue;
+          const k = highest(x.i + 1, i - 1);
+          if (k - x.i < 2 || i - k < 2 || D[k].h - x.p < 2 * usual(i)) continue;
+          hunt = { liq: x, high: { i: k, p: D[k].h }, from: i, m: i, low: D[i].l, out: D[i].c < x.p ? 1 : 0, back: D[i].c >= x.p };
+          break;
+        }
+      }
+      if (wait) wait.gap = gapOf(wait.m, wait.top, n - 1, wait.r);
+      return { done: done, hunt: hunt && hunt.back ? hunt : null, wait: wait };
+    }
+    function goldScan(C) {
+      const out = { done: [], live: [], last: C.length ? C[C.length - 1].c : 0 };
+      [1, -1].forEach((s) => {
+        const R = goldSide(C, s), flat = (x, stage) => ({ side: s, stage: stage, key: s + "/" + C[x.liq.i].t + "/" + C[x.from].t, liq: { i: x.liq.i, p: s * x.liq.p }, high: { i: x.high.i, p: s * x.high.p }, from: x.from, m: x.m, low: s * x.low, bos: x.bos, top: x.top, tip: x.top === undefined ? null : s > 0 ? C[x.top].h : C[x.top].l, a: x.a === undefined ? null : s * x.a, b: x.b === undefined ? null : s * x.b, stop: x.stop === undefined ? null : s * x.stop, gap: x.gap ? { i: x.gap.i, a: s * x.gap.low, b: s * x.gap.high } : null, at: x.at, fill: x.fill === undefined || x.fill === null ? null : s * x.fill, state: x.state, end: x.end, luck: x.luck === undefined ? null : x.luck });
+        R.done.forEach((x) => out.done.push(flat(x, 4)));
+        if (R.wait) out.live.push(flat(R.wait, 3));
+        if (R.hunt) out.live.push(flat(R.hunt, 1));
+      });
+      out.done.sort((a, b) => a.at - b.at);
+      return out;
+    }
+    const goldOf = (z) => z.stage === 3 ? Math.abs(z.a) : z.high.p;
+    // The one of now: a trade that is running, else the one that waits for the pocket, else a sweep that waits for the BOS.
+    function goldLead(S) {
+      const near = (list, v) => list.sort((a, b) => Math.abs(v(a) - S.last) - Math.abs(v(b) - S.last))[0] || null;
+      return near(S.live.filter((z) => z.stage === 3), goldOf) || S.done.filter((z) => z.state === "on").pop() || near(S.live.filter((z) => z.stage === 1), goldOf);
+    }
+    const goldWord = (z) => z.side > 0 ? "Buy" : "Sell";
+    const goldEnd = (z) => z.state === "right" ? "reached the target" : z.state === "wrong" ? "hit the stop" : z.state === "on" ? "is still running" : z.state === "missed" ? "gave no entry, the price jumped past it" : "had no result in " + SETUP_RUN + " candles";
+    function goldSay(S, f) {
+      const z = goldLead(S), N = setupCount(S.done), G = setupCount(S.done.filter((x) => x.gap));
+      const now = !z ? "No liquidity sweep to follow now."
+        : z.stage === 1 ? goldWord(z) + " setup, step 1 of 4: the " + (z.side > 0 ? "low" : "high") + " at " + f(z.liq.p) + " was swept. It needs a close " + (z.side > 0 ? "above " : "below ") + f(z.high.p) + " for the BOS."
+        : z.stage === 3 ? goldWord(z) + " setup: sweep and BOS done" + (z.gap ? ", with a gap" : ", no gap") + ". Wait for the golden pocket, " + f(Math.min(z.a, z.b)) + " to " + f(Math.max(z.a, z.b)) + "."
+        : goldWord(z) + " setup is running from " + f(z.fill) + ", target " + f(z.tip) + ", stop " + f(z.stop) + ".";
+      return [now, !N.n ? "None finished on this chart yet." : "Past setups: target " + N.right + " of " + N.n + " (luck alone: " + N.luck.toFixed(1) + ")" + (G.n ? ", with a gap " + G.right + " of " + G.n : "") + "."];
+    }
+
+    const gold = { on: true, past: true, plan: true, alert: false, all: false, g: 300, told: {}, kept: {}, pick: { chart: null, fx: null }, say: "" };
+    const goldSave = () => { try { localStorage.setItem("golden", JSON.stringify({ on: gold.on, past: gold.past, plan: gold.plan, alert: gold.alert, all: gold.all, g: gold.g })); } catch (e) { /* not saved */ } };
+    try {
+      const x = JSON.parse(localStorage.getItem("golden") || "null");
+      if (x) { ["on", "past", "plan", "alert", "all"].forEach((k) => { if (typeof x[k] === "boolean") gold[k] = x[k]; }); if ([60, 300, 900, 3600, 14400].includes(x.g)) gold.g = x.g; }
+      // The first time: the 2 BOS drawing steps aside, so that this one is clear. Not when you use its alert.
+      else if (!setup.alert) { setup.on = false; setupSave(); fx.on.setup = fx.on.bos = fx.on.pd = false; fxSave(); goldSave(); } else goldSave();
+    } catch (e) { /* the starting choices */ }
+
+    // ---------- Drawing, the same on every chart ----------
+    function goldDraw(g, W, H, y, x, S, f, color, taken, pick, bare) {
+      const used = taken || [], words = [], panel = color("--panel");
+      const word = (text, left, top, back, ink) => {
+        const w = g.measureText(text).width + 10;
+        if (left > W || left + w < 0) return;
+        left = Math.max(3, Math.min(W - w - 3, left));
+        for (let k = 0; k < 11; k++) { const t = top + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 18; if (t < 2 || t > H - 19 || (left < 48 && t > H - 46) || used.some((u) => left < u[1] && left + w > u[0] && Math.abs(u[2] - t) < 17)) continue; used.push([left, left + w, t]); words.push([text, left, t, w, back, ink || panel]); return; }
+      };
+      const line = (a, b, p, c, wide, dash) => { const v = y(p); if (a === null || b === null || v === null || v < 0 || v > H || b < 0 || a > W) return null; g.strokeStyle = c; g.lineWidth = wide; g.setLineDash(dash || []); g.beginPath(); g.moveTo(Math.max(0, a), v); g.lineTo(Math.min(W, b), v); g.stroke(); g.setLineDash([]); return v; };
+      const box = (a, b, p, q, c, tint, edge) => {
+        const v = y(p), u = y(q);
+        if (a === null || b === null || v === null || u === null || b < 0 || a > W) return;
+        const l = Math.max(0, a), t = Math.min(v, u), w = Math.max(3, Math.min(W, b) - l), h = Math.max(3, Math.abs(v - u)), was = g.globalAlpha;
+        g.fillStyle = c; g.globalAlpha = was * tint; g.fillRect(l, t, w, h);
+        if (edge) { g.strokeStyle = c; g.lineWidth = 1; g.globalAlpha = was * 0.9; g.strokeRect(l + 0.5, t + 0.5, w - 1, h - 1); }
+        g.globalAlpha = was;
+      };
+      const liq = color("--k-liq"), bos = color("--g-bos"), gap = color("--k-gap"), pocket = color("--g-pocket"), move = color("--g-move");
+      // full: names and prices. Otherwise only the shapes, faint, with the numbers.
+      const one = (z, full) => {
+        const s = z.side, over = (v) => s > 0 ? v - 19 : v + 4, under = (v) => s > 0 ? v + 4 : v - 19, end = z.stage === 4 && z.state !== "on" ? x(z.end) : W, L = x(z.liq.i), K = x(z.high.i), M = x(z.m), T = z.top === undefined ? null : x(z.top);
+        if (L === null || M === null || end === null || end < 0 || L > W) return;
+        g.globalAlpha = full ? 1 : 0.4;
+        if (z.stage > 1) {
+          if (z.gap) box(x(z.gap.i), z.at === undefined ? W : x(z.at), z.gap.a, z.gap.b, gap, full ? 0.24 : 0.3, full);
+          box(T, z.at === undefined ? W : Math.max(x(z.at) + 24, T + 24), z.a, z.b, pocket, full ? 0.34 : 0.4, full);
+        }
+        // the path of the price through the four steps
+        const P = [[L, z.liq.p], [K, z.high.p], [M, z.low]].concat(z.stage > 1 ? [[T, z.tip]] : []).concat(z.fill !== null && z.at !== undefined ? [[x(z.at), z.fill]] : []).concat(z.stage === 4 && (z.state === "right" || z.state === "wrong") ? [[x(z.end), z.state === "right" ? z.tip : z.stop]] : []).map(([a, p]) => [a, y(p)]).filter((q) => q[0] !== null && q[1] !== null);
+        g.strokeStyle = move; g.fillStyle = move; g.lineWidth = full ? 2 : 1.4; g.beginPath();
+        P.forEach((q, i) => { if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); });
+        if (full) g.stroke();
+        P.forEach((q) => { g.beginPath(); g.arc(q[0], q[1], full ? 3.6 : 2.4, 0, 7); g.fill(); });
+        const v1 = line(L, x(z.from) + 14, z.liq.p, liq, full ? 2.2 : 1.5, [6, 4]), v2 = line(K, z.bos === undefined ? W : x(z.bos), z.high.p, bos, full ? 2.2 : 1.5, [6, 4]), low = y(z.low);
+        g.globalAlpha = 1;
+        if (full) {
+          if (low !== null) word("1 Liquidity sweep", M - 45, under(low), liq);
+          if (v1 !== null) word(s > 0 ? "Sell-side liquidity " + f(z.liq.p) : "Buy-side liquidity " + f(z.liq.p), L - 20, under(v1), panel, liq);
+          if (v2 !== null) word(z.stage === 1 ? "Needs a close " + (s > 0 ? "above " : "below ") + f(z.high.p) : "2 BOS " + (s > 0 ? "\u25B2 " : "\u25BC ") + f(z.high.p), z.stage === 1 ? K + 6 : (K + x(z.bos)) / 2 - 40, over(v2), bos);
+          if (z.stage > 1) {
+            if (z.gap) { const v = y((z.gap.a + z.gap.b) / 2); if (v !== null) word("3 Fair value gap", x(z.gap.i) + 8, v - 8, gap); }
+            const v = y((z.a + z.b) / 2);
+            if (v !== null) word("4 Golden pocket " + f(Math.min(z.a, z.b)) + " to " + f(Math.max(z.a, z.b)) + (z.gap ? "" : " (no gap)"), T + 6, v - 8, pocket);
+            if (gold.plan && !bare) {
+              const a = z.at === undefined ? T : x(z.at), e = z.stage === 4 && z.state !== "on" ? Math.max(end, a + 60) : W;
+              let q = line(a, e, z.tip, color("--up"), 1.3, [2, 3]);
+              if (q !== null) word("Target " + f(z.tip), e - 92, over(q), panel, color("--up"));
+              q = line(a, e, z.stop, color("--down"), 1.3, [2, 3]);
+              if (q !== null) word("Stop " + f(z.stop), e - 84, under(q), panel, color("--down"));
+            }
+            if (z.fill !== null && z.at !== undefined) { const q = y(z.fill); if (q !== null) word(goldWord(z) + " " + f(z.fill), x(z.at) + 8, s > 0 ? q + 12 : q - 27, color(s > 0 ? "--up" : "--down")); }
+          }
+        }
+        if (z.stage === 4 && z.state !== "on" && (!bare || full)) { const q = y(z.state === "wrong" ? z.stop : z.tip); if (q !== null) word(goldWord(z) + (z.state === "right" ? " \u2713 target" : z.state === "wrong" ? " \u2715 stop" : " no result"), end - 20, z.state === "wrong" ? under(q) : over(q), color(z.state === "right" ? "--up" : z.state === "wrong" ? "--down" : "--muted")); }
+      };
+      g.save();
+      g.font = "700 11px Hanken Grotesk, sans-serif"; g.lineJoin = "round";
+      const lead = goldLead(S), chosen = gold.past && pick ? S.done.find((z) => z.key === pick) : null, main = chosen || lead || (gold.past ? S.done[S.done.length - 1] || null : null);
+      if (gold.past && !chosen) S.done.filter((z) => z !== main).forEach((z) => one(z, false));
+      
+      if (main) one(main, true);
+      words.forEach(([text, left, top, w, back, ink]) => { g.fillStyle = back; g.fillRect(left, top, w, 16); g.fillStyle = ink; g.fillText(text, left + 5, top + 12); });
+      g.restore();
+    }
+
+    // ---------- Reading: only finished candles, once for each new candle ----------
+    function goldRead(key, C) {
+      if (!C || C.length < 60) return null;
+      const id = C.length + "/" + C[0].t + "/" + C[C.length - 1].t;
+      if (!gold.kept[key] || gold.kept[key].id !== id) gold.kept[key] = { id: id, S: goldScan(C.slice(0, -1)) };
+      return gold.kept[key].S;
+    }
+    function goldChart() {
+      if (!view.frame || barsFor !== chartKey() || bars.length < 60) return null;
+      const C = sinceReset($("market-select").value, bars, view.frame);
+      return { S: goldRead("chart", C), shift: bars.length - C.length };
+    }
+    const goldFx = () => fx.barsFor !== fxKey() || fx.bars.length < 60 ? null : { S: goldRead("fx", fx.bars), shift: 0 };
+    const goldLayer = {
+      attached: (p) => { goldLayer.chart = p.chart; goldLayer.series = p.series; goldLayer.redraw = p.requestUpdate; },
+      detached: () => { goldLayer.series = goldLayer.redraw = null; },
+      updateAllViews: () => {},
+      paneViews: () => [{ zOrder: () => "top", renderer: () => ({ draw: (target) => target.useMediaCoordinateSpace((scope) => {
+        const M = goldLayer.series, R = gold.on && M ? goldChart() : null;
+        if (!R || !R.S) return;
+        const time = goldLayer.chart.timeScale();
+        goldDraw(scope.context, scope.mediaSize.width, scope.mediaSize.height, (p) => M.priceToCoordinate(p), (i) => time.logicalToCoordinate(i + R.shift), R.S, (v) => v.toFixed(seriesDecimals), cssColor, null, gold.pick.chart);
+      }) }) }]
+    };
+
+    // ---------- The row of buttons, one on the charts and one on Forex ----------
+    const GOLD_ROW = '<p><b data-g="now"></b> <span data-g="past"></span></p><p class="gold-key" aria-hidden="true"><i style="background:var(--k-liq)"></i>1 Sweep <i style="background:var(--g-bos)"></i>2 BOS <i style="background:var(--k-gap)"></i>3 Gap <i style="background:var(--g-pocket)"></i>4 Golden pocket</p><div class="gold-tools"><label><input type="checkbox" data-g="show"> Past setups</label><button type="button" class="btn btn-line" data-g="old">\u25C0 Older</button><button type="button" class="btn btn-line" data-g="new">Newer \u25B6</button><button type="button" class="btn btn-line" data-g="live">Now</button><label class="more"><input type="checkbox" data-g="plan"> Stop and target</label><label class="more"><input type="checkbox" data-g="alert"> Alert me at the golden pocket</label></div>';
+    const goldWhere = (box) => box.id === "gold-row" ? "chart" : "fx", goldGet = (w) => w === "chart" ? goldChart() : goldFx();
+    function goldShow() {
+      $("gold-btn").setAttribute("aria-pressed", gold.on);
+      ["gold-row", "fx-gold-row"].forEach((id) => {
+        const box = $(id), w = goldWhere(box), at = (k) => box.querySelector('[data-g="' + k + '"]'), on = w === "chart" ? gold.on : fx.on.gold;
+        box.classList.toggle("on", on);
+        if (!on) return;
+        at("show").checked = gold.past; at("plan").checked = gold.plan; at("alert").checked = gold.alert;
+        ["old", "new", "live"].forEach((k) => { at(k).hidden = !gold.past; });
+        if (w === "chart" ? !chartShown() : page !== "forex") return;
+        const R = goldGet(w), f = (v) => v.toFixed(w === "chart" ? seriesDecimals : fx.info[fx.code].d), z = R && R.S && gold.past && gold.pick[w] ? R.S.done.find((d) => d.key === gold.pick[w]) : null, C = w === "chart" ? bars : fx.bars;
+        let say = w === "chart" && !view.frame ? ["Choose candles of 1 minute or longer.", ""] : !R || !R.S ? ["Reading the chart...", ""] : goldSay(R.S, f);
+        if (z) { const d = new Date(C[z.at + R.shift].t * 1000); say = ["Past setup " + (R.S.done.indexOf(z) + 1) + " of " + R.S.done.length + ", " + d.toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + ": this " + goldWord(z).toLowerCase() + " " + goldEnd(z) + (z.gap ? "." : ", without a gap."), say[1]]; }
+        if (gold.say) say[0] = gold.say;
+        if (at("now").textContent !== say[0]) at("now").textContent = say[0];
+        if (at("past").textContent !== say[1]) at("past").textContent = say[1];
+        at("new").disabled = !z; at("live").disabled = !z; at("old").disabled = !!gold.say;
+      });
+    }
+    const goldPaint = () => { goldShow(); if (goldLayer.redraw) goldLayer.redraw(); fxRedraw(); };
+    function goldJump(w, z, shift) {
+      const chart = w === "chart" ? bigChart : fx.chart, n = w === "chart" ? bars.length : fx.bars.length;
+      if (!chart) return;
+      const wide = Math.max(40, Math.min(120, Math.round($(w === "chart" ? "big-chart" : "fx-chart").clientWidth / 8)));
+      if (!z) { chart.timeScale().setVisibleLogicalRange({ from: n - wide, to: n + 4 }); return; }
+      const a = z.liq.i + shift, b = z.end + shift, room = Math.max(8, (wide - (b - a)) / 2);
+      chart.timeScale().setVisibleLogicalRange({ from: a - room, to: Math.max(b + room, a - room + 40) });
+    }
+    function goldOlder(w) {
+      if (w === "chart") { if (olderState || !bars.length || !view.frame) return false; olderState = "asked"; askCandles(bars[0].t - 1); return true; }
+      return fxOlder();
+    }
+    // Older or newer. At the oldest one, older candles are asked from Deriv, up to 4 times.
+    function goldStep(w, way, tries) {
+      const R = goldGet(w);
+      if (!R || !R.S) { gold.say = ""; goldPaint(); return; }
+      const all = R.S.done, i = gold.pick[w] ? all.findIndex((z) => z.key === gold.pick[w]) : all.length, to = (i < 0 ? all.length : i) + way;
+      if (to >= 0 && to < all.length) { gold.pick[w] = all[to].key; gold.say = ""; goldJump(w, all[to], R.shift); goldPaint(); return; }
+      if (way > 0) { gold.pick[w] = null; gold.say = ""; goldJump(w, null, 0); goldPaint(); return; }
+      const key = w === "chart" ? chartKey() : fxKey(), first = () => { const C = w === "chart" ? bars : fx.bars; return C.length ? C[0].t : 0; }, was = first();
+      if ((tries || 0) >= 4 || !goldOlder(w)) { gold.say = "No older setup found."; goldPaint(); setTimeout(() => { gold.say = ""; goldPaint(); }, 3000); return; }
+      gold.say = "Loading older candles...";
+      goldPaint();
+      let n = 0;
+      const look = setInterval(() => {
+        const moved = key !== (w === "chart" ? chartKey() : fxKey());
+        if (!moved && first() === was && ++n < 25) return;
+        clearInterval(look);
+        gold.say = "";
+        if (moved) { goldPaint(); return; }
+        if (first() === was) { gold.say = "No older setup found."; goldPaint(); setTimeout(() => { gold.say = ""; goldPaint(); }, 3000); return; }
+        goldStep(w, -1, (tries || 0) + 1);
+      }, 250);
+    }
+
+    // ---------- Alert: the price has just reached the pocket. C ends with the running candle ----------
+    function goldTouch(name, code, g, C, digits) {
+      const S = goldRead(code + "/" + g, C), last = C && C[C.length - 1];
+      if (!S) return;
+      S.live.filter((z) => z.stage === 3 && (z.side > 0 ? last.l <= z.a : last.h >= z.a)).forEach((z) => {
+        const key = "gold/" + code + "/" + g + "/" + z.key;
+        if (gold.told[key]) return;
+        gold.told[key] = true;
+        setup.last = { code: code, g: g, at: Date.now(), shown: true };
+        const time = (FX_FRAMES.find((f) => f[0] === g) || FRAMES.find((f) => f[0] === g) || [g, ""])[1], word = name + ", " + time + ": the price is in the golden pocket. " + goldWord(z) + " setup, stop " + z.stop.toFixed(digits) + ", target " + z.tip.toFixed(digits) + (z.gap ? ", with a gap" : ", no gap") + ".";
+        $("best-toast").textContent = word;
+        $("best-toast").hidden = false;
+        clearTimeout(bestTimer);
+        bestTimer = setTimeout(() => { $("best-toast").hidden = true; if (setup.last) setup.last.shown = false; }, 12000);
+        askSound();
+        if (rangeSet.push) setupNotify(name + ": golden pocket", { body: word, tag: key, icon: "/icon-192.png" });
+      });
+    }
+    function goldWatch() {
+      if (!loggedIn) return;
+      if (chartShown() || page === "forex") goldShow();
+      if (!gold.alert) return;
+      if (page === "forex" && !fx.replay && fx.on.gold && fx.barsFor === fxKey() && fx.info[fx.code].open) goldTouch(FX[fx.code][0], fx.code, fx.frame, fx.bars, fx.info[fx.code].d);
+      const code = $("market-select").value, mine = gold.on && chartShown() && view.frame && barsFor === chartKey();
+      if (gold.all) openMarkets().forEach((c) => { if (mine && c === code && gold.g === view.frame) return; const C = moreBars(c, gold.g); if (C) goldTouch(MARKETS[c], c, gold.g, C, (scanBook[c] && scanBook[c].decimals) || 2); });
+      if (mine) goldTouch(MARKETS[code], code, view.frame, sinceReset(code, bars, view.frame).slice(-1500), seriesDecimals);
+    }
+    (function setUpGold() {
+      const redo = () => { goldSave(); goldPaint(); };
+      ["gold-row", "fx-gold-row"].forEach((id) => {
+        const box = $(id), w = goldWhere(box);
+        box.innerHTML = GOLD_ROW;
+        if (w === "chart") {
+          const all = document.createElement("select"), time = document.createElement("select");
+          all.className = time.className = "more"; all.id = "gold-all"; time.id = "gold-time"; all.setAttribute("aria-label", "Markets for the alert"); time.setAttribute("aria-label", "Candle time for the alert");
+          all.add(new Option("This chart", "one")); all.add(new Option("All markets", "all"));
+          SETUP_TIMES.forEach(([g, name]) => time.add(new Option(name, g)));
+          const see = () => { all.value = gold.all ? "all" : "one"; time.value = gold.g; all.hidden = !gold.alert; time.hidden = !gold.alert || !gold.all; };
+          all.onchange = () => { gold.all = all.value === "all"; see(); redo(); };
+          time.onchange = () => { gold.g = Number(time.value); redo(); };
+          box.lastElementChild.append(all, time);
+          gold.see = see;
+          see();
+        }
+        box.addEventListener("change", (e) => {
+          const k = e.target.dataset.g;
+          if (k === "show") { gold.past = e.target.checked; gold.pick.chart = gold.pick.fx = null; } else if (k === "plan") gold.plan = e.target.checked; else if (k === "alert") { gold.alert = e.target.checked; if (gold.alert) askSound(true); gold.see(); } else return;
+          redo();
+        });
+        box.addEventListener("click", (e) => { const b = e.target.closest("button"), k = b && b.dataset.g; if (k === "old") goldStep(w, -1); else if (k === "new") goldStep(w, 1); else if (k === "live") { gold.pick[w] = null; goldJump(w, null, 0); goldPaint(); } });
+      });
+      $("gold-btn").onclick = () => { gold.on = !gold.on; redo(); };
+      goldShow();
+      setInterval(goldWatch, 2000);
     })();
 
     // ===================== EXPECTED MOVE OF TODAY =====================
