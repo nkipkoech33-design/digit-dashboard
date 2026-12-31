@@ -694,6 +694,15 @@
     .bb-say { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.4rem; } :is(#bb-list, #bb-rec) :is(.bb-say, .bb-if, .bb-then) :is(select, input) { width: auto; min-width: 0; max-width: 100%; min-height: 38px; padding: 0.15rem 0.45rem; font-weight: 700; } :is(#bb-list, #bb-rec) :is(.bb-say, .bb-then) input[type="number"] { width: 4.9rem; }
     .bb-live { font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-top: 0.25rem; min-height: 1.3em; } .bb-live[data-on="yes"] { color: var(--win); font-weight: 750; }
     .bb-add { width: calc(100% - 1.2rem); margin: 0.5rem 0.6rem 0; font-weight: 700; border-style: dashed; background: none; } .bb-help { margin-top: 0.8rem; } .bb-help summary { cursor: pointer; font-weight: 700; min-height: 34px; } .bb-help p { font-size: 0.9rem; margin: 0.3rem 0; }
+    #book-builder { display: flex; flex-direction: column; min-height: 0; } .lap #book-builder { padding: 0.7rem 0 0; overflow: hidden; } #book-builder > * { flex: none; }
+    #run-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0 0.9rem 0.6rem; font-size: 0.8rem; color: var(--muted); text-align: center; } #run-steps li { position: relative; padding-top: 16px; } #run-steps li::before { content: ""; position: absolute; top: 4px; left: 0; right: 0; height: 2px; background: var(--line); } #run-steps li::after { content: ""; position: absolute; top: 0; left: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--line); } #run-steps li.past::before, #run-steps li.past::after { background: var(--win); } #run-steps li.on { color: var(--text); font-weight: 800; } #run-steps li.on::after { background: var(--win); box-shadow: 0 0 0 3px color-mix(in srgb, var(--win) 30%, transparent); }
+    #run-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); } #run-tabs button { font: inherit; font-size: 0.92rem; min-height: 42px; padding: 0 0.2rem; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); cursor: pointer; } #run-tabs button[aria-selected="true"] { color: var(--text); font-weight: 800; border-color: #E5484D; }
+    #book-builder > .run-pane { flex: 1 1 auto; min-height: 220px; display: flex; flex-direction: column; } #book-builder > .run-pane[hidden] { display: none; } .lap #book-builder > .run-pane { flex: 1 1 0; min-height: 0; } #run-summary { overflow-y: auto; padding: 0.8rem 0.9rem; gap: 0.6rem; } .run-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; } .run-none { color: var(--muted); text-align: center; margin: 1.6rem 1rem; line-height: 1.5; }
+    .run-tools { display: flex; gap: 0.5rem; justify-content: space-between; padding: 0.6rem 0.9rem; } .run-tools > * { min-height: 38px; width: auto; padding-block: 0.15rem; font-size: 0.88rem; }
+    .run-card, .run-look { border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.8rem; background: var(--sunk); } .run-card.open { border-color: var(--info); } .run-head { display: flex; justify-content: space-between; gap: 0.6rem; font-size: 1.05rem; } .run-card p, .run-look p { margin: 0.1rem 0 0; color: var(--muted); font-size: 0.85rem; } .run-left { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-top: 0.6rem; font-variant-numeric: tabular-nums; } .run-left strong { font-size: 1.15rem; } .run-left span { font-size: 0.82rem; color: var(--muted); } .run-bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin: 0.35rem 0 0; } .run-bar i { display: block; height: 100%; background: var(--info); } .run-card dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin: 0.7rem 0 0; } .run-card dl div { min-width: 0; } .run-card dt { font-size: 0.76rem; color: var(--muted); } .run-card dd { margin: 0; font-weight: 700; font-size: 0.9rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    #book-builder .run-scroll.book { max-height: none; flex: 1 1 0; } #run-deals table { width: 100%; } #book-builder #run-deals :is(th, td) { padding: 0.45rem 0.9rem; font-size: 0.86rem; } #run-deals td { vertical-align: top; } #run-deals .p-in, #run-deals .p-out { display: block; font-variant-numeric: tabular-nums; } #run-deals .p-in::before, #run-deals .p-out::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; border: 2px solid #E5484D; margin-right: 0.4rem; } #run-deals .p-in::before { background: #E5484D; } #run-deals .p-out::before { border-color: var(--muted); } #book-builder #run-deals .run-info td { color: var(--muted); font-size: 0.8rem; padding-top: 0; white-space: normal; }
+    #run-now { margin: 0 0.9rem 0.5rem; padding: 0.5rem 0.7rem; border-radius: 8px; background: var(--sunk); border: 1px solid var(--line); font-size: 0.86rem; line-height: 1.4; } #run-lines { list-style: none; padding: 0; } #run-lines li:not(.run-none) { padding: 0.5rem 0.9rem; border-top: 1px solid var(--line); } #run-lines li:nth-child(even):not(.run-none) { background: var(--sunk); } #run-lines p { margin: 0; font-size: 0.88rem; line-height: 1.4; overflow-wrap: anywhere; } #run-lines time { font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; } .j-won b { color: var(--win); } .j-lost b, .j-problem b { color: var(--loss); } :is(.j-buy, .j-bought, .j-signal) b { color: var(--info); }
+    #run-foot { border-top: 1px solid var(--line); background: var(--sunk); padding: 0.6rem 0.9rem 0.7rem; border-radius: 0 0 12px 12px; } #run-foot dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem 0.3rem; margin: 0 0 0.6rem; text-align: center; } #run-foot dt { font-size: 0.78rem; font-weight: 700; } #run-foot dd { margin: 0; font-size: 0.9rem; font-variant-numeric: tabular-nums; } #run-foot .btn { width: 100%; min-height: 38px; padding-block: 0.1rem; } .phone #book-builder { padding: 0.7rem 0 0; } .phone .bb-top .tiles .f3 { display: flex; gap: 0.5rem; align-items: baseline; } .phone .run-scroll { flex: none; max-height: 48dvh; }
     .bb-box { border: 0; } .bb-rule ol { gap: 0; padding: 0; } .bb-rule > .bb-box > ol > .bb-line, .bb-plus { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto; gap: 0.2rem 0.5rem; align-items: start; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; padding: 0.5rem 0.5rem 0.4rem 0.8rem; } .bb-rule > .bb-box > ol > .bb-line:hover { background: var(--sunk); }
     .bb-kw { font: inherit; font-weight: 800; color: var(--kw); min-height: 38px; display: inline-flex; align-items: center; justify-self: start; white-space: nowrap; } button.bb-kw { background: none; border: 1px dashed var(--kw); border-radius: 6px; padding: 0 0.45rem; margin-left: -0.5rem; cursor: pointer; } .bb-rule { --kw: #1D5BB8; } :root[data-theme="dark"] .bb-rule { --kw: #9CC0FF; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bb-rule { --kw: #9CC0FF; } }
     .bb-line .bb-say > b, .bb-what > b { font-weight: 800; color: var(--k); filter: none; margin-right: 0.15rem; } :root[data-theme="dark"] :is(.bb-line .bb-say > b, .bb-what > b) { color: inherit; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.bb-line .bb-say > b, .bb-what > b) { color: inherit; } } .bb-line .bb-live { margin-top: 0.1rem; } .k-cloud { --k: #1D6FB0; } .k-cold { --k: #3A3F55; }
@@ -1434,8 +1443,8 @@
         <div class="panel bb-top">
           <div class="bb-choose"><select id="bb-pick" aria-label="Your bots"></select><select id="bb-new" aria-label="Make a new bot"></select><button type="button" id="bb-manage" class="btn btn-line" aria-expanded="false" aria-controls="bb-tools">Manage</button><button type="button" id="bb-free" class="btn btn-line">Free bots</button></div>
           <div class="bb-now"><p id="bb-state" class="state" role="status">Not running</p><p id="bb-next" class="small muted"></p></div>
-          <div class="tiles tiles-4"><div class="f3"><span>Mode</span><strong id="bb-mode">Off</strong></div><div class="f1"><span>Trades</span><strong data-stat="runs">0</strong></div><div class="f2"><span>Won / lost</span><strong data-stat="wl">0 / 0</strong></div><div class="f4"><span>Profit</span><strong data-stat="profit">$0.00</strong></div></div>
-          <div class="bb-go"><button type="button" id="bb-start" class="btn btn-start">Start bot</button><button type="button" id="bb-pause" class="btn btn-gold" hidden>Pause</button><button type="button" id="bb-stop" class="btn btn-stop" hidden>Stop</button><button type="button" id="bb-reset" class="btn btn-line">Reset</button></div>
+          <div class="tiles tiles-4"><div class="f3"><span>Mode</span><strong id="bb-mode">Off</strong></div></div>
+          <div class="bb-go"><button type="button" id="bb-start" class="btn btn-start">Start bot</button><button type="button" id="bb-pause" class="btn btn-gold" hidden>Pause</button><button type="button" id="bb-stop" class="btn btn-stop" hidden>Stop</button></div>
           <p id="bb-problem" class="neg small" role="alert"></p><p id="bb-saved" class="neg small" role="alert"></p><p id="bb-told" class="small" role="status"></p><p id="bb-lock" class="small muted" hidden>This bot is locked. You can start it. To change it, unlock it in Manage.</p>
         </div>
         <div class="panel" id="bb-tools" hidden>
@@ -1482,7 +1491,16 @@
                 <label class="check" data-if="time"><input type="checkbox" data-b="auto"> Auto time: close with the candle</label></section>
             </div>
           </fieldset>
-          <div class="panel" id="book-builder"></div>
+          <div class="panel" id="book-builder">
+            <ol id="run-steps" aria-label="What the bot is doing"></ol>
+            <div id="run-tabs" role="tablist" aria-label="Your bot at work"><button type="button" role="tab" data-run="summary" aria-controls="run-summary" aria-selected="true">Summary</button><button type="button" role="tab" data-run="deals" aria-controls="run-deals" aria-selected="false">Transactions</button><button type="button" role="tab" data-run="journal" aria-controls="run-journal" aria-selected="false">Journal</button></div>
+            <div class="run-pane" id="run-summary" role="tabpanel" aria-label="Summary"></div>
+            <div class="run-pane" id="run-deals" role="tabpanel" aria-label="Transactions" hidden><div class="run-tools"><button type="button" class="btn btn-line" id="run-csv">Download</button><button type="button" class="btn btn-line" id="run-more" aria-pressed="false">View details</button></div>
+              <div class="run-scroll book"><table><thead><tr><th>Trade</th><th class="r">Entry / exit</th><th class="r">Stake and result</th></tr></thead><tbody id="run-rows"></tbody></table><p class="run-none" id="run-empty">Your closed trades show here.</p></div></div>
+            <div class="run-pane" id="run-journal" role="tabpanel" aria-label="Journal" hidden><div class="run-tools"><button type="button" class="btn btn-line" id="run-save">Download</button><select id="run-kind" aria-label="What to show in the Journal"><option value="all">Show all</option><option value="look">Analysis and signals</option><option value="trades">Trades</option><option value="problem">Problems</option></select></div>
+              <p id="run-now" hidden></p><ol class="run-scroll" id="run-lines" tabindex="0" aria-label="Journal"></ol></div>
+            <div id="run-foot"><dl><div data-tip="All the stakes of your closed trades together."><dt>Total stake</dt><dd data-stat="stake">$0.00</dd></div><div data-tip="All the money that came back from your closed trades, stakes of the winning trades included."><dt>Total payout</dt><dd data-stat="payout">$0.00</dd></div><div data-tip="How many real trades closed. Virtual trades are not counted."><dt>No. of runs</dt><dd data-stat="runs">0</dd></div><div><dt>Lost</dt><dd data-stat="lost">0</dd></div><div><dt>Won</dt><dd data-stat="won">0</dd></div><div data-tip="Total payout minus total stake."><dt>Total profit/loss</dt><dd id="run-profit" data-stat="profit">$0.00</dd></div></dl><button type="button" id="bb-reset" class="btn btn-line">Reset</button></div>
+          </div>
         </div>
       </section>
 
@@ -1853,7 +1871,7 @@
         <p>No strategy or bot on this site guarantees a profit. Only trade with money you can afford to lose.</p>
         <p>Dollar Heist is an independent site built on the Deriv API. It is not owned or run by Deriv. It may earn a commission on trades made here, which can lower your payout.</p>
         <p>Lightweight Charts™. Copyright © 2026 TradingView, Inc.</p></details>
-      <span>Version 85. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
+      <span>Version 86. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
     </div>
   </footer>
 
@@ -1918,13 +1936,17 @@
       const box = $("trade-log");
       box.prepend(line);
       while (box.children.length > 300) box.lastChild.remove();
+      journal.unshift({ at: Date.now(), text: text, kind: journalKind(text, type) });
+      if (journal.length > 2000) journal.length = 2000;
+      showRun();
     }
 
     function money(n) { return (n < 0 ? "-$" : "$") + Math.abs(n).toFixed(2); }
 
     function updateStats() {
-      const show = { runs: totalRuns, wl: wins + " / " + losses, profit: money(sessionProfit) };
+      const show = { runs: totalRuns, wl: wins + " / " + losses, profit: money(sessionProfit), stake: money(totalStake), payout: money(Math.max(0, round2(totalStake + sessionProfit))), won: wins, lost: losses };
       document.querySelectorAll("[data-stat]").forEach((el) => { el.textContent = show[el.dataset.stat]; });
+      $("run-profit").className = sessionProfit > 0 ? "pos" : sessionProfit < 0 ? "neg" : "";
     }
 
     function updateControls() {
@@ -2919,7 +2941,7 @@
     let currentStake = 1;
     let recoveryLeft = 0;
     let compStep = 0, compSum = 0;   // compounding: how many times, and the profit that is in the stake
-    let totalRuns = 0, wins = 0, losses = 0, sessionProfit = 0;
+    let totalRuns = 0, wins = 0, losses = 0, sessionProfit = 0, totalStake = 0;
     let errorsInRow = 0;
     const botTrades = new Map();    // req_id -> trade sent to Deriv and not finished
     let paperTrades = [];
@@ -3141,7 +3163,8 @@
       cloudSpent(market);
       if (settings.bot === "oup") { const list = listFor(market); run.marks = [shareOver(list, side, settings.oup.watch[side], settings.oup.size)]; run.markTime = list.slice(-1)[0].t; }
       if (settings.bot === "mtf" && type !== "rf") { const share = mtfShare(listFor(market), type); run.marks = [share(side, mw(30)), share(side, mw(50))]; run.markTime = listFor(market).slice(-1)[0].t; }
-      log(why + ": " + contractName(type, side, settings) + " on " + MARKETS[market] + ".");
+      log(why + ": " + contractName(type, side, settings) + " on " + MARKETS[market] + "." + (isOwn() && signal && signal.rule !== undefined ? signalWhy(settings.own.rules[signal.rule], market) : ""));
+      lookSaid = false;
       if (later) goOn(); else placeBotTrade();
       showBot();
     }
@@ -4199,6 +4222,8 @@
         t.unsure = false;
         softErrors = 0;
         seenContracts.add(String(t.contractId));
+        if (t.book) t.book.id = t.contractId;
+        log("Bought " + t.name + " on " + MARKETS[t.market] + ". Contract ID " + t.contractId + ".");
         noteSpeed("answer", performance.now() - t.sentAt);
         saveWhy(t.contractId, t.why);
         quickNote(t, msg.buy);
@@ -4300,6 +4325,7 @@
       const won = profit >= 0;
       totalRuns++;
       sessionProfit = round2(sessionProfit + profit);
+      totalStake = round2(totalStake + t.stake);
       (outcomes[t.market] = outcomes[t.market] || []).push(won);
       if (settings && settings.speed === "slow") restTill = Date.now() + settings.rest * 1000;
       if (won) wins++; else losses++;
@@ -4486,7 +4512,7 @@
 
     function resetNumbers() {
       totalRuns = wins = losses = 0;
-      sessionProfit = 0;
+      sessionProfit = totalStake = 0;
       quickClear();
       currentStake = settings ? settings.stake : 1;
       realDone = lostInRow = 0;
@@ -4549,6 +4575,7 @@
       settings = null;
       resetNumbers();
       $("trade-log").innerHTML = "";
+      journal = [];
       tradeBook = tradeBook.filter((b) => b.state === "open");
       showBook();
       $("bot-problem").textContent = "";
@@ -5659,16 +5686,135 @@
       ["ct-hedge", "g-hedge"].forEach((id) => $(id).addEventListener("change", onHedgeChange));
     }
 
+    // ===================== RUN PANEL OF THE BUILDER: Summary, Transactions, Journal =====================
+    let journal = [];                // newest first: {at, text, kind}
+    let runTab = "summary", journalShow = "all", runDetail = false, lookSaid = false, lookAt = 0, lookBest = null;
+    const JOURNAL_KINDS = { look: "Analysis", signal: "Signal", buy: "Buying", bought: "Bought", won: "Won", lost: "Lost", virtual: "Virtual", problem: "Problem", info: "Bot" };
+    function journalKind(text, type) {
+      if (/^WON /.test(text)) return "won";
+      if (/^LOST /.test(text)) return "lost";
+      if (/^Virtual (win|loss|[A-Z])/.test(text)) return "virtual";
+      if (/^(Buying|Hedging .* in all|Recovery: )/.test(text)) return "buy";
+      if (/^Bought /.test(text)) return "bought";
+      if (/^(Analysing|Closest|Cloud check|No signal|The rules changed|The percentage fell|Waiting for)/.test(text) || / says do not trade/.test(text)) return "look";
+      if (/^(Signal|Rule \d)/.test(text)) return "signal";
+      return type === "loss" ? "problem" : "info";
+    }
+    const bare = (text) => text.replace(/^(WON|LOST|Buying|Bought) /, "").replace(/^Virtual /, "").replace(/^Analysing /, "Looking at ");      // the label says it already
+    const JOURNAL_SETS = { all: null, look: ["look", "signal"], trades: ["buy", "bought", "won", "lost", "virtual"], problem: ["problem"] };
+    const stamp = (at) => { const d = new Date(at), p = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " | " + p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds()); };
+    const spanText = (s) => (s = Math.max(0, Math.round(s)), s >= 3600 ? Math.floor(s / 3600) + " h " + Math.floor(s % 3600 / 60) + " min" : s >= 60 ? Math.floor(s / 60) + " min " + s % 60 + " s" : s + " s");
+    const looking = () => isOwn() && botRunning && !botPaused && botMode === "auto" && !run && !botTrades.size && !paperTrades.length;
+
+    // The market and the rule with the most true blocks now.
+    function lookClosest() {
+      const own = settings.own, mine = debt > 0 && settings.recBlocks && !runsFirst() ? own.rec : own.rules, rules = mine.map((x, i) => ({ x: x, no: x.no || i + 1 })).filter((y) => y.x.buy.c !== "none"), codes = settings.markets.filter((c) => listFor(c).length > 30);
+      let best = null, tests = 0;
+      for (const code of codes) for (const y of rules) {
+        const real = y.x.when.filter((w) => !bbGuard(w));
+        if (!real.length || (tests += real.length) > 700) continue;
+        const list = listFor(code), got = real.map((w) => { try { return bbTest(w, code, list); } catch (e) { return { ok: false, now: "" }; } }), yes = got.filter((g) => g.ok).length, no = got.findIndex((g) => !g.ok);
+        if (!best || yes / real.length > best.yes / best.of) best = { code: code, no: y.no, rec: mine === own.rec, buy: y.x.buy, yes: yes, of: real.length, miss: no < 0 ? "" : BLOCKS[real[no].k].name + (got[no].now ? " (now " + got[no].now + ")" : "") };
+      }
+      return best;
+    }
+    const lookText = (b) => !b.yes ? "no block is true yet." : shortName(b.code) + ", " + (b.rec ? "recovery rule " : "rule ") + b.no + " (" + buyWord(b.buy) + "): " + b.yes + " of " + b.of + (b.of === 1 ? " block" : " blocks") + " true." + (b.miss ? " Still waiting for " + b.miss + "." : "");
+    const buyWord = (buy) => { const c = bbContract(buy); return buy.c === "both" ? "hedge" : contractWord(c); };
+    const contractWord = (c) => ({ DIGITEVEN: "Even", DIGITODD: "Odd", DIGITOVER: "Over ", DIGITUNDER: "Under ", DIGITMATCH: "Match ", DIGITDIFF: "Differs ", CALL: "Rise", PUT: "Fall" }[c.contract_type] || c.contract_type) + (c.barrier !== undefined && /^DIGIT[OUMD][VNAI]/.test(c.contract_type) ? c.barrier : "");
+
+    // Once a second: writes that the bot is analysing, and every 30 seconds what is closest to a signal.
+    function lookTick() {
+      if (!looking()) { lookBest = null; if (!botRunning || run) lookSaid = false; return; }
+      const now = Date.now(), n = settings.markets.length;
+      if (!lookSaid) { lookSaid = true; lookAt = now; log("Analysing " + n + (n === 1 ? " market" : " markets") + (debt > 0 && settings.recBlocks && !runsFirst() ? " for a recovery signal, to win back " + money(debt) + "." : " for a signal.")); }
+      const seen = page === "builder" && !document.hidden;
+      if (!seen && now - lookAt < 30000) return;
+      lookBest = lookClosest();
+      if (now - lookAt >= 30000 && lookBest) { lookAt = now; log("Closest now: " + lookText(lookBest)); }
+    }
+    // Why a rule gave its signal: its blocks and what they read.
+    function signalWhy(rule, code) {
+      const list = listFor(code), yes = [];
+      rule.when.forEach((w) => { if (bbGuard(w)) return; let g; try { g = bbTest(w, code, list); } catch (e) { return; } if (g.ok) yes.push(BLOCKS[w.k].name + (g.now ? " " + g.now : "")); });
+      return yes.length ? " Because: " + yes.join("; ") + "." : "";
+    }
+
+    function rowTimes(r) {
+      const past = Math.max(0, (Date.now() - r.at) / 1000), l = rowLeft(r);
+      if (!l) return { past: past, left: "Open", part: 0 };
+      if (l.ticks !== undefined) { const of = r.len, done = Math.max(0, Math.min(of, of - l.ticks)); return { past: past, left: l.ticks > 0 ? l.ticks + (l.ticks === 1 ? " tick left" : " ticks left") : "Closing", part: of ? done / of : 0, step: "Tick " + done + " of " + of }; }
+      return { past: past, left: l.secs > 0 ? clockText(l.secs) + " left" : "Closing", part: Math.min(1, past / Math.max(1, past + Math.max(0, l.secs))) };
+    }
+    const plain = (t) => String(t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+    const signed = (n) => (n > 0 ? "+" : n < 0 ? "-" : "") + Math.abs(n).toFixed(2);
+
+    function showRun() {
+      if (drawLater("run", showRun)) return;
+      if (page !== "builder" || !loggedIn) return;
+      const put = (el, html) => { if (el.dataset.was !== html) { el.dataset.was = html; el.innerHTML = html; } }, esc = plain;
+      const open = tradeBook.filter((r) => r.state === "open"), closed = tradeBook.filter((r) => r.state !== "open"), last = closed.find((r) => r.closed && r.state !== "failed" && r.state !== "stopped"), on = isOwn() && botRunning;
+      const step = open.length ? 1 : last && Date.now() - last.closed < 3000 ? 2 : on ? 0 : -1;
+      const words = ["Analysing", open.length > 1 ? open.length + " trades open" : "Trade open", "Trade closed"];
+      put($("run-steps"), words.map((w, i) => '<li class="' + (i === step ? "on" : i < step ? "past" : "") + '"' + (i === step ? ' aria-current="step"' : "") + ">" + w + "</li>").join(""));
+      document.querySelectorAll("#run-tabs button").forEach((b) => { b.setAttribute("aria-selected", b.dataset.run === runTab); b.tabIndex = b.dataset.run === runTab ? 0 : -1; });
+      ["summary", "deals", "journal"].forEach((k) => { $("run-" + k).hidden = k !== runTab; });
+      const where = (r) => esc((MARKETS[r.market] ? shortName(r.market) : r.market || "") + (r.note ? ", " + r.note : ""));
+      if (runTab === "summary") {
+        const card = (r) => { const T = rowTimes(r), list = listFor(r.market), spot = list.length ? priceText(list[list.length - 1].q, r.market) : "", live = r.virtual || r.live === undefined ? "" : '<b class="' + (r.live > 0 ? "pos" : r.live < 0 ? "neg" : "") + '">' + signed(r.live) + "</b>";
+          return '<article class="run-card open"><div class="run-head"><b>' + esc(r.name) + "</b>" + (r.virtual ? "<span>Virtual</span>" : live) + "</div><p>" + where(r) + '</p><div class="run-left"><strong>' + T.left + "</strong><span>" + (T.step ? T.step + ", " : "") + "open for " + spanText(T.past) + '</span></div><div class="run-bar" role="progressbar" aria-label="Time of this trade" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(T.part * 100) + '"><i style="width:' + Math.round(T.part * 100) + '%"></i></div><dl><div><dt>Stake</dt><dd>' + (r.virtual ? "None" : Number(r.stake).toFixed(2)) + "</dd></div><div><dt>Entry</dt><dd>" + (r.entry || "...") + "</dd></div><div><dt>Price now</dt><dd>" + spot + "</dd></div></dl></article>"; };
+        const ended = (r) => '<article class="run-card ' + r.state + '"><div class="run-head"><b>' + esc(r.name) + '</b><b class="' + (r.state === "won" ? "pos" : "neg") + '">' + (r.virtual ? (r.state === "won" ? "Virtual win" : "Virtual loss") : (r.sold ? "Sold " : r.state === "won" ? "Won " : "Lost ") + signed(r.profit || 0)) + "</b></div><p>" + where(r) + '</p><div class="run-left"><strong>Closed</strong><span>it was open for ' + spanText((r.closed - r.at) / 1000) + "</span></div><dl><div><dt>Stake</dt><dd>" + (r.virtual ? "None" : Number(r.stake).toFixed(2)) + "</dd></div><div><dt>Entry</dt><dd>" + r.entry + "</dd></div><div><dt>Exit</dt><dd>" + r.exit + "</dd></div></dl></article>";
+        const look = on && !open.length ? '<div class="run-look"><b>' + esc($("bot-state").textContent) + "</b>" + (lookBest ? "<p>Closest: " + esc(lookText(lookBest)) + "</p>" : "") + "</div>" : "";
+        put($("run-summary"), (open.length ? open.slice(0, 10).map(card).join("") : look + (last ? ended(last) : on ? "" : '<p class="run-none">When you are ready to trade, press <b>Start bot</b>. Your open trade and its time show here.</p>')));
+      } else if (runTab === "deals") {
+        $("run-csv").disabled = !closed.length; $("run-more").disabled = !closed.length;
+        $("run-more").textContent = runDetail ? "Hide details" : "View details"; $("run-more").setAttribute("aria-pressed", runDetail);
+        const price = (q, r) => !q ? "..." : r.digits ? q.slice(0, -1) + "<mark>" + q.slice(-1) + "</mark>" : q;
+        put($("run-rows"), closed.slice(0, 100).map((r) => '<tr class="' + r.state + '"><td><b>' + esc(r.name) + "</b><small>" + where(r) + '</small></td><td class="r"><span class="p-in">' + price(r.entry, r) + '</span><span class="p-out">' + price(r.exit, r) + '</span></td><td class="r">' + (r.virtual ? "Virtual" : Number(r.stake).toFixed(2)) + "<br>" + (r.state === "failed" ? '<span class="muted">Not placed</span>' : r.state === "stopped" ? '<span class="muted">Stopped</span>' : '<b class="' + (r.state === "won" ? "pos" : "neg") + '">' + (r.virtual ? (r.state === "won" ? "Win" : "Loss") : signed(r.profit || 0)) + "</b>") + "</td></tr>" +
+          (runDetail ? '<tr class="run-info"><td colspan="3">Opened ' + stamp(r.at) + (r.closed ? "<br>Closed " + stamp(r.closed) + ", open for " + spanText((r.closed - r.at) / 1000) : "") + (r.id ? "<br>Contract ID " + esc(String(r.id)) : "") + "</td></tr>" : "")).join(""));
+        $("run-empty").hidden = closed.length > 0;
+      } else {
+        const set = JOURNAL_SETS[journalShow], rows = (set ? journal.filter((x) => set.includes(x.kind)) : journal).slice(0, 200);
+        put($("run-now"), on && !open.length ? "<b>Now</b> " + esc(lookBest ? "Analysing. Closest: " + lookText(lookBest) : $("bot-state").textContent + ".") : on ? "<b>Now</b> " + esc(open.length > 1 ? open.length + " trades are open." : open[0].name + " is open, " + rowTimes(open[0]).left.toLowerCase() + ".") : "");
+        $("run-now").hidden = !on;
+        $("run-save").disabled = !journal.length;
+        put($("run-lines"), rows.map((x) => '<li class="j-' + x.kind + '"><p><b>' + JOURNAL_KINDS[x.kind] + "</b> " + esc(bare(x.text)) + "</p><time>" + stamp(x.at) + "</time></li>").join("") || '<li class="run-none">' + (journal.length ? "Nothing of this kind yet." : "What the bot does shows here, line by line.") + "</li>");
+      }
+    }
+
+    function saveText(name, text, type) {
+      const url = URL.createObjectURL(new Blob(["\uFEFF" + text], { type: type })), a = document.createElement("a");
+      a.href = url; a.download = name;
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+    function setUpRun() {
+      const tabs = [...document.querySelectorAll("#run-tabs button")];
+      tabs.forEach((b, i) => {
+        b.onclick = () => { runTab = b.dataset.run; showRun(); };
+        b.onkeydown = (e) => { const to = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? 2 : 0; if (to) { tabs[(i + to) % 3].focus(); tabs[(i + to) % 3].click(); } };
+      });
+      $("run-more").onclick = () => { runDetail = !runDetail; showRun(); };
+      $("run-kind").onchange = () => { journalShow = $("run-kind").value; showRun(); $("run-lines").scrollTop = 0; };
+      $("run-csv").onclick = () => {
+        const cell = (v) => { let t = String(v === null || v === undefined ? "" : v); if (typeof v === "string" && /^[=+\-@]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+        const rows = [["Opened", "Closed", "Trade", "Market", "Rule", "Entry", "Exit", "Stake", "Result", "Profit or loss", "Contract ID"]].concat(tradeBook.filter((r) => r.state !== "open").map((r) => [stamp(r.at), r.closed ? stamp(r.closed) : "", r.name, MARKETS[r.market] || r.market, r.note || "", r.entry, r.exit, r.virtual ? "Virtual" : r.stake, { won: "Won", lost: "Lost", failed: "Not placed", stopped: "Stopped" }[r.state], r.virtual || r.profit === null ? "" : r.profit, r.id ? "ID " + r.id : ""]));
+        saveText("transactions.csv", rows.map((x) => x.map(cell).join(",")).join("\r\n"), "text/csv");
+      };
+      $("run-save").onclick = () => saveText("journal.txt", journal.map((x) => stamp(x.at) + "  " + JOURNAL_KINDS[x.kind] + ": " + bare(x.text)).join("\r\n"), "text/plain");
+      setInterval(() => { lookTick(); showRun(); }, 1000);
+    }
+
     // ===================== TRADES PANEL: stake, entry, exit and result =====================
     let tradeBook = [];
     const priceText = (q, market) => q === null || q === undefined || q === "" || !Number.isFinite(Number(q)) ? "" : Number(q).toFixed(DECIMALS[market] !== undefined ? DECIMALS[market] : scanBook[market] ? scanBook[market].decimals : 2);
 
     function bookAdd(e) {
       const row = Object.assign({ entry: "", exit: "", state: "open", profit: null, digits: false }, e), list = listFor(row.market);
+      row.at = Date.now();
       row.from = list.length ? list[list.length - 1].t : derivNow();
       if (row.len && row.unit !== "t") row.end = derivNow() + row.len * { s: 1, m: 60, h: 3600, d: 86400 }[row.unit];
       tradeBook.unshift(row);
-      for (let i = tradeBook.length - 1; i > 0 && tradeBook.length > 60; i--) if (tradeBook[i].state !== "open") tradeBook.splice(i, 1);      // open trades are never dropped
+      for (let i = tradeBook.length - 1; i > 0 && tradeBook.length > 500; i--) if (tradeBook[i].state !== "open") tradeBook.splice(i, 1);      // open trades are never dropped
       showBook();
       return row;
     }
@@ -5679,6 +5825,7 @@
       const ticks = Array.isArray(c.tick_stream) ? c.tick_stream.map((t) => t.tick_display_value || t.tick) : [], over = Number(c.is_sold) === 1 || ["won", "lost", "sold"].includes(c.status);
       row.entry = priceText(c.entry_spot || ticks[0], row.market) || row.entry;
       if (over) row.exit = priceText(c.exit_spot || ticks[ticks.length - 1], row.market) || row.exit;
+      else if (c.profit !== undefined && c.profit !== null && Number.isFinite(Number(c.profit))) row.live = Number(c.profit);
       if (c.status === "sold") row.sold = true;
       if (c.tick_count && !row.len) { row.len = Number(c.tick_count); row.unit = "t"; }
       else if (!c.tick_count && row.unit !== "t" && Number(c.date_expiry) > 0) row.end = Number(c.date_expiry);
@@ -5689,11 +5836,12 @@
       if (!row || row.state !== "open") return;
       row.state = profit === null ? "failed" : profit >= 0 ? "won" : "lost";
       row.profit = profit;
+      row.closed = row.closed || Date.now();
       showBook();
       setTimeout(() => { if (whyLayer.redraw) whyLayer.redraw(); }, 0);      // its marks leave the chart at once
     }
 
-    const BOOK_SLOTS = { dashboard: "book-dashboard", bots: "book-bots", builder: "book-builder", analysis: "book-analysis" };
+    const BOOK_SLOTS = { dashboard: "book-dashboard", bots: "book-bots", analysis: "book-analysis" };
     function placeBook() {
       const slot = $(BOOK_SLOTS[page] || "");
       if (slot && $("book-box").parentNode !== slot) slot.append($("book-box"));
@@ -5711,12 +5859,14 @@
     function showBook() {
       if (drawLater("book", showBook)) return;
       showScore();
-      if (!loggedIn || !BOOK_SLOTS[page]) return;
+      if (!loggedIn) return;
       // A paper trade that was dropped (bot stopped) has no result.
       tradeBook.forEach((r) => {
         if (!r.virtual || r.state !== "open") return;
         if (paperTrades.some((t) => t.book === r)) r.running = true; else if (r.running) r.state = "stopped";
       });
+      showRun();
+      if (!BOOK_SLOTS[page]) return;
       const done = tradeBook.filter((r) => !r.virtual && (r.state === "won" || r.state === "lost")), sum = round2(done.reduce((a, r) => a + r.profit, 0)), open = tradeBook.filter((r) => r.state === "open").length;
       $("book-sum").textContent = (open ? open + " open. " : "") + (done.length ? done.filter((r) => r.state === "won").length + " won, " + done.filter((r) => r.state === "lost").length + " lost, " + money(sum) : "");
       $("book-empty").hidden = tradeBook.length > 0;
@@ -7363,8 +7513,8 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
       $("bb-name").disabled = fixed;
       $("bb-start").hidden = !b || (own && botRunning);
       $("bb-start").disabled = botRunning || botTrades.size > 0;
-      $("bb-reset").hidden = !b || botRunning;
-      $("bb-reset").disabled = botTrades.size > 0 || !(totalRuns || tradeBook.some((x) => x.state !== "open") || $("bot-problem").textContent || bbSaid);
+      $("bb-reset").hidden = !b;
+      $("bb-reset").disabled = botRunning || botTrades.size > 0 || !(totalRuns || tradeBook.some((x) => x.state !== "open") || $("bot-problem").textContent || bbSaid);
       $("bb-pause").hidden = $("bb-stop").hidden = !(own && botRunning);
       set("bb-pause", $("pause-btn").textContent);
       set("bb-state", busy ? (botRunning ? "Another bot is running" : "Finishing the open trade") : own ? $("bot-state").textContent : b ? "Not running" : "No bot yet");
@@ -7575,6 +7725,7 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
       document.querySelectorAll("#bb-money [data-b]").forEach((el) => { const box = el.closest("label"), k = el.dataset.b; if (box && BB_SET_TIPS[k]) box.dataset.tip = BB_SET_TIPS[k]; });
       [["per", "bb-per-note"], ["hold", "bb-per-note"], ["speed", "bb-pace"], ["hookon", "bb-hooknote"]].forEach(([k, id]) => { document.querySelector('#bb-money [data-b="' + k + '"]').closest("label").dataset.tipfrom = id; });
       setUpTips();
+      setUpRun();
       drawBuilder();
       bbFetchSite();
       setInterval(showBuilder, 500);
