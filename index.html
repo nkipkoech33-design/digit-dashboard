@@ -381,6 +381,8 @@
     /* Expected move */
     #move-more { color: var(--muted); } #chart-box:not(.tools-open) :is(#move-btn, #move-row) { display: none !important; } .phone #chart-box.tools-open .chart-tools > #move-btn { order: 9; flex: 1 1 30%; min-width: 0; padding-inline: 0.2rem; } #move-btn[aria-pressed=true] { background: var(--text); color: var(--panel); } .fx-iv { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; margin: 0.5rem 0 0; font-size: 0.92rem; } .fx-iv input { width: 6rem; min-height: 38px; }
     /* Free bots */
+    .team { margin-top: 1rem; } .team :is(h3, h4) { margin: 0; font-size: 1rem; } .team p { margin: 0.1rem 0 0; font-size: 0.86rem; color: var(--muted); } .team > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.4rem; margin-top: 0.4rem; } .team button { font: inherit; text-align: left; padding: 0.5rem 0.75rem; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--sunk); color: inherit; cursor: pointer; } .team button:hover { border-color: currentColor; } .team :is(strong, small) { display: block; } .team strong { font-size: 0.94rem; } .team small { font-size: 0.82rem; color: var(--muted); line-height: 1.35; }
+    #new-box { margin: auto; border: 0; border-radius: 12px; background: var(--panel); color: var(--text); padding: 1.25rem; width: min(820px, 94vw); max-height: 88vh; } #new-box::backdrop { background: #0009; } #new-box h2 { margin: 0; } #new-box > p { margin: 0.4rem 0 0; }
     #free-box { margin: auto; border: 0; border-radius: 12px; background: var(--panel); color: var(--text); padding: 1.25rem; width: min(620px, 94vw); max-height: 88vh; } #free-box::backdrop { background: #0009; } .free-head, .free-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; } .free-foot { margin-top: 1rem; justify-content: flex-start; } #free-owner[hidden] { display: none; } .free-foot .btn { text-decoration: none; } #free-box h2 { margin: 0; } #free-box p { margin: 0.4rem 0; } #free-box p:empty { display: none; } #free-say { font-weight: 600; } #free-list { list-style: none; margin: 0.6rem 0 0; padding: 0; } #free-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-top: 1px solid var(--line); } #free-list li div { min-width: 0; overflow-wrap: anywhere; } #free-list p { margin: 0.15rem 0; } #free-list .btn { flex: none; min-height: 40px; } .desk-go #dash-free { grid-column: 1 / -1; }
     /* Two BOS setup */
     .setup-row { display: none; } .setup-row.on { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.9rem; margin-bottom: 0.35rem; flex: none; font-size: 0.875rem; } .setup-row p { margin: 0; } #setup-past { color: var(--muted); } .setup-row label { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; } .setup-row input { width: 18px; height: 18px; min-height: 0; margin: 0; } .setup-row select { width: auto; min-height: 34px; padding-block: 0.1rem; } .setup-row select[hidden] { display: none; }
@@ -677,7 +679,7 @@
     body[data-page="builder"], body[data-page="blocks"] { --ink: var(--ink-blue, #1F62D0); }
     :is(.k-sma3, .k-point, .k-keep, .k-chart) .bb-live { white-space: normal; min-height: 2.6em; } body[data-page="blocks"] #best-toast { top: auto; bottom: 64px; } body[data-page="blocks"] #market-slot { display: none !important; } #flow-box { height: calc(100dvh - 190px); min-height: 480px; } #flow-box iframe { width: 100%; height: 100%; border: 1px solid var(--line); border-radius: 8px; display: block; } .lap .page[data-page="blocks"]:not([hidden]) { display: flex; flex-direction: column; } .lap #flow-box { flex: 1; height: auto; min-height: 0; } .phone nav [data-go="blocks"] { display: none; }
     .bb-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin-bottom: 0.7rem; } .bb-top > p:empty { display: none; } .bb-top > p { flex: 1 1 100%; margin: 0; }
-    .bb-choose { display: flex; flex-wrap: wrap; gap: 0.4rem; } .bb-choose select { width: auto; min-width: 0; max-width: 230px; font-weight: 700; } .bb-choose :is(select, .btn), .bb-go .btn { min-height: 42px; padding-block: 0.2rem; } .bb-choose .btn { padding-inline: 0.8rem; font-size: 0.92rem; } .bb-choose #bb-new { width: 8.2rem; }
+    .bb-choose { display: flex; flex-wrap: wrap; gap: 0.4rem; } .bb-choose select { width: auto; min-width: 0; max-width: 230px; font-weight: 700; } .bb-choose :is(select, .btn), .bb-go .btn { min-height: 42px; padding-block: 0.2rem; } .bb-choose .btn { padding-inline: 0.8rem; font-size: 0.92rem; } 
     .bb-now { flex: 1 1 150px; min-width: 0; } .bb-now p { margin: 0; } .bb-now .state { font-size: 1.02rem; line-height: 1.25; }
     .bb-top .tiles { display: flex; margin: 0; border-radius: 8px; } .bb-top .tiles div { padding: 0.3rem 0.75rem; } .bb-top .tiles span { font-size: 0.75rem; } .bb-top .tiles strong { font-size: 1.05rem; }
     .bb-go { display: flex; gap: 0.5rem; } .bb-go .btn { min-width: 6.6rem; }
@@ -781,7 +783,7 @@
     @media (min-width: 761px) { #bb-fields { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
     .lap .page[data-page="builder"]:not([hidden]) { display: flex; flex-direction: column; gap: 0.6rem; } .lap .bb-top { flex: none; margin: 0; padding-block: 0.5rem !important; } .lap .bb-choose :is(select, .btn), .lap .bb-go .btn { min-height: 38px; }
     .lap #bb-body:not([hidden]) { flex: 1; min-height: 0; grid-template: minmax(0, 1fr) / minmax(0, 2.5fr) minmax(290px, 1fr); } .lap #bb-fields { min-height: 0; height: 100%; grid-template: minmax(0, 1fr) / minmax(0, 1.55fr) minmax(310px, 1fr); align-items: stretch; } .lap #bb-rules, .lap #bb-money { overflow-y: auto; } .lap #book-builder :is(th, td) { padding-inline: 0.25rem; font-size: 0.86rem; }
-    .phone .bb-choose { flex: 1 1 100%; } .phone .bb-choose select { max-width: none; } .phone #bb-pick { flex: 1 1 100%; } .phone .bb-choose #bb-new { flex: 1 1 0; width: 0; } .phone .bb-choose :is(select, .btn) { min-height: 44px; } .phone .bb-top { padding: 0.6rem 0.75rem !important; } .phone .bb-top .tiles { flex: 1 1 100%; } .phone .bb-top .tiles div { flex: 1; padding: 0.25rem 0.5rem; } .phone .bb-now { flex: 1 1 100%; }
+    .phone .bb-choose { flex: 1 1 100%; } .phone .bb-choose select { max-width: none; } .phone #bb-pick { flex: 1 1 100%; } .phone .bb-choose #bb-new { flex: 1 1 0; } .phone .bb-choose :is(select, .btn) { min-height: 44px; } .phone .bb-top { padding: 0.6rem 0.75rem !important; } .phone .bb-top .tiles { flex: 1 1 100%; } .phone .bb-top .tiles div { flex: 1; padding: 0.25rem 0.5rem; } .phone .bb-now { flex: 1 1 100%; }
     .phone .bb-go { position: fixed; z-index: 8; left: 0; right: 0; bottom: 0; background: var(--panel); border-top: 1px solid var(--line); padding: 0.45rem 0.75rem calc(0.45rem + env(safe-area-inset-bottom)); } .phone .bb-go .btn { flex: 1; min-height: 46px; } .phone .bb-go:not(:has(.btn:not([hidden]))) { display: none; } .phone[data-page="builder"] { padding-bottom: 68px; }
     .phone :is(#bb-list, #bb-rec) :is(select, input), .phone .bb-card :is(input[type="number"], select) { min-height: 44px !important; } .phone .bb-x { width: 44px; height: 38px; } .phone .bb-tools button { min-height: 38px; }
     #chart-box #tools-btn { display: inline-flex; align-items: center; gap: 0.4rem; } #tools-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
@@ -1450,7 +1452,7 @@
       <section class="page" data-page="builder" id="bb-page" hidden>
         <h1>Bot Builder</h1>
         <div class="panel bb-top">
-          <div class="bb-choose"><select id="bb-pick" aria-label="Your bots"></select><select id="bb-new" aria-label="Make a new bot"></select><button type="button" id="bb-manage" class="btn btn-line" aria-expanded="false" aria-controls="bb-tools">Manage</button><button type="button" id="bb-free" class="btn btn-line">Free bots</button></div>
+          <div class="bb-choose"><select id="bb-pick" aria-label="Your bots"></select><button type="button" id="bb-new" class="btn btn-line" aria-haspopup="dialog">+ New bot</button><button type="button" id="bb-manage" class="btn btn-line" aria-expanded="false" aria-controls="bb-tools">Manage</button><button type="button" id="bb-free" class="btn btn-line">Free bots</button></div>
           <div class="bb-now"><p id="bb-state" class="state" role="status">Not running</p><p id="bb-next" class="small muted"></p></div>
           <div class="tiles tiles-4"><div class="f3"><span>Mode</span><strong id="bb-mode">Off</strong></div></div>
           <div class="bb-go"><button type="button" id="bb-start" class="btn btn-start">Start bot</button><button type="button" id="bb-pause" class="btn btn-gold" hidden>Pause</button><button type="button" id="bb-stop" class="btn btn-stop" hidden>Stop</button></div>
@@ -1894,6 +1896,7 @@
     <a class="btn btn-line" id="community-channel" target="_blank" rel="noopener noreferrer" hidden>Follow the updates channel</a>
     <p class="community-safe"><b>Stay safe.</b> Never share your password, codes or tokens. Admins never message you first or ask for money. Nobody can promise you a profit.</p>
     <form method="dialog"><button class="btn btn-line">Close</button></form></dialog>
+  <dialog id="new-box" aria-labelledby="new-title"><div class="free-head"><h2 id="new-title">New bot</h2><form method="dialog"><button class="btn btn-line">Close</button></form></div><p class="small">Pick one to start. Bots in one team help each other. To join two, put their blocks in one rule with AND.</p><div id="new-list"></div></dialog>
   <dialog id="free-box" aria-labelledby="free-title"><div class="free-head"><h2 id="free-title">Free bots</h2><form method="dialog"><button class="btn btn-line">Close</button></form></div><p class="small">Open one, look at its rules, then try it on Demo first. No bot can promise a profit.</p><p id="free-say" role="status"></p><p id="free-bad" class="small neg"></p><ul id="free-list"></ul><div class="free-foot"><button type="button" class="btn btn-line" id="free-again">Look for new bots</button><a id="free-owner" class="btn btn-line" href="https://github.com/nkipkoech33-design/digit-dashboard/upload/main/free-bots" target="_blank" rel="noopener noreferrer" hidden>Add a bot</a></div></dialog>
   <dialog id="wheel-box" aria-label="Last digit wheel"><div class="dial" data-dial></div><form method="dialog"><button class="btn btn-line">Close</button></form></dialog>
   <dialog id="fx-help" aria-labelledby="fx-help-title"><h2 id="fx-help-title"></h2><div id="fx-help-body"></div><form method="dialog"><button class="btn btn-line">Close</button></form></dialog>
@@ -1903,7 +1906,7 @@
         <p>No strategy or bot on this site guarantees a profit. Only trade with money you can afford to lose.</p>
         <p>Dollar Heist is an independent site built on the Deriv API. It is not owned or run by Deriv. It may earn a commission on trades made here, which can lower your payout.</p>
         <p>Lightweight Charts™. Copyright © 2026 TradingView, Inc.</p></details>
-      <span>Version 94. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
+      <span>Version 95. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
     </div>
   </footer>
 
@@ -6311,7 +6314,7 @@
     const BB_SET_TIPS = {
       hold: "On: one signal makes all the runs, win or lose. Off: the bot looks again after each trade.", tpnow: "On: the bot stops as soon as it reaches your take profit.", per: "How many trades the bot makes on one signal.", after: "What the bot does when all the runs are made.",
       stake: "The money for each trade.", tp: "The bot stops when it has won this much.", sl: "The bot stops before it can lose more than this.", stop: "The bot stops after this many trades. 0 is off. Virtual trades are not counted.", row: "The bot stops after this many real losses in a row. 0 is off.", restn: "The bot rests after this many real losses in a row. 0 is off.", restm: "How long it rests.", hours: "The bot trades only between the two times.",
-      comp: "After a win, the next stake is your stake plus the profit. After a loss it starts again from your stake.", compn: "How many wins in a row make one round.", compr: "How many rounds the bot makes.", comps: "How much of the profit is put aside after each round.",
+      comp: "After a win, the next stake is your stake plus the profit. After a loss it starts again from your stake.", compn: "How many wins in a row make one round.", compr: "How many rounds the bot makes.", comps: "After each round, this part of all you have (stake and profit) is put aside. The rest is the next stake.",
       method: "What the bot does after a loss. None keeps the same stake.", recstake: "The stake of the recovery trade.", pct: "The part of the loss that each recovery trade tries to win back.", rmult: "The lost stake, times this number.", recend: "When the normal rules start again.", mult: "The stake after a loss, times this number. It grows fast.", split: "Wins the loss back in one win, or in smaller parts.", over: "The Over digit used to recover.", under: "The Under digit used to recover.", rwhen: "Recover at once, or wait for a signal.", rside: "Which side the recovery buys.",
       hook: "Virtual trades cost nothing. The bot watches them until it is time for real trades.", hookon: "When the bot goes from real to virtual trades.", hrow: "After this many real losses in a row, trades become virtual.", hwin: "After this many virtual wins in a row, trades are real again.", start: "The first trades are virtual or real.", vloss: "After this many virtual losses in a row, trades become real.", vreal: "How many real trades before it goes back to virtual.",
       speed: "Slow rests between trades. Fast and Super fast open the next trade sooner.", rest: "Seconds between two trades.", open: "How many trades can be open together.", alt: "A market that jumps too much is left alone for 2 minutes.", auto: "The trade ends when the candle ends."
@@ -6458,6 +6461,9 @@
     const DOM_SIDES = [["even", null], ["odd", null], ["over", 4], ["under", 5], ["rise", null], ["fall", null]];
     const behindBot = (name, sides) => () => bbBlank(name, sides.map(([c, d]) => bbRule([bbBlock("behind", d === null ? { side: c } : { side: c, d: d })], d === null ? { c: c } : { c: c, d: d })), { per: 1 });
     const EXAMPLES = {
+      pair1: ["Pair 1: strong side, after a rest", () => bbBlank("Pair 1: strong side, after a rest", [["even", "odd"], ["odd", "even"]].map(([c, other]) => bbRule([bbBlock("share", { side: c, op: "min", v: 52, n: 100 }), bbBlock("share", { side: c, op: "min", v: 52, n: 500 }), bbBlock("turn", { side: other, n: 2 })], { c: c })), { per: 1, method: "none" })],
+      pair2: ["Pair 2: strong Over/Under, after digit 4 or 5", () => bbBlank("Pair 2: Over/Under after 4 or 5", [["over", 4, 5], ["under", 5, 4]].map(([c, buy, next]) => bbRule([bbBlock("share", { side: c, d: buy, op: "min", v: 52, n: 100 }), bbBlock("point", { c: "2", r1: "any", s1: "list", list: ["4", "5"], r2: "any", s2: c, d2: next, w: 1 })], { c: c, d: buy })), { per: 1, method: "none" })],
+      pair3: ["Pair 3: line touch with RSI and Bollinger", () => Object.assign(bbBlank("Pair 3: line, RSI and Bollinger", []), { rules: [["support", "below", 35, "low", "rise"], ["resistance", "above", 65, "high", "fall"]].map(([line, op, v, is, c]) => bbRule([bbBlock("touch", { line: line, w: 5 }), bbBlock("rsi", { op: op, v: v }), bbBlock("bb", { is: is })], { c: c, len: 1, unit: "m" })), per: 1, method: "none" })],
       blank: ["Empty bot", () => bbBlank("My bot", [bbRule([bbBlock("share")])])],
       backeo: ["Behind side comes back: Even/Odd", behindBot("Behind: Even/Odd", [["even", null], ["odd", null]])],
       backrf: ["Behind side comes back: Rise/Fall", behindBot("Behind: Rise/Fall", [["rise", null], ["fall", null]])],
@@ -7950,13 +7956,29 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
       addEventListener("keydown", hide, true);
     }
 
+    // ===================== TEAMS =====================
+    // The ready bots, arranged by what they do. "With" names the ones that help them. Teams that want opposite sides say so.
+    const BOT_TEAMS = [
+      ["Best pairs", "Two ideas in one rule. Both must be true. No martingale.", "", [["pair1", "Cloud check (already in it)"], ["pair2", "Cloud check (already in it)"], ["pair3", "Chart patterns"]]],
+      ["Start here", "", "", [["blank", "any block you like"], ["wide", "Heat map, Records"], ["three", "Rest after losses"]]],
+      ["Follow the strong side", "The side that comes more.", "The weak side comes back", [["share", "Pullback, Heat map"], ["pull", "Even/Odd percentage"], ["pointer", "Even/Odd percentage"], ["entry", "Digit ranking"], ["over", "Over/Under combination"], ["combo", "Over/Under"], ["heat", "Records"], ["recs", "Heat map"], ["agree", "Pullback"], ["rec", "Even/Odd percentage"]]],
+      ["The weak side comes back", "The side that came less.", "Follow the strong side", [["backeo", "Virtual hedge, losing side"], ["backou", "Virtual hedge, losing side"], ["backrf", "Virtual hedge, losing side"], ["backall", "Virtual hedge, losing side"]]],
+      ["Rise/Fall, with the trend", "The price keeps going.", "Rise/Fall, at a turn", [["sma", "Momentum score"], ["power", "SMA with MACD, Candle without a wick"], ["nowick", "Momentum score"]]],
+      ["Rise/Fall, at a turn", "The price turns back.", "Rise/Fall, with the trend", [["touch", "RSI and Bollinger Bands"], ["candle", "Bounce from a line"], ["charts", "Bounce from a line"], ["fresh", "RSI and Bollinger Bands"]]],
+      ["Digits", "Which digits are strong.", "", [["rank", "Gaining digits"], ["avoid", "Digit ranking"]]],
+      ["Both sides together", "Hedges. Two trades at once.", "", [["calm", "Hedge on a line touch"], ["hedge", "Hedges for calm and lively markets"], ["differ", "Digit ranking"]]]
+    ];
+    const teamsHtml = (tag) => BOT_TEAMS.map(([name, what, not, bots]) => '<section class="team"><' + tag + ">" + name + "</" + tag + ">" + (what || not ? "<p>" + what + (not ? " <b>Do not mix with:</b> " + not + "." : "") + "</p>" : "") + "<div>" + bots.map(([k, help]) => '<button type="button" data-ex="' + k + '"><strong>' + EXAMPLES[k][0] + "</strong><small>Works well with: " + help + "</small></button>").join("") + "</div></section>").join("");
+
     function setUpBuilder() {
       bbLoad();
-      $("bb-new").innerHTML = '<option value="">+ New bot</option>' + Object.keys(EXAMPLES).map((k) => '<option value="' + k + '">' + EXAMPLES[k][0] + "</option>").join("");
-      $("bb-examples").innerHTML = Object.keys(EXAMPLES).map((k) => '<button type="button" data-ex="' + k + '">' + EXAMPLES[k][0] + "</button>").join("");
+      $("new-list").innerHTML = teamsHtml("h3");
+      $("bb-examples").innerHTML = teamsHtml("h3");
       const make = (k) => { if (Object.prototype.hasOwnProperty.call(EXAMPLES, k)) { bbAdd(EXAMPLES[k][1]()); pickPhoneTab("Rules"); } };
-      $("bb-new").onchange = () => { const k = $("bb-new").value; $("bb-new").value = ""; make(k); };
-      $("bb-examples").onclick = (e) => make(e.target.dataset.ex);
+      const chosen = (e) => { const el = e.target.closest("[data-ex]"); return el ? el.dataset.ex : ""; };
+      $("bb-new").onclick = () => { $("new-box").showModal(); $("new-box").scrollTop = 0; };
+      $("new-box").onclick = (e) => { const k = chosen(e); if (k) { $("new-box").close(); make(k); } else if (e.target === $("new-box")) $("new-box").close(); };
+      $("bb-examples").onclick = (e) => make(chosen(e));
       $("bb-pick").onchange = () => { if (bbLocked()) return; bbId = $("bb-pick").value; $("bot-problem").textContent = ""; bbChanged(true); };
       const press = (id, go) => { $(id).onclick = go; };
       press("bb-manage", () => { const open = $("bb-tools").hidden; $("bb-tools").hidden = !open; $("bb-manage").setAttribute("aria-expanded", open); if (open) { drawManage(); if (document.body.classList.contains("phone")) $("bb-tools").scrollIntoView({ block: "nearest" }); } });
