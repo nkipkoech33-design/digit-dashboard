@@ -1805,7 +1805,7 @@
             <p>On random digits the last ticks do not change the next one. Compare the same bot with it on and off on Demo.</p></details>
           <details class="panel"><summary>Virtual hedge</summary>
             <p>A block of the Builder. The bot buys both sides with no money, again and again, and counts which side wins. When one side has enough virtual wins, the bot trades that side for real.</p>
-            <p>After a real win it stays real on the same side. After a real loss it goes back to the virtual hedge and starts counting again. Your recovery method sets the stake of the next real trade.</p>
+            <p>You can also choose to trade the <b>losing side</b>: when Over has 2 virtual wins in a row, it trades Under. After a real win it stays real on the same side. After a real loss it goes back to the virtual hedge and starts counting again. Your recovery method sets the stake of the next real trade.</p>
             <p>Over and Under are always tested with <b>Over 4 and Under 5</b>, because one of them always wins. The digits of the real trades are the ones that you set in THEN buy. For Rise and Fall, a test where the price does not move does not count.</p>
             <p>It does not make a win more likely: on synthetic markets the next tick is random. It gives fewer real trades.</p></details>
           <details class="panel"><summary>Blacklisted digits</summary>
@@ -1887,7 +1887,7 @@
         <p>No strategy or bot on this site guarantees a profit. Only trade with money you can afford to lose.</p>
         <p>Dollar Heist is an independent site built on the Deriv API. It is not owned or run by Deriv. It may earn a commission on trades made here, which can lower your payout.</p>
         <p>Lightweight Charts™. Copyright © 2026 TradingView, Inc.</p></details>
-      <span>Version 89. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
+      <span>Version 90. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span>
     </div>
   </footer>
 
@@ -4719,8 +4719,8 @@
         : checking && unsureTrades().length ? "Checking a trade with Deriv"
         : botPaused ? "Paused"
         : bbGate() && !botTrades.size ? bbGate()
-        : vhHold() && !botTrades.size ? "Virtual hedge: which side is winning?" + (debt ? " Then it recovers " + money(debt) : "")
-        : vhBot() && !run && !debt && !botTrades.size ? "Virtual hedge: which side is winning?"
+        : vhHold() && !botTrades.size ? "Virtual hedge: which side is " + vhAsk() + "?" + (debt ? " Then it recovers " + money(debt) : "")
+        : vhBot() && !run && !debt && !botTrades.size ? "Virtual hedge: which side is " + vhAsk() + "?"
         : debt && moveDebt ? "Waiting for the next market with a signal, to recover " + money(debt)
         : debt && !runsFirst() && cloudWaits && !botTrades.size ? "Waiting until it is safe, to recover " + money(debt)
         : debt && !runsFirst() ? (handRecovery() ? "Tap Over or Under to recover " : settings.recWhen === "signal" && !recRun ? (settings.recBlocks ? "Waiting for a recovery rule, to win back " : "Waiting for an Over/Under signal to recover ") : "Recovering ") + money(debt)
@@ -6187,14 +6187,14 @@
       roc: { name: "Rate of change", say: ["Over", bbNum("n", "Period", 1, 200, 12), "steps the change is", bbPick("op", "Above or below", [["above", ">"], ["below", "<"]], "above"), bbNum("v", "Percent", -50, 50, 0, "any"), "% on", bbPick("g", "Candles", BB_FRAMES, "60")] },
       ao: { name: "Awesome Oscillator", say: ["Awesome Oscillator", bbPick("is", "State", [["above", "is above zero"], ["below", "is below zero"], ["up", "crosses up"], ["down", "crosses down"]], "above"), "on", bbPick("g", "Candles", BB_FRAMES, "60")] },
       cloud: { name: "Cloud check", say: ["your side leads in", bbNum("n", "Ticks", 2, 500, 20), "ticks, at least", bbNum("p", "Percent", 50, 95, 50), "%", Object.assign(bbNum("b", "Small window for Behind", 1, 50, 3), { pre: "After Behind: leads in", post: "ticks" }), Object.assign(bbNum("w", "Ticks to wait for the surge", 1, 50, 5), { pre: "wait up to", post: "ticks" })] },
-      vh: { name: "Virtual hedge", say: ["buys both sides virtually. The side to trade is the one with", bbNum("c", "Virtual wins", 1, 20, 2), bbPick("how", "How to count the wins", [["row", "virtual wins in a row"], ["most", "or more virtual wins of the last"]], "row"), Object.assign(bbNum("m", "Tests", 1, 50, 5), { post: "tests", hid: (w) => w.how === "row" })] },
+      vh: { name: "Virtual hedge", say: ["buys both sides virtually. When one side has", bbNum("c", "Virtual wins", 1, 20, 2), bbPick("how", "How to count the wins", [["row", "virtual wins in a row"], ["most", "or more virtual wins of the last"]], "row"), Object.assign(bbNum("m", "Tests", 1, 50, 5), { post: "tests", hid: (w) => w.how === "row" }), "then trade the", bbPick("go", "Which side to trade", [["win", "winning side"], ["lose", "losing side"]], "win")] },
       cold: { name: "Blacklisted digits", say: ["came", bbNum("v", "Percent or less", 0, 10, 4, "any"), "% or less in", bbNum("n", "Ticks", 10, 1000, 50), "ticks. At least", bbNum("c", "Number of blacklisted digits", 1, 5, 1), "and all", bbPick("is", "Where they are", [["out", "outside"], ["in", "inside"]], "out"), BB_SIDE] },
       score: { name: "Momentum score", say: ["\u2265", bbNum("n", "Number of indicators", 1, 6, 5), "of 6 momentum indicators point", bbPick("is", "Direction", [["up", "up"], ["down", "down"]], "up"), "on", bbPick("g", "Candles", BB_FRAMES, "60")] }
     };
     // What each block does, in one or two sentences. Shown after 2 seconds on a block.
     const BB_TIPS = {
       cloud: "Safety check before buying. Your side must have come more often than the enemy side in the last ticks, or there is no trade. 50% means just more than the enemy. It is checked again before every run.",
-      vh: "Buys both sides with no money and watches which one wins. Then it trades the winning side for real until a loss, and tests again. Over and Under are tested with Over 4 and Under 5. Your own digits are used for the real trades.",
+      vh: "Buys both sides with no money and watches which one wins. Then it trades the winning side, or the losing side if you choose that, for real until a loss, and tests again. Over and Under are tested with Over 4 and Under 5. Your own digits are used for the real trades.",
       cold: "Finds the digits that the market is ignoring. They came least in the last ticks. The block is true when they are all on the enemy side of your trade. Normal is 10% for each digit.",
       share: "Counts how often your side came in the last ticks. True when it is above, or below, your percentage.",
       row: "True when the last ticks were all on the side you pick.",
@@ -6930,6 +6930,7 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
     const vhRun = (r) => isOwn() && r ? vhOf(settings.own.rules[r.rule]) : null;
     const vhBot = () => isOwn() && botRunning && settings.own.rules.some(vhOf);
     const vhTesting = () => vhBot() && !VH.on && !botTrades.size && (!run || VH.rule !== null);
+    const vhWord = (x) => x.go === "lose" ? "losing" : "winning", vhAsk = () => { const l = settings.own.rules.map(vhOf).filter(Boolean), a = vhWord(l[0]); return l.every((w) => vhWord(w) === a) ? a : "winning or losing"; };
     const vhName = (side) => BB_SIDES.find((x) => x[0] === side)[1];
     // The tests begin with the next price of every market.
     function vhReset() {
@@ -6982,22 +6983,22 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
     }
     function vhTest(w, code, list) {
       if (!w.side || !wideFamily(w.side)) return { ok: false, now: "buy Over or Under, Even or Odd, or Rise or Fall in this rule" };
-      if (VH.on && vhBot()) { const mine = VH.on.code === code && VH.on.side === w.side; return { ok: mine, now: mine ? "is winning, real until a loss" : "another side is traded now" }; }
+      if (VH.on && vhBot()) { const mine = VH.on.code === code && VH.on.side === w.side; return { ok: mine, now: mine ? "is traded for real until a loss" : "another side is traded now" }; }
       if (!list.length) return bbWait();
-      const N = vhCount(w, vhTests(w, code, list)), at = VH_PAIRS[wideFamily(w.side)].indexOf(w.side), a = N[at], b = N[1 - at];
-      return { ok: a >= w.c && a > b, now: a + (a === 1 ? " virtual win" : " virtual wins") + (w.how === "row" ? a === 1 ? "" : " in a row" : ", the other side " + b) };
+      const N = vhCount(w, vhTests(w, code, list)), lose = w.go === "lose", at = VH_PAIRS[wideFamily(w.side)].indexOf(w.side), a = N[lose ? 1 - at : at], b = N[lose ? at : 1 - at];      // the losing side: the other one has the wins
+      return { ok: a >= w.c && a > b, now: lose ? a + (a === 1 ? " virtual loss" : " virtual losses") + (w.how === "row" ? a === 1 ? "" : " in a row" : ", the other side " + b) : a + (a === 1 ? " virtual win" : " virtual wins") + (w.how === "row" ? a === 1 ? "" : " in a row" : ", the other side " + b) };
     }
     // The bot takes the side that is winning.
     function vhTake(code, j) {
       const rule = settings.own.rules[j], w = vhOf(rule);
       if (!w) { VH.rule = VH.on = null; return; }
       VH.rule = j;
-      if (!VH.on) VH.on = { code: code, side: w.side };
+      if (!VH.on) VH.on = { code: code, side: w.side, go: w.go };
     }
     function vhLost() {
       if (VH.rule === null) return;
       vhReset();
-      if (botRunning) log("Back to the virtual hedge, to see again which side is winning.");
+      if (botRunning) log("Back to the virtual hedge, to see again which side is " + vhAsk() + ".");
     }
     // After a loss, a recovery also waits for the side that is winning.
     const vhHold = () => VH.rule !== null && !VH.on && vhBot();
@@ -7012,7 +7013,7 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
       if (s.key) usedCandles.add(s.key);
       cloudSpent(code);
       debtMarket = code;
-      log("Virtual " + vhName(VH.on.side) + " is winning on " + MARKETS[code] + ". The recovery is made now.");
+      log("Virtual " + vhName(VH.on.side) + " is " + vhWord(VH.on) + " on " + MARKETS[code] + ". The recovery is made now.");
       return true;
     }
     // In the Summary of the run panel: the tests of each market.
@@ -7020,7 +7021,7 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
       if (!vhBot()) return "";
       const rules = settings.own.rules.filter(vhOf), fams = [...new Set(rules.map((r) => wideFamily(vhOf(r).side)))];
       const head = "<h4>Virtual hedge: " + fams.map((f) => VH_PAIRS[f][2] + " and " + VH_PAIRS[f][3]).join(", ") + "</h4>";
-      if (VH.on) return '<div class="vh-card real">' + head + "<p><b>" + vhName(VH.on.side) + "</b> was winning on " + plain(shortName(VH.on.code)) + ". Real trades on this side until a loss.</p></div>";
+      if (VH.on) return '<div class="vh-card real">' + head + "<p><b>" + vhName(VH.on.side) + "</b> was " + vhWord(VH.on) + " on " + plain(shortName(VH.on.code)) + ". Real trades on this side until a loss.</p></div>";
       const rows = Object.values(VH.tests).filter((S) => S.got.length).map((S) => { const w = vhOf(rules.find((r) => wideFamily(vhOf(r).side) === S.fam)), N = vhCount(w, S); return { S: S, w: w, N: N, best: Math.max(...N) }; }).sort((x, y) => y.best - x.best).slice(0, 5);
       const chip = (x, S) => { const P = VH_PAIRS[S.fam], name = x.a === null ? "Both lost" : (x.a ? P[2] : P[3]) + " won"; return '<i class="' + (x.a === null ? "" : x.a ? "a" : "b") + '" title="' + name + '" aria-label="' + name + '">' + (x.a === null ? "=" : (x.a ? P[0] : P[1])[0].toUpperCase()) + "</i>"; };
       return '<div class="vh-card">' + head + (rows.length ? rows.map((R) => "<div><b>" + plain(shortName(R.S.code)) + "</b><span>" + R.S.got.slice(-10).map((x) => chip(x, R.S)).join("") + "</span><small>" + VH_PAIRS[R.S.fam][2] + ": <b>" + R.N[0] + "</b>, " + VH_PAIRS[R.S.fam][3] + ": <b>" + R.N[1] + "</b> of " + R.w.c + (R.w.how === "row" ? " in a row" : " wins") + "</small></div>").join("") : "<p>The first test is open. No money is used.</p>") + "</div>";
@@ -7583,7 +7584,7 @@ if (raw.hookon === undefined) { if (raw.hook === true) b.hookon = "count"; if (r
       if (!not && rule.when.every((w) => wideKind(w.k) === "same")) return "Add a block that reads a side, such as Percentage, Heat map or Behind.";
       if (!T.length && rule.buy.c !== "all") return (digits || way ? BLOCKS[(rule.buy.c === "rf" ? digits : way).k].name + ": " : "") + wideWhy(rule.when, rule.buy.c);
       if (!T.length) return BLOCKS[digits.k].name + " reads digits and " + BLOCKS[way.k].name + " reads the direction, so no trade type fits both. Put them in two rules.";
-      if (vhOf(rule)) return "Tests " + T.map((x) => x === "over" ? "Over 4" : x === "under" ? "Under 5" : name(x)).join(", ") + " virtually. The winning side is traded for real until a loss, whatever the number of runs is. Then it tests again.";
+      if (vhOf(rule)) return "Tests " + T.map((x) => x === "over" ? "Over 4" : x === "under" ? "Under 5" : name(x)).join(", ") + " virtually. The " + vhWord(vhOf(rule)) + " side is traded for real until a loss, whatever the number of runs is. Then it tests again.";
       return "Checks " + T.map(name).join(", ") + ". The first side with a signal is traded." + (way ? " Write it for Rise. Fall is read the other way round." : "") + (rule.when.some((w) => w.k === "share" || w.k === "two") ? rule.buy.c === "all" ? " The percent is for Even. For Over " + rule.buy.d + " and Under " + rule.buy.u + " it moves with their normal." : rule.buy.c === "ou" && 9 - rule.buy.d !== rule.buy.u ? " The percent is for Over " + rule.buy.d + ". For Under " + rule.buy.u + " it moves with its normal." : "" : "");
     }
     function bbAstrayHtml(rule, r) {
